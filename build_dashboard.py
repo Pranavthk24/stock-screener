@@ -98,6 +98,31 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       font-weight: 700;
       letter-spacing: -0.01em;
     }
+    .hdr-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .hdr-btn {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .hdr-btn:active { opacity: 0.75; }
+    .hdr-btn-accent {
+      background: var(--blue-bg);
+      color: var(--blue);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
     .stamp {
       font-size: 0.72rem;
       color: var(--muted);
@@ -295,8 +320,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <body>
   <header>
     <div class="hdr-top">
-      <h1>US GARP &amp; Options</h1>
-      <span class="stamp" id="updated-stamp">Loading...</span>
+      <div>
+        <h1>US GARP &amp; Options</h1>
+        <div class="stamp" id="updated-stamp" style="display:inline-block;margin-top:4px">Loading...</div>
+      </div>
+      <div class="hdr-actions">
+        <button class="hdr-btn" id="btn-refresh" type="button">↻ Refresh</button>
+        <a class="hdr-btn hdr-btn-accent" href="https://github.com/Pranavthk24/stock-screener/actions/workflows/update-dashboard.yml" target="_blank" rel="noopener">⚡ Run Scan</a>
+      </div>
     </div>
   </header>
 
@@ -590,9 +621,57 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       });
     }
 
-    function init() {
-      document.getElementById("updated-stamp").textContent = "Updated " + (DATA.meta.updated_display || "");
+    function formatLocalTime(meta) {
+      if (meta && meta.updated_utc) {
+        const dt = new Date(meta.updated_utc);
+        if (!isNaN(dt.getTime())) {
+          return dt.toLocaleString(undefined, {
+            month: "short",
+            day: "numeric",
+            hour: "numeric",
+            minute: "2-digit",
+          });
+        }
+      }
+      return (meta && meta.updated_display) || "";
+    }
+
+    function updateHeaderAndViews() {
+      document.getElementById("updated-stamp").textContent = "Updated " + formatLocalTime(DATA.meta);
       document.getElementById("research-content").innerHTML = simpleMarkdown(DATA.research_md);
+      renderOptions();
+      renderStocks();
+    }
+
+    async function fetchLatestData(showFeedback = false) {
+      const btn = document.getElementById("btn-refresh");
+      if (showFeedback && btn) {
+        btn.textContent = "↻ Updating...";
+        btn.disabled = true;
+      }
+      try {
+        const res = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
+        if (res.ok) {
+          DATA = await res.json();
+          updateHeaderAndViews();
+        }
+      } catch (_) {
+        // Keep currently loaded data on offline/local file:// preview
+      } finally {
+        if (showFeedback && btn) {
+          btn.textContent = "✓ Updated";
+          setTimeout(() => {
+            btn.textContent = "↻ Refresh";
+            btn.disabled = false;
+          }, 1200);
+        }
+      }
+    }
+
+    let initialized = false;
+    function init() {
+      if (initialized) return;
+      initialized = true;
 
       // Mark "Best 1 / Stock" active initially
       const oneBtn = document.querySelector('[data-val="ONE_PER_TICKER"]');
@@ -608,6 +687,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       document.getElementById("opt-sort").addEventListener("change", renderOptions);
       document.getElementById("stk-search").addEventListener("input", renderStocks);
       document.getElementById("stk-sort").addEventListener("change", renderStocks);
+      document.getElementById("btn-refresh").addEventListener("click", () => fetchLatestData(true));
 
       document.querySelectorAll(".nav-btn").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -621,16 +701,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         });
       });
 
-      renderOptions();
-      renderStocks();
+      updateHeaderAndViews();
     }
 
-    // Prefer fresh data.json over HTTP when available, fall back to embedded snapshot
-    fetch("./data.json", { cache: "no-store" })
-      .then(r => r.ok ? r.json() : null)
-      .then(fresh => { if (fresh) DATA = fresh; })
-      .catch(() => {})
-      .finally(init);
+    // Initialize immediately, then pull cache-busted latest data.json over HTTP
+    init();
+    fetchLatestData(false);
   </script>
 </body>
 </html>
