@@ -1,0 +1,36 @@
+alias: "Market Breaking News Push Alerts"
+description: "Polls live US financial wires, Fed releases, and SEC 8-K filings every 2 minutes and pushes breaking alerts to Pixel 11 Pro XL."
+mode: single
+triggers:
+  - trigger: time_pattern
+    minutes: "/2"
+conditions:
+  - condition: state
+    entity_id: input_boolean.market_news_alerts
+    state: "on"
+  # Active 6:00 AM to 9:00 PM local time (catches pre-market, regular hours, after-hours earnings, and evening macro news)
+  - condition: time
+    after: "06:00:00"
+    before: "21:00:00"
+actions:
+  - action: shell_command.check_market_news
+    response_variable: news_result
+  - condition: template
+    value_template: >
+      {{ news_result.returncode == 0 and news_result.stdout | length > 0 }}
+  - variables:
+      parsed: "{{ news_result.stdout | from_json }}"
+  - repeat:
+      for_each: "{{ parsed.alerts }}"
+      sequence:
+        - action: notify.mobile_app_pixel_11_pro_xl
+          data:
+            title: "{{ repeat.item.title }}"
+            message: "{{ repeat.item.message }}"
+            data:
+              url: "{{ repeat.item.url }}"
+              clickAction: "{{ repeat.item.url }}"
+              channel: "{{ repeat.item.channel }}"
+              importance: "{{ 'high' if repeat.item.priority == 'high' else 'default' }}"
+              tag: "{{ repeat.item.tag }}"
+              group: "us_market_news"

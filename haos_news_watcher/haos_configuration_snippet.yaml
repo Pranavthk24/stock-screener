@@ -1,0 +1,11 @@
+# Add these sections to /config/configuration.yaml in Home Assistant
+# (If you already have input_boolean: or shell_command:, merge the entries under them.)
+
+input_boolean:
+  market_news_alerts:
+    name: Market Breaking News Alerts
+    icon: mdi:chart-line
+    initial: true
+
+shell_command:
+  check_market_news: "python3 /config/scripts/market_news_watcher.py"

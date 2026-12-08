@@ -1,0 +1,21 @@
+{
+  "finnhub_api_key": "",
+  "alpaca_api_key": "",
+  "alpaca_api_secret": "",
+  "max_alerts_per_run": 6,
+  "first_run_preview_count": 3,
+  "max_age_minutes": 90,
+  "sec_watchlist_only": true,
+  "high_impact_only": false,
+  "watchlist": [
+    "STX", "SEAGATE", "LRCX", "LAM RESEARCH", "AMAT", "APPLIED MATERIALS",
+    "NTAP", "NETAPP", "AVGO", "BROADCOM", "RDDT", "REDDIT", "KEYS", "KEYSIGHT",
+    "KLAC", "KLA", "APP", "APPLOVIN", "CSCO", "CISCO", "VRT", "VERTIV",
+    "APH", "AMPHENOL", "FIX", "COMFORT SYSTEMS", "COP", "CONOCOPHILLIPS",
+    "VISA", "FFIV", "TEL", "TE CONNECTIVITY", "TXN", "TEXAS INSTRUMENTS",
+    "PARKER-HANNIFIN", "JCI", "JOHNSON CONTROLS",
+    "NVDA", "NVIDIA", "AAPL", "APPLE", "MSFT", "MICROSOFT",
+    "GOOG", "GOOGL", "ALPHABET", "META", "AMZN", "AMAZON",
+    "TSLA", "TESLA", "AMD", "TSMC", "S&P 500", "NASDAQ", "DOW"
+  ]
+}
