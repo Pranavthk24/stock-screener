@@ -291,14 +291,15 @@ def classify_item(item: dict[str, Any], watchlist_terms: list[str]) -> tuple[str
 
 def load_seen_state(path: Path) -> dict[str, Any]:
     if not path.exists():
-        return {"initialized": False, "urls": {}, "titles": []}
+        return {"initialized": False, "urls": {}, "titles": [], "recent": []}
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
         if isinstance(data, dict):
+            data.setdefault("recent", [])
             return data
     except Exception:
         pass
-    return {"initialized": False, "urls": {}, "titles": []}
+    return {"initialized": False, "urls": {}, "titles": [], "recent": []}
 
 
 def save_seen_state(path: Path, state: dict[str, Any]) -> None:
@@ -306,9 +307,10 @@ def save_seen_state(path: Path, state: dict[str, Any]) -> None:
     cutoff = now - 7 * 86400
     urls = {k: v for k, v in state.get("urls", {}).items() if v >= cutoff}
     titles = [t for t in state.get("titles", []) if t.get("ts", 0) >= cutoff][-600:]
-    clean_state = {"initialized": True, "urls": urls, "titles": titles}
+    recent = state.get("recent", [])[:20]
+    clean_state = {"initialized": True, "urls": urls, "titles": titles, "recent": recent}
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(clean_state), encoding="utf-8")
+    path.write_text(json.dumps(clean_state, ensure_ascii=False), encoding="utf-8")
 
 
 def main() -> None:
@@ -390,11 +392,56 @@ def main() -> None:
         item["id"] = url_hash
         fresh_candidates.append(item)
 
+    # Build rolling 20-headline feed for the HAOS dashboard card
+    recent_feed: list[dict[str, Any]] = list(state.get("recent", []))
+    existing_recent_ids = {r.get("id") for r in recent_feed}
+    new_feed_entries: list[dict[str, Any]] = []
+
+    # On an upgrade where state already existed but recent is empty, seed recent from top live items
+    feed_source = fresh_candidates
+    if not recent_feed and not feed_source:
+        for item in all_items[:40]:
+            priority, tags = classify_item(item, watchlist_terms)
+            if item["feed_type"] == "sec_atom" and cfg.get("sec_watchlist_only", True) and not tags:
+                continue
+            item_copy = dict(item)
+            item_copy["priority"] = priority
+            item_copy["tags"] = tags
+            item_copy["id"] = hashlib.sha1((item["url"] or item["title"]).encode("utf-8")).hexdigest()[:16]
+            feed_source.append(item_copy)
+            if len(feed_source) >= 20:
+                break
+
+    for item in feed_source[:20]:
+        if item["id"] in existing_recent_ids:
+            continue
+        existing_recent_ids.add(item["id"])
+        tag_str = f" [{' '.join(item['tags'])}]" if item.get("tags") else ""
+        icon = "🚨" if item["priority"] == "high" else "📰"
+        pub_local = datetime.fromtimestamp(item["ts"]).strftime("%b %d %I:%M %p")
+        new_feed_entries.append(
+            {
+                "id": item["id"],
+                "icon": icon,
+                "source": f"{item['source']}{tag_str}",
+                "title": item["title"],
+                "url": item["url"] or "https://pranavthk24.github.io/stock-screener/",
+                "priority": item["priority"],
+                "time": pub_local,
+                "ts": item["ts"],
+            }
+        )
+
+    recent_feed = (new_feed_entries + recent_feed)[:20]
+
     if not args.dry_run:
-        save_seen_state(args.state, {"initialized": True, "urls": seen_urls, "titles": seen_titles_list})
+        save_seen_state(
+            args.state,
+            {"initialized": True, "urls": seen_urls, "titles": seen_titles_list, "recent": recent_feed},
+        )
 
     if args.seed_only:
-        print(json.dumps({"count": 0, "seeded": len(seen_urls), "alerts": [], "errors": errors}))
+        print(json.dumps({"count": 0, "seeded": len(seen_urls), "alerts": [], "recent": recent_feed, "errors": errors}))
         return
 
     # Prioritize high-impact & watchlist items first, then newest
@@ -433,13 +480,18 @@ def main() -> None:
             }
         )
 
+    high_recent = [r for r in recent_feed if r.get("priority") == "high"][:8]
+
     print(
         json.dumps(
             {
                 "count": len(alerts),
                 "first_run": first_run,
                 "fetched_total": len(all_items),
+                "updated": datetime.now().strftime("%b %d, %I:%M %p"),
                 "alerts": alerts,
+                "recent": recent_feed,
+                "high_recent": high_recent,
                 "errors": errors,
             },
             ensure_ascii=False,

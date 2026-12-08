@@ -1,5 +1,5 @@
-# Add these sections to /config/configuration.yaml in Home Assistant
-# (If you already have input_boolean: or shell_command:, merge the entries under them.)
+# Add these sections to /homeassistant/configuration.yaml in Home Assistant.
+# (Merge under existing input_boolean:, shell_command:, or template: if you already have them.)
 
 input_boolean:
   market_news_alerts:
@@ -9,3 +9,16 @@ input_boolean:
 
 shell_command:
   check_market_news: "python3 /config/scripts/market_news_watcher.py"
+
+template:
+  - trigger:
+      - trigger: event
+        event_type: market_news_updated
+    sensor:
+      - name: "Market Breaking News"
+        unique_id: market_breaking_news_feed
+        icon: mdi:newspaper-variant-outline
+        state: "{{ trigger.event.data.updated | default(now().strftime('%b %d, %I:%M %p')) }}"
+        attributes:
+          headlines: "{{ trigger.event.data.recent | default([]) }}"
+          alert_count: "{{ trigger.event.data.count | default(0) }}"

@@ -1,0 +1,31 @@
+# Paste this into a new Home Assistant Dashboard View (Edit Dashboard -> Raw configuration editor, or add each card via Manual Card):
+
+type: vertical-stack
+cards:
+  - type: entities
+    title: US Stock Market Controls
+    show_header_toggle: false
+    entities:
+      - entity: input_boolean.market_news_alerts
+        name: Push Alerts (Pixel 11 Pro XL)
+      - entity: sensor.market_breaking_news
+        name: Last News Scan
+
+  - type: markdown
+    title: Live Breaking Market News
+    content: |
+      {% set items = state_attr('sensor.market_breaking_news', 'headlines') %}
+      {% if items %}
+      {% for item in items %}
+      {{ item.icon }} **{{ item.source }}** · *{{ item.time }}*
+      [{{ item.title }}]({{ item.url }})
+
+      {% endfor %}
+      {% else %}
+      Waiting for next 2-minute scan...
+      {% endif %}
+
+  - type: iframe
+    title: GARP & Options Dashboard
+    url: https://pranavthk24.github.io/stock-screener/
+    aspect_ratio: 135%

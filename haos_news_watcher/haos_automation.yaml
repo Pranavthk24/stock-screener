@@ -1,5 +1,5 @@
 alias: "Market Breaking News Push Alerts"
-description: "Polls live US financial wires, Fed releases, and SEC 8-K filings every 2 minutes and pushes breaking alerts to Pixel 11 Pro XL."
+description: "Polls live US financial wires, Fed releases, and SEC 8-K filings every 2 minutes, updates the HA dashboard sensor, mirrors high-impact alerts to HA notifications, and pushes breaking alerts to Pixel 11 Pro XL."
 mode: single
 triggers:
   - trigger: time_pattern
@@ -8,7 +8,6 @@ conditions:
   - condition: state
     entity_id: input_boolean.market_news_alerts
     state: "on"
-  # Active 6:00 AM to 9:00 PM local time (catches pre-market, regular hours, after-hours earnings, and evening macro news)
   - condition: time
     after: "06:00:00"
     before: "21:00:00"
@@ -20,6 +19,26 @@ actions:
       {{ news_result.returncode == 0 and news_result.stdout | length > 0 }}
   - variables:
       parsed: "{{ news_result.stdout | from_json }}"
+      has_high_alert: "{{ parsed.alerts | selectattr('priority', 'equalto', 'high') | list | length > 0 }}"
+  - event: market_news_updated
+    event_data:
+      updated: "{{ parsed.updated }}"
+      count: "{{ parsed.count }}"
+      recent: "{{ parsed.recent }}"
+  - if:
+      - condition: template
+        value_template: "{{ has_high_alert }}"
+    then:
+      - action: persistent_notification.create
+        data:
+          notification_id: market_news_breaking
+          title: "🚨 Breaking Market News ({{ parsed.updated }})"
+          message: >
+            {% for item in parsed.high_recent[:6] %}
+            - **{{ item.source }}** ({{ item.time }}): [{{ item.title }}]({{ item.url }})
+            {% endfor %}
+
+            [Open Live GARP & Options Dashboard](https://pranavthk24.github.io/stock-screener/)
   - repeat:
       for_each: "{{ parsed.alerts }}"
       sequence:
