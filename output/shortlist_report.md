@@ -1,30 +1,29 @@
-# S&P 500 Quality Growth / GARP Shortlist (2026-12-08 15:25)
+# S&P 500 Quality Growth / GARP Shortlist (2026-12-08 19:18)
 
 - **Universe screened**: 504 S&P 500 stocks
-- **Passed filters**: 22 stocks
+- **Passed filters**: 21 stocks
 - **Hard Filters**: Fwd P/E `8.0–35.0x`, Effective PEG `<= 2.2`, TTM Rev Growth `>= 8%`, Fwd Rev Growth `>= 6%`, EPS Growth `>= 8%`, Op Margin `>= 15%`, ROIC `>= 12%` (non-financials), ROE `>= 15%`, Positive FCF & D/E `<= 2.0x`
 
 |   Rank | Ticker   | Company                  | Sector             | Price     | MktCap   | FwdPE   |   PEG | RevGr   | FwdEPS   | OpMgn   | ROIC   | FCFYld   | vs200D   | Upside   |   Score |
 |-------:|:---------|:-------------------------|:-------------------|:----------|:---------|:--------|------:|:--------|:---------|:--------|:-------|:---------|:---------|:---------|--------:|
-|      1 | STX      | Seagate Technology Holdi | Electronic Technol | $508.98   | $117B    | 12.6x   |  0.28 | 44.4%   | 112.1%   | 40.5%   | 92.0%  | 3.6%     | -28.3%   | +94.0%   |    82.8 |
-|      2 | LRCX     | Lam Research Corporation | Producer Manufactu | $189.58   | $237B    | 19.6x   |  0.5  | 33.4%   | 43.7%    | 37.0%   | 53.5%  | 2.8%     | -32.6%   | +90.1%   |    70.1 |
-|      3 | AMAT     | Applied Materials, Inc.  | Producer Manufactu | $318.32   | $253B    | 16.3x   |  0.43 | 21.4%   | 54.4%    | 32.9%   | 34.4%  | 2.5%     | -28.6%   | +74.9%   |    66.1 |
-|      4 | NTAP     | NetApp, Inc.             | Electronic Technol | $176.28   | $34B     | 15.7x   |  0.52 | 20.3%   | 43.4%    | 26.1%   | 43.1%  | 5.6%     | +10.4%   | +16.7%   |    64.6 |
-|      5 | AVGO     | Broadcom Inc.            | Electronic Technol | $309.38   | $1,477B  | 26.5x   |  0.67 | 48.7%   | 49.1%    | 48.6%   | 26.1%  | 2.7%     | -15.7%   | +65.9%   |    63.4 |
-|      6 | RDDT     | Reddit, Inc. Class A     | Technology Service | $96.14    | $19B     | 17.5x   |  0.74 | 62.2%   | 11.8%    | 29.4%   | 31.8%  | 6.5%     | -35.6%   | +41.2%   |    61.4 |
-|      7 | KEYS     | Keysight Technologies In | Electronic Technol | $289.19   | $49B     | 19.0x   |  0.53 | 33.2%   | 73.6%    | 27.9%   | 17.3%  | 3.6%     | -10.9%   | +35.4%   |    59.3 |
-|      8 | KLAC     | KLA Corporation          | Electronic Technol | $140.21   | $183B    | 24.3x   |  0.72 | 15.8%   | 44.3%    | 42.7%   | 44.8%  | 2.2%     | -22.8%   | +58.3%   |    57.3 |
-|      9 | APP      | AppLovin Corp. Class A   | Technology Service | $395.05   | $131B    | 24.3x   |  1.46 | 37.8%   | 9.5%     | 78.1%   | 85.0%  | 3.7%     | -2.1%    | +19.0%   |    55.2 |
-|     10 | CSCO     | Cisco Systems, Inc.      | Electronic Technol | $114.32   | $451B    | 20.7x   |  0.7  | 16.1%   | 46.7%    | 27.0%   | 21.1%  | 3.0%     | +10.0%   | +14.0%   |    52.8 |
-|     11 | VRT      | Vertiv Holdings Co. Clas | Electronic Technol | $173.48   | $67B     | 24.1x   |  0.83 | 35.3%   | 34.4%    | 20.9%   | 27.2%  | 4.7%     | -35.5%   | +83.1%   |    48.8 |
-|     12 | APH      | Amphenol Corporation Cla | Electronic Technol | $75.61    | $187B    | 26.7x   |  0.92 | 57.6%   | 23.1%    | 28.7%   | 22.0%  | 2.7%     | -0.4%    | +47.7%   |    48.1 |
-|     13 | FIX      | Comfort Systems USA, Inc | Industrial Service | $1,128.33 | $39B     | 22.1x   |  1.1  | 50.7%   | 10.2%    | 16.7%   | 51.6%  | 6.2%     | -29.2%   | +55.4%   |    48   |
-|     14 | COP      | ConocoPhillips           | Energy Minerals    | $135.81   | $161B    | 11.3x   |  0.58 | 13.5%   | 26.0%    | 24.9%   | 13.1%  | 6.9%     | +8.1%    | +14.2%   |    45.6 |
-|     15 | V        | Visa Inc. Class A        | Finance            | $435.37   | $807B    | 28.9x   |  1.6  | 14.8%   | 23.0%    | 66.5%   | 41.0%  | 2.7%     | +22.7%   | +5.9%    |    44.8 |
-|     16 | TPL      | Texas Pacific Land Corpo | Miscellaneous      | $264.48   | $18B     | 28.4x   |  2.19 | 25.3%   | 9.5%     | 75.5%   | 36.7%  | 3.1%     | -31.9%   | +40.9%   |    43.6 |
-|     17 | FFIV     | F5, Inc.                 | Technology Service | $415.22   | $24B     | 23.4x   |  0.9  | 10.6%   | 41.9%    | 24.2%   | 18.0%  | 3.7%     | +12.0%   | +7.1%    |    42.9 |
-|     18 | TEL      | TE Connectivity plc      | Electronic Technol | $211.61   | $61B     | 15.5x   |  0.83 | 15.2%   | 23.5%    | 21.5%   | 17.6%  | 5.6%     | +0.3%    | +23.8%   |    42.8 |
-|     19 | TXN      | Texas Instruments Incorp | Electronic Technol | $279.13   | $255B    | 30.8x   |  1.95 | 20.3%   | 17.6%    | 41.1%   | 22.7%  | 2.9%     | +3.5%    | +22.5%   |    39.8 |
-|     20 | PH       | Parker-Hannifin Corporat | Producer Manufactu | $949.78   | $120B    | 25.6x   |  1.27 | 11.9%   | 27.5%    | 21.7%   | 14.9%  | 3.2%     | +0.5%    | +22.0%   |    31.1 |
-|     21 | JCI      | Johnson Controls Interna | Producer Manufactu | $135.27   | $81B     | 21.4x   |  0.96 | 8.8%    | 34.9%    | 15.6%   | 12.9%  | 4.1%     | -5.2%    | +31.4%   |    30.4 |
-|     22 | A        | Agilent Technologies, In | Health Technology  | $185.31   | $52B     | 27.3x   |  1.36 | 8.7%    | 32.2%    | 24.4%   | 14.0%  | 2.5%     | +30.5%   | +9.1%    |    26.4 |
+|      1 | STX      | Seagate Technology Holdi | Electronic Technol | $508.08   | $117B    | 12.6x   |  0.28 | 44.4%   | 112.1%   | 40.5%   | 92.0%  | 3.6%     | -28.4%   | +94.3%   |    83.1 |
+|      2 | LRCX     | Lam Research Corporation | Producer Manufactu | $188.43   | $235B    | 19.5x   |  0.5  | 33.4%   | 43.7%    | 37.0%   | 53.5%  | 2.8%     | -33.0%   | +91.3%   |    70.2 |
+|      3 | AMAT     | Applied Materials, Inc.  | Producer Manufactu | $315.25   | $250B    | 16.2x   |  0.43 | 21.4%   | 54.4%    | 32.9%   | 34.4%  | 2.5%     | -29.3%   | +76.6%   |    66.6 |
+|      4 | NTAP     | NetApp, Inc.             | Electronic Technol | $175.91   | $34B     | 15.6x   |  0.52 | 20.3%   | 43.4%    | 26.1%   | 43.1%  | 5.6%     | +10.1%   | +17.0%   |    64.4 |
+|      5 | AVGO     | Broadcom Inc.            | Electronic Technol | $308.48   | $1,473B  | 26.4x   |  0.67 | 48.7%   | 49.1%    | 48.6%   | 26.1%  | 2.7%     | -15.9%   | +66.4%   |    63.7 |
+|      6 | RDDT     | Reddit, Inc. Class A     | Technology Service | $95.93    | $19B     | 17.5x   |  0.73 | 62.2%   | 11.8%    | 29.4%   | 31.8%  | 6.5%     | -35.7%   | +41.5%   |    61.3 |
+|      7 | KEYS     | Keysight Technologies In | Electronic Technol | $291.36   | $50B     | 19.2x   |  0.53 | 33.2%   | 73.6%    | 27.9%   | 17.3%  | 3.5%     | -10.3%   | +34.4%   |    59.6 |
+|      8 | KLAC     | KLA Corporation          | Electronic Technol | $139.21   | $181B    | 24.1x   |  0.71 | 15.8%   | 44.4%    | 42.7%   | 44.8%  | 2.2%     | -23.4%   | +59.5%   |    57.2 |
+|      9 | APP      | AppLovin Corp. Class A   | Technology Service | $414.88   | $137B    | 25.5x   |  1.53 | 37.8%   | 9.5%     | 78.1%   | 85.0%  | 3.6%     | +2.8%    | +13.3%   |    54.9 |
+|     10 | CSCO     | Cisco Systems, Inc.      | Electronic Technol | $116.65   | $460B    | 21.2x   |  0.71 | 16.1%   | 46.7%    | 27.0%   | 21.1%  | 3.0%     | +12.3%   | +11.7%   |    54   |
+|     11 | VRT      | Vertiv Holdings Co. Clas | Electronic Technol | $176.41   | $68B     | 24.5x   |  0.84 | 35.3%   | 34.4%    | 20.9%   | 27.2%  | 4.6%     | -34.5%   | +80.0%   |    47.7 |
+|     12 | APH      | Amphenol Corporation Cla | Electronic Technol | $75.87    | $187B    | 26.8x   |  0.92 | 57.6%   | 23.1%    | 28.7%   | 22.0%  | 2.7%     | -0.1%    | +47.2%   |    47.6 |
+|     13 | FIX      | Comfort Systems USA, Inc | Industrial Service | $1,133.60 | $40B     | 22.2x   |  1.1  | 50.7%   | 10.2%    | 16.7%   | 51.6%  | 6.1%     | -28.9%   | +54.7%   |    46.8 |
+|     14 | COP      | ConocoPhillips           | Energy Minerals    | $136.95   | $162B    | 11.4x   |  0.59 | 13.5%   | 26.0%    | 24.9%   | 13.1%  | 6.9%     | +9.0%    | +13.2%   |    45.9 |
+|     15 | V        | Visa Inc. Class A        | Finance            | $436.36   | $809B    | 29.0x   |  1.61 | 14.8%   | 23.0%    | 66.5%   | 41.0%  | 2.7%     | +22.9%   | +5.6%    |    44.7 |
+|     16 | TEL      | TE Connectivity plc      | Electronic Technol | $210.46   | $60B     | 15.4x   |  0.83 | 15.2%   | 23.5%    | 21.5%   | 17.6%  | 5.6%     | -0.2%    | +24.4%   |    42.7 |
+|     17 | FFIV     | F5, Inc.                 | Technology Service | $408.22   | $23B     | 23.0x   |  0.89 | 10.6%   | 41.9%    | 24.2%   | 18.0%  | 3.7%     | +10.1%   | +8.9%    |    42.6 |
+|     18 | TXN      | Texas Instruments Incorp | Electronic Technol | $277.06   | $253B    | 30.6x   |  1.93 | 20.3%   | 17.6%    | 41.1%   | 22.7%  | 2.9%     | +2.8%    | +23.4%   |    40.1 |
+|     19 | PH       | Parker-Hannifin Corporat | Producer Manufactu | $945.07   | $119B    | 25.5x   |  1.27 | 11.9%   | 27.5%    | 21.7%   | 14.9%  | 3.2%     | +0.0%    | +22.7%   |    30.8 |
+|     20 | JCI      | Johnson Controls Interna | Producer Manufactu | $136.53   | $82B     | 21.6x   |  0.97 | 8.8%    | 34.9%    | 15.6%   | 12.9%  | 4.0%     | -4.3%    | +29.4%   |    30.1 |
+|     21 | A        | Agilent Technologies, In | Health Technology  | $184.72   | $52B     | 27.2x   |  1.36 | 8.7%    | 32.2%    | 24.4%   | 14.0%  | 2.5%     | +30.1%   | +9.5%    |    25.8 |
