@@ -1,4 +1,4 @@
-# S&P 500 Quality Growth / GARP Shortlist (2026-12-09 02:55)
+# S&P 500 Quality Growth / GARP Shortlist (2026-12-09 05:06)
 
 - **Universe screened**: 504 S&P 500 stocks
 - **Passed filters**: 21 stocks
@@ -14,7 +14,7 @@
 |      6 | RDDT     | Reddit, Inc. Class A     | Technology Service | $96.70    | $19B     | 17.6x   |  0.74 | 62.2%   | 11.8%    | 29.4%   | 31.8%  | 6.4%     | -35.2%   | +40.4%   |    61.3 |
 |      7 | KEYS     | Keysight Technologies In | Electronic Technol | $295.17   | $50B     | 19.4x   |  0.54 | 33.2%   | 73.6%    | 27.9%   | 17.3%  | 3.5%     | -9.1%    | +32.7%   |    60.1 |
 |      8 | KLAC     | KLA Corporation          | Electronic Technol | $139.71   | $182B    | 24.2x   |  0.72 | 15.8%   | 44.4%    | 42.7%   | 44.8%  | 2.2%     | -23.1%   | +58.9%   |    57.3 |
-|      9 | APP      | AppLovin Corp. Class A   | Technology Service | $433.38   | $144B    | 26.6x   |  1.6  | 37.8%   | 9.5%     | 78.1%   | 85.0%  | 3.4%     | +7.3%    | +8.4%    |    54.4 |
+|      9 | APP      | AppLovin Corp. Class A   | Technology Service | $433.38   | $144B    | 26.6x   |  1.59 | 37.8%   | 9.8%     | 78.1%   | 85.0%  | 3.4%     | +7.3%    | +8.4%    |    54.4 |
 |     10 | CSCO     | Cisco Systems, Inc.      | Electronic Technol | $117.01   | $461B    | 21.2x   |  0.72 | 16.1%   | 46.7%    | 27.0%   | 21.1%  | 3.0%     | +12.6%   | +11.5%   |    54.4 |
 |     11 | VRT      | Vertiv Holdings Co. Clas | Electronic Technol | $178.85   | $69B     | 24.9x   |  0.86 | 35.3%   | 34.5%    | 20.9%   | 27.2%  | 4.5%     | -33.6%   | +77.6%   |    47.7 |
 |     12 | APH      | Amphenol Corporation Cla | Electronic Technol | $76.95    | $190B    | 27.2x   |  0.94 | 57.6%   | 23.1%    | 28.7%   | 22.0%  | 2.7%     | +1.3%    | +45.1%   |    47.3 |
