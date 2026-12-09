@@ -1,4 +1,4 @@
-# Live Options Premium Scan (2026-12-09 01:12)
+# Live Options Premium Scan (2026-12-09 02:55)
 
 - **Tickers scanned:** 21 (STX, LRCX, AMAT, NTAP, AVGO, RDDT, KEYS, KLAC, APP, CSCO, VRT, APH, FIX, COP, V, FFIV, TEL, TXN, PH, JCI, A)
 - **Filters:** OTM `0.12–0.42` |Delta|, `3–55` DTE, Bid-Ask spread `<= 20%`, OI `>= 10` (or Vol `>= 5`)
