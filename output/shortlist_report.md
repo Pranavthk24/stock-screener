@@ -1,4 +1,4 @@
-# S&P 500 Quality Growth / GARP Shortlist (2026-12-10 05:33)
+# S&P 500 Quality Growth / GARP Shortlist (2026-12-10 07:08)
 
 - **Universe screened**: 504 S&P 500 stocks
 - **Passed filters**: 21 stocks
@@ -7,7 +7,7 @@
 |   Rank | Ticker   | Company                  | Sector             | Price     | MktCap   | FwdPE   |   PEG | RevGr   | FwdEPS   | OpMgn   | ROIC   | FCFYld   | vs200D   | Upside   |   Score |
 |-------:|:---------|:-------------------------|:-------------------|:----------|:---------|:--------|------:|:--------|:---------|:--------|:-------|:---------|:---------|:---------|--------:|
 |      1 | STX      | Seagate Technology Holdi | Electronic Technol | $537.92   | $123B    | 13.3x   |  0.3  | 44.4%   | 112.5%   | 40.5%   | 92.0%  | 3.4%     | -24.2%   | +83.5%   |    79.3 |
-|      2 | AVGO     | Broadcom Inc.            | Electronic Technol | $316.37   | $1,510B  | 16.4x   |  0.36 | 48.7%   | 146.1%   | 48.6%   | 26.1%  | 2.6%     | -13.8%   | +62.3%   |    75.7 |
+|      2 | AVGO     | Broadcom Inc.            | Electronic Technol | $316.37   | $1,510B  | 16.3x   |  0.36 | 48.7%   | 147.3%   | 48.6%   | 26.1%  | 2.6%     | -13.8%   | +61.6%   |    75.7 |
 |      3 | LRCX     | Lam Research Corporation | Producer Manufactu | $191.72   | $239B    | 19.8x   |  0.51 | 33.4%   | 43.7%    | 37.0%   | 53.5%  | 2.7%     | -31.8%   | +86.8%   |    68.7 |
 |      4 | AMAT     | Applied Materials, Inc.  | Producer Manufactu | $325.98   | $259B    | 16.7x   |  0.44 | 21.4%   | 54.5%    | 32.9%   | 34.4%  | 2.4%     | -26.9%   | +70.7%   |    65.5 |
 |      5 | NTAP     | NetApp, Inc.             | Electronic Technol | $180.82   | $35B     | 16.1x   |  0.53 | 20.3%   | 43.4%    | 26.1%   | 43.1%  | 5.4%     | +12.9%   | +13.8%   |    64.7 |
