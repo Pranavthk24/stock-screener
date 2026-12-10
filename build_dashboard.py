@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Builds a mobile-first, interactive static web dashboard in docs/
-from the latest GARP screener, live options scan, and research report.
+from the latest GARP screener, live options & credit spreads scan, and research report.
 
 Outputs:
   docs/index.html  - Responsive mobile web app (works on GitHub Pages, Cloudflare Pages, or locally)
@@ -47,7 +47,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0b1120" />
-  <title>US GARP & Options Dashboard</title>
+  <title>US GARP, Options &amp; Credit Spreads</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -82,7 +82,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       background: rgba(11, 17, 32, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 16px 10px;
+      padding: 12px 16px 10px;
     }
     .hdr-top {
       display: flex;
@@ -127,7 +127,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       font-size: 0.72rem;
       color: var(--muted);
       background: var(--surface2);
-      padding: 4px 9px;
+      padding: 3px 9px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -193,7 +193,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       color: var(--muted);
       border-radius: 999px;
       padding: 6px 11px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -201,6 +201,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       background: var(--blue-bg);
       color: var(--blue);
       border-color: var(--blue);
+    }
+    .chip.active-green {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: var(--green);
     }
 
     .card-list {
@@ -222,27 +227,30 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .ticker-badge {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-size: 1.05rem;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 1.03rem;
       font-weight: 800;
     }
     .sub-txt { font-size: 0.78rem; color: var(--muted); }
+    .earn-row { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .pill {
       display: inline-block;
       padding: 3px 8px;
       border-radius: 999px;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
     }
     .pill-green { background: var(--green-bg); color: var(--green); }
     .pill-red { background: var(--red-bg); color: var(--red); }
     .pill-amber { background: var(--amber-bg); color: var(--amber); }
     .pill-blue { background: var(--blue-bg); color: var(--blue); }
+    .pill-muted { background: var(--surface2); color: var(--muted); }
 
     .metrics {
       display: grid;
@@ -253,8 +261,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       border-top: 1px solid var(--border);
     }
     .m-item { display: flex; flex-direction: column; }
-    .m-lbl { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; }
-    .m-val { font-size: 0.88rem; font-weight: 650; }
+    .m-lbl { font-size: 0.67rem; color: var(--muted); text-transform: uppercase; }
+    .m-val { font-size: 0.87rem; font-weight: 650; }
     .pos { color: var(--green); }
     .neg { color: var(--red); }
     .warn { color: var(--amber); }
@@ -270,8 +278,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .research-box h1 { font-size: 1.2rem; margin-bottom: 10px; }
     .research-box ul { padding-left: 18px; }
     .research-box li { margin-bottom: 6px; }
-    .research-box table { width: 100%; border-collapse: collapse; font-size: 0.78rem; margin: 10px 0; display: block; overflow-x: auto; }
-    .research-box th, .research-box td { border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: left; white-space: nowrap; }
     .research-box code { background: var(--surface2); padding: 1px 5px; border-radius: 5px; font-size: 0.82rem; }
 
     .notice {
@@ -280,7 +286,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       color: #fde68a;
       border-radius: 12px;
       padding: 10px 12px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       margin-bottom: 12px;
     }
 
@@ -295,17 +301,17 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
     }
     .nav-btn {
       flex: 1;
-      max-width: 180px;
+      max-width: 140px;
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 8px 6px;
+      padding: 8px 4px;
       border-radius: 10px;
       cursor: pointer;
     }
@@ -332,10 +338,56 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   </header>
 
   <main>
-    <section id="tab-options">
+    <!-- TAB 1: CREDIT SPREADS -->
+    <section id="tab-spreads">
+      <div class="kpi-grid" id="spr-kpis"></div>
+      <div class="notice">
+        <strong>Defined-Risk Credit Spreads:</strong> Sell an OTM option and buy a further-OTM wing on the same expiry to cap max loss &amp; slash collateral. Tap <strong>No Earnings</strong> to hide spreads crossing an earnings date.
+      </div>
+      <div class="controls">
+        <div class="ctrl-row">
+          <input type="search" id="spr-search" placeholder="Filter ticker (e.g. AVGO, LRCX, NTAP)..." />
+          <select id="spr-sort">
+            <option value="ann_ror">Sort: Ann. Return on Risk</option>
+            <option value="ror">Sort: Return on Risk (%)</option>
+            <option value="credit_usd">Sort: Net Credit ($)</option>
+            <option value="pop">Sort: Prob. of Profit</option>
+            <option value="max_risk_asc">Sort: Lowest Max Risk</option>
+            <option value="short_oi">Sort: Short Leg OI</option>
+          </select>
+        </div>
+        <div class="chips" id="spr-type-chips">
+          <button class="chip active" data-val="BULL_PUT">Bull Put Spreads</button>
+          <button class="chip" data-val="BEAR_CALL">Bear Call Spreads</button>
+          <button class="chip" data-val="ALL">Both</button>
+        </div>
+        <div class="chips" id="spr-dte-chips">
+          <button class="chip active" data-val="ALL">All Dates</button>
+          <button class="chip" data-val="WEEKLY">Weekly (≤14 DTE)</button>
+          <button class="chip" data-val="MONTHLY">Monthly (25–48 DTE)</button>
+        </div>
+        <div class="chips" id="spr-risk-chips">
+          <button class="chip active" data-val="9999999">Any Max Risk</button>
+          <button class="chip" data-val="500">≤ $500</button>
+          <button class="chip" data-val="1000">≤ $1,000</button>
+          <button class="chip" data-val="2000">≤ $2,000</button>
+        </div>
+        <div class="chips" id="spr-extra-chips">
+          <button class="chip active" data-val="ALL">All OTM (0.12–0.38Δ)</button>
+          <button class="chip" data-val="SAFE">Safer (0.12–0.25Δ)</button>
+          <button class="chip" data-val="BAL">Balanced (0.25–0.35Δ)</button>
+          <button class="chip" data-toggle="sprNoEarn">No Earnings</button>
+          <button class="chip active" data-toggle="sprOnePerTicker">Best 1 / Stock</button>
+        </div>
+      </div>
+      <div class="card-list" id="spr-list"></div>
+    </section>
+
+    <!-- TAB 2: SINGLE-LEG OPTIONS -->
+    <section id="tab-options" class="hidden">
       <div class="kpi-grid" id="opt-kpis"></div>
       <div class="notice">
-        <strong>Reminder:</strong> High IV / 300%+ annualized weeklies usually reflect imminent earnings or high volatility (e.g., AVGO earnings). Use the <strong>Monthly (25–48 DTE)</strong> and <strong>Safer Delta</strong> filters for steadier setups.
+        <strong>Single-Leg Options:</strong> Cash-Secured Puts &amp; Covered Calls. Watch for red <strong>⚠️ Earnings Before Exp</strong> badges or tap <strong>No Earnings</strong> to filter them out.
       </div>
       <div class="controls">
         <div class="ctrl-row">
@@ -368,12 +420,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <button class="chip active" data-val="ALL">All OTM (0.12–0.42Δ)</button>
           <button class="chip" data-val="SAFE">Safer (0.12–0.25Δ)</button>
           <button class="chip" data-val="BAL">Balanced (0.25–0.35Δ)</button>
-          <button class="chip" data-val="ONE_PER_TICKER">Best 1 / Stock</button>
+          <button class="chip" data-toggle="optNoEarn">No Earnings</button>
+          <button class="chip active" data-toggle="optOnePerTicker">Best 1 / Stock</button>
         </div>
       </div>
       <div class="card-list" id="opt-list"></div>
     </section>
 
+    <!-- TAB 3: GARP STOCKS -->
     <section id="tab-stocks" class="hidden">
       <div class="kpi-grid" id="stk-kpis"></div>
       <div class="controls">
@@ -381,6 +435,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <input type="search" id="stk-search" placeholder="Search ticker, company, sector..." />
           <select id="stk-sort">
             <option value="garp_score">Sort: GARP Score</option>
+            <option value="days_to_earnings_asc">Sort: Nearest Earnings</option>
             <option value="forward_pe_asc">Sort: Lowest Fwd P/E</option>
             <option value="effective_peg_asc">Sort: Lowest PEG</option>
             <option value="roic">Sort: Highest ROIC</option>
@@ -397,14 +452,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div class="card-list" id="stk-list"></div>
     </section>
 
+    <!-- TAB 4: RESEARCH -->
     <section id="tab-research" class="hidden">
       <div class="research-box" id="research-content"></div>
     </section>
   </main>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="options">Options</button>
-    <button class="nav-btn" data-tab="stocks">GARP Stocks</button>
+    <button class="nav-btn active" data-tab="spreads">Spreads</button>
+    <button class="nav-btn" data-tab="options">Options</button>
+    <button class="nav-btn" data-tab="stocks">GARP</button>
     <button class="nav-btn" data-tab="research">Research</button>
   </nav>
 
@@ -412,19 +469,41 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     window.__INLINE_DATA__ = __INLINE_DATA_PLACEHOLDER__;
 
     const fmtUsd = (n, dec = 2) => n == null ? "-" : "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    const fmtStrike = (n) => n == null ? "-" : "$" + Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 });
     const fmtPct = (n, dec = 1, signed = false) => {
       if (n == null) return "-";
       const v = Number(n) * 100;
       return (signed && v > 0 ? "+" : "") + v.toFixed(dec) + "%";
     };
 
+    function earningsBadgeHtml(nextEarn, daysToEarn, beforeExpiry) {
+      if (!nextEarn) return `<span class="pill pill-muted">Earn: N/A</span>`;
+      const dTxt = daysToEarn != null ? ` (${Math.round(daysToEarn)}d)` : "";
+      if (beforeExpiry) {
+        return `<span class="pill pill-red">⚠️ Earn ${nextEarn}${dTxt} — BEFORE EXP</span>`;
+      }
+      if (daysToEarn != null && daysToEarn <= 14) {
+        return `<span class="pill pill-amber">⚠️ Earn ${nextEarn}${dTxt}</span>`;
+      }
+      return `<span class="pill pill-muted">Earn ${nextEarn}${dTxt}</span>`;
+    }
+
     let DATA = window.__INLINE_DATA__;
     const state = {
+      sprType: "BULL_PUT",
+      sprDte: "ALL",
+      sprMaxRisk: 9999999,
+      sprDelta: "ALL",
+      sprNoEarn: false,
+      sprOnePerTicker: true,
+
       optSide: "PUT",
       optDte: "ALL",
       optCollat: 9999999,
       optDelta: "ALL",
+      optNoEarn: false,
       optOnePerTicker: true,
+
       stkTrend: "ALL",
     };
 
@@ -438,7 +517,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
         .replace(/`([^`]+)`/g, "<code>$1</code>")
         .replace(/^---$/gm, "<hr style='border:none;border-top:1px solid var(--border);margin:14px 0'/>");
-      // Convert simple bullet lines & paragraphs
       const lines = html.split("\n");
       const out = [];
       let inUl = false;
@@ -459,6 +537,86 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       return out.join("\n");
     }
 
+    function renderSpreads() {
+      const q = document.getElementById("spr-search").value.trim().toUpperCase();
+      const sortBy = document.getElementById("spr-sort").value;
+      let rows = (DATA.spreads || []).slice();
+
+      if (q) rows = rows.filter(r => r.ticker.includes(q));
+      if (state.sprType !== "ALL") rows = rows.filter(r => r.spread_type === state.sprType);
+      if (state.sprDte === "WEEKLY") rows = rows.filter(r => r.dte <= 14);
+      if (state.sprDte === "MONTHLY") rows = rows.filter(r => r.dte >= 25 && r.dte <= 48);
+      rows = rows.filter(r => (r.max_risk || 0) <= state.sprMaxRisk);
+      if (state.sprDelta === "SAFE") rows = rows.filter(r => r.abs_delta >= 0.12 && r.abs_delta <= 0.25);
+      if (state.sprDelta === "BAL") rows = rows.filter(r => r.abs_delta >= 0.25 && r.abs_delta <= 0.35);
+      if (state.sprNoEarn) rows = rows.filter(r => !r.earnings_before_expiry);
+
+      rows.sort((a, b) => {
+        if (sortBy === "max_risk_asc") return (a.max_risk || 999999) - (b.max_risk || 999999);
+        return (b[sortBy] || 0) - (a[sortBy] || 0);
+      });
+
+      if (state.sprOnePerTicker) {
+        const seen = new Set();
+        rows = rows.filter(r => {
+          const key = r.ticker + ":" + r.spread_type;
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+      }
+
+      const topRor = rows.slice().sort((a, b) => (b.ror || 0) - (a.ror || 0))[0];
+      const topAnn = rows[0];
+      const avgRisk = rows.length ? rows.reduce((s, r) => s + (r.max_risk || 0), 0) / rows.length : 0;
+      document.getElementById("spr-kpis").innerHTML = `
+        <div class="kpi"><div class="kpi-label">Spreads Shown</div><div class="kpi-val">${rows.length}</div><div class="kpi-sub">from ${(DATA.spreads || []).length} liquid</div></div>
+        <div class="kpi"><div class="kpi-label">Top RoR / Trade</div><div class="kpi-val pos">${topRor ? fmtPct(topRor.ror, 1) : "-"}</div><div class="kpi-sub">${topRor ? topRor.ticker + " " + topRor.expiry : "-"}</div></div>
+        <div class="kpi"><div class="kpi-label">Top Ann. RoR</div><div class="kpi-val">${topAnn ? fmtPct(topAnn.ann_ror, 0) : "-"}</div><div class="kpi-sub">${topAnn ? topAnn.ticker + " " + fmtUsd(topAnn.credit_usd, 0) : "-"}</div></div>
+        <div class="kpi"><div class="kpi-label">Avg Max Risk</div><div class="kpi-val">${rows.length ? fmtUsd(avgRisk, 0) : "-"}</div><div class="kpi-sub">defined collateral</div></div>
+      `;
+
+      const list = document.getElementById("spr-list");
+      if (!rows.length) {
+        list.innerHTML = `<div class="empty">No credit spreads match your current filters. Try raising Max Risk or changing dates.</div>`;
+        return;
+      }
+
+      list.innerHTML = rows.slice(0, 40).map(r => {
+        const isBull = r.spread_type === "BULL_PUT";
+        const typeCls = isBull ? "pill-green" : "pill-amber";
+        const sideChar = isBull ? "P" : "C";
+        const label = isBull ? "BULL PUT" : "BEAR CALL";
+        return `
+          <div class="card">
+            <div class="card-hdr">
+              <div>
+                <div class="ticker-badge">
+                  <span>${r.ticker}</span>
+                  <span class="pill ${typeCls}">${label}</span>
+                </div>
+                <div class="sub-txt">Sell <strong>${fmtStrike(r.short_strike)}${sideChar}</strong> / Buy <strong>${fmtStrike(r.long_strike)}${sideChar}</strong> (${fmtStrike(r.width)}w)</div>
+                <div class="sub-txt">Exp <strong>${r.expiry}</strong> (${r.dte} DTE) · Spot ${fmtUsd(r.spot, 2)}</div>
+              </div>
+              <div style="text-align:right">
+                <div class="pill pill-green">${fmtPct(r.ror, 1)} RoR</div>
+                <div class="sub-txt" style="margin-top:3px"><strong>${fmtUsd(r.credit_usd, 0)}</strong> / ${fmtUsd(r.max_risk, 0)} risk</div>
+              </div>
+            </div>
+            <div class="earn-row">${earningsBadgeHtml(r.next_earnings, r.days_to_earnings, r.earnings_before_expiry)}</div>
+            <div class="metrics">
+              <div class="m-item"><span class="m-lbl">Net Credit</span><span class="m-val pos">${fmtUsd(r.credit_usd, 0)} (${fmtPct(r.credit_pct_width, 0)}w)</span></div>
+              <div class="m-item"><span class="m-lbl">Max Risk</span><span class="m-val">${fmtUsd(r.max_risk, 0)}</span></div>
+              <div class="m-item"><span class="m-lbl">Ann. RoR</span><span class="m-val">${fmtPct(r.ann_ror, 0)}</span></div>
+              <div class="m-item"><span class="m-lbl">POP / Short Δ</span><span class="m-val">${fmtPct(r.pop, 0)} / ${r.short_delta.toFixed(2)}Δ</span></div>
+              <div class="m-item"><span class="m-lbl">Breakeven</span><span class="m-val">${fmtUsd(r.breakeven, 2)}</span></div>
+              <div class="m-item"><span class="m-lbl">OTM / Short OI</span><span class="m-val">${fmtPct(r.otm_pct, 1)} / ${r.short_oi}</span></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
     function renderOptions() {
       const q = document.getElementById("opt-search").value.trim().toUpperCase();
       const sortBy = document.getElementById("opt-sort").value;
@@ -471,6 +629,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       rows = rows.filter(r => (r.collateral || 0) <= state.optCollat);
       if (state.optDelta === "SAFE") rows = rows.filter(r => r.abs_delta >= 0.12 && r.abs_delta <= 0.25);
       if (state.optDelta === "BAL") rows = rows.filter(r => r.abs_delta >= 0.25 && r.abs_delta <= 0.35);
+      if (state.optNoEarn) rows = rows.filter(r => !r.earnings_before_expiry);
 
       rows.sort((a, b) => (b[sortBy] || 0) - (a[sortBy] || 0));
 
@@ -484,13 +643,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         });
       }
 
-      // KPIs
       const topYld = rows[0];
       const topCash = rows.slice().sort((a, b) => (b.premium_usd || 0) - (a.premium_usd || 0))[0];
       document.getElementById("opt-kpis").innerHTML = `
         <div class="kpi"><div class="kpi-label">Contracts Shown</div><div class="kpi-val">${rows.length}</div><div class="kpi-sub">from ${(DATA.options || []).length} liquid</div></div>
         <div class="kpi"><div class="kpi-label">Top Ann. Yield</div><div class="kpi-val pos">${topYld ? fmtPct(topYld.ann_yield, 0) : "-"}</div><div class="kpi-sub">${topYld ? topYld.ticker + " " + topYld.expiry : "-"}</div></div>
-        <div class="kpi"><div class="kpi-label">Highest Cash</div><div class="kpi-val">${topCash ? fmtUsd(topCash.premium_usd, 0) : "-"}</div><div class="kpi-sub">${topCash ? topCash.ticker + " $" + topCash.strike : "-"}</div></div>
+        <div class="kpi"><div class="kpi-label">Highest Cash</div><div class="kpi-val">${topCash ? fmtUsd(topCash.premium_usd, 0) : "-"}</div><div class="kpi-sub">${topCash ? topCash.ticker + " " + fmtStrike(topCash.strike) : "-"}</div></div>
         <div class="kpi"><div class="kpi-label">GARP Shortlist</div><div class="kpi-val">${(DATA.stocks || []).length}</div><div class="kpi-sub">of ${DATA.meta.universe_count || 503} S&amp;P 500</div></div>
       `;
 
@@ -509,7 +667,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               <div>
                 <div class="ticker-badge">
                   <span>${r.ticker}</span>
-                  <span class="pill ${sideBadge}">${r.side} ${fmtUsd(r.strike, 2)}</span>
+                  <span class="pill ${sideBadge}">${r.side} ${fmtStrike(r.strike)}</span>
                 </div>
                 <div class="sub-txt">Exp <strong>${r.expiry}</strong> (${r.dte} DTE) · Spot ${fmtUsd(r.spot, 2)}</div>
               </div>
@@ -518,6 +676,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                 <div class="sub-txt" style="margin-top:3px"><strong>${fmtUsd(r.premium_usd, 0)}</strong> cash</div>
               </div>
             </div>
+            <div class="earn-row">${earningsBadgeHtml(r.next_earnings, r.days_to_earnings, r.earnings_before_expiry)}</div>
             <div class="metrics">
               <div class="m-item"><span class="m-lbl">Bid / Ask</span><span class="m-val">${fmtUsd(r.bid, 2)} / ${fmtUsd(r.ask, 2)}</span></div>
               <div class="m-item"><span class="m-lbl">Collateral</span><span class="m-val">${fmtUsd(r.collateral, 0)}</span></div>
@@ -556,12 +715,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       const upCount = (DATA.stocks || []).filter(r => (r.pct_above_200dma ?? -1) >= 0).length;
       const avgPe = rows.length ? rows.reduce((s, r) => s + (r.forward_pe || 0), 0) / rows.length : 0;
-      const avgRoic = rows.length ? rows.reduce((s, r) => s + (r.roic || 0), 0) / rows.length : 0;
+      const soonEarn = rows.filter(r => r.days_to_earnings != null && r.days_to_earnings <= 30).length;
       document.getElementById("stk-kpis").innerHTML = `
         <div class="kpi"><div class="kpi-label">Showing</div><div class="kpi-val">${rows.length}</div><div class="kpi-sub">GARP passing stocks</div></div>
         <div class="kpi"><div class="kpi-label">Above 200DMA</div><div class="kpi-val pos">${upCount}</div><div class="kpi-sub">in uptrend</div></div>
         <div class="kpi"><div class="kpi-label">Avg Fwd P/E</div><div class="kpi-val">${avgPe.toFixed(1)}x</div><div class="kpi-sub">filtered group</div></div>
-        <div class="kpi"><div class="kpi-label">Avg ROIC</div><div class="kpi-val">${fmtPct(avgRoic, 1)}</div><div class="kpi-sub">capital efficiency</div></div>
+        <div class="kpi"><div class="kpi-label">Earnings ≤30d</div><div class="kpi-val warn">${soonEarn}</div><div class="kpi-sub">upcoming reports</div></div>
       `;
 
       const list = document.getElementById("stk-list");
@@ -588,6 +747,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                 <span class="pill ${trendCls}">200D ${fmtPct(r.pct_above_200dma, 1, true)}</span>
               </div>
             </div>
+            <div class="earn-row">${earningsBadgeHtml(r.next_earnings, r.days_to_earnings, false)}</div>
             <div class="metrics">
               <div class="m-item"><span class="m-lbl">Fwd P/E / PEG</span><span class="m-val">${r.forward_pe ? r.forward_pe.toFixed(1) + "x" : "-"} / ${r.effective_peg ? r.effective_peg.toFixed(2) : "-"}</span></div>
               <div class="m-item"><span class="m-lbl">Rev / EPS Gr</span><span class="m-val pos">${fmtPct(r.rev_growth_ttm, 1)} / ${fmtPct(r.eff_eps_growth, 1)}</span></div>
@@ -601,23 +761,24 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       }).join("");
     }
 
-    function wireChips(containerId, onSelect) {
+    function wireChips(containerId, onSelect, onToggle) {
       const box = document.getElementById(containerId);
       box.addEventListener("click", (e) => {
         const btn = e.target.closest(".chip");
         if (!btn) return;
-        const val = btn.dataset.val;
-        if (val === "ONE_PER_TICKER") {
-          state.optOnePerTicker = !state.optOnePerTicker;
-          btn.classList.toggle("active", state.optOnePerTicker);
-          renderOptions();
+        const toggleKey = btn.dataset.toggle;
+        if (toggleKey) {
+          state[toggleKey] = !state[toggleKey];
+          const cls = toggleKey.includes("NoEarn") ? "active-green" : "active";
+          btn.classList.toggle(cls, state[toggleKey]);
+          if (onToggle) onToggle();
           return;
         }
         box.querySelectorAll(".chip").forEach(c => {
-          if (c.dataset.val !== "ONE_PER_TICKER") c.classList.remove("active");
+          if (!c.dataset.toggle) c.classList.remove("active");
         });
         btn.classList.add("active");
-        onSelect(val);
+        onSelect(btn.dataset.val);
       });
     }
 
@@ -639,6 +800,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     function updateHeaderAndViews() {
       document.getElementById("updated-stamp").textContent = "Updated " + formatLocalTime(DATA.meta);
       document.getElementById("research-content").innerHTML = simpleMarkdown(DATA.research_md);
+      renderSpreads();
       renderOptions();
       renderStocks();
     }
@@ -656,7 +818,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           updateHeaderAndViews();
         }
       } catch (_) {
-        // Keep currently loaded data on offline/local file:// preview
+        // Keep inline snapshot if offline/local file://
       } finally {
         if (showFeedback && btn) {
           btn.textContent = "✓ Updated";
@@ -673,16 +835,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       if (initialized) return;
       initialized = true;
 
-      // Mark "Best 1 / Stock" active initially
-      const oneBtn = document.querySelector('[data-val="ONE_PER_TICKER"]');
-      if (oneBtn) oneBtn.classList.add("active");
+      wireChips("spr-type-chips", v => { state.sprType = v; renderSpreads(); });
+      wireChips("spr-dte-chips", v => { state.sprDte = v; renderSpreads(); });
+      wireChips("spr-risk-chips", v => { state.sprMaxRisk = Number(v); renderSpreads(); });
+      wireChips("spr-extra-chips", v => { state.sprDelta = v; renderSpreads(); }, renderSpreads);
 
       wireChips("opt-side-chips", v => { state.optSide = v; renderOptions(); });
       wireChips("opt-dte-chips", v => { state.optDte = v; renderOptions(); });
       wireChips("opt-collat-chips", v => { state.optCollat = Number(v); renderOptions(); });
-      wireChips("opt-delta-chips", v => { state.optDelta = v; renderOptions(); });
+      wireChips("opt-delta-chips", v => { state.optDelta = v; renderOptions(); }, renderOptions);
+
       wireChips("stk-trend-chips", v => { state.stkTrend = v; renderStocks(); });
 
+      document.getElementById("spr-search").addEventListener("input", renderSpreads);
+      document.getElementById("spr-sort").addEventListener("change", renderSpreads);
       document.getElementById("opt-search").addEventListener("input", renderOptions);
       document.getElementById("opt-sort").addEventListener("change", renderOptions);
       document.getElementById("stk-search").addEventListener("input", renderStocks);
@@ -694,7 +860,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           const tab = btn.dataset.tab;
-          ["options", "stocks", "research"].forEach(t => {
+          ["spreads", "options", "stocks", "research"].forEach(t => {
             document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
           });
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -704,7 +870,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       updateHeaderAndViews();
     }
 
-    // Initialize immediately, then pull cache-busted latest data.json over HTTP
     init();
     fetchLatestData(false);
   </script>
@@ -719,10 +884,12 @@ def main() -> None:
     stocks_csv = OUTPUT_DIR / "garp_shortlist.csv"
     all_csv = OUTPUT_DIR / "sp500_all.csv"
     options_csv = OUTPUT_DIR / "options_scan.csv"
+    spreads_csv = OUTPUT_DIR / "credit_spreads.csv"
     research_md_path = OUTPUT_DIR / "deep_dive_research.md"
 
     stocks = clean_records(pd.read_csv(stocks_csv)) if stocks_csv.exists() else []
     options = clean_records(pd.read_csv(options_csv)) if options_csv.exists() else []
+    spreads = clean_records(pd.read_csv(spreads_csv)) if spreads_csv.exists() else []
     universe_count = len(pd.read_csv(all_csv)) if all_csv.exists() else 503
     research_md = research_md_path.read_text(encoding="utf-8") if research_md_path.exists() else ""
 
@@ -735,9 +902,11 @@ def main() -> None:
             "universe_count": universe_count,
             "shortlist_count": len(stocks),
             "options_count": len(options),
+            "spreads_count": len(spreads),
         },
         "stocks": stocks,
         "options": options,
+        "spreads": spreads,
         "research_md": research_md,
     }
 
@@ -750,7 +919,7 @@ def main() -> None:
     (DOCS_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
     print(f"[saved] {DOCS_DIR / 'index.html'} ({len(html):,} bytes)")
-    print(f"[saved] {DOCS_DIR / 'data.json'} ({len(data_json_str):,} bytes)")
+    print(f"[saved] {DOCS_DIR / 'data.json'} ({len(data_json_str):,} bytes) | spreads={len(spreads)} options={len(options)} stocks={len(stocks)}")
 
 
 if __name__ == "__main__":

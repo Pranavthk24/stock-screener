@@ -13,7 +13,7 @@ import argparse
 import json
 import math
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -67,6 +67,8 @@ TV_COLUMNS = [
     "dividend_yield_recent",
     "price_target_1y",
     "average_volume_30d_calc",
+    "earnings_release_next_date",
+    "earnings_release_next_trading_date_fq",
 ]
 
 
@@ -164,6 +166,19 @@ def fetch_sp500_snapshot(cache_ttl_hours: float = 6.0, refresh: bool = False) ->
         ma50_vs_200 = ((sma50 - sma200) / sma200) if (sma50 and sma200 and sma200 > 0) else None
         analyst_upside = ((target_1y - price) / price) if (price and target_1y and price > 0) else None
 
+        # Next earnings date (Unix timestamp -> YYYY-MM-DD)
+        today_utc = date.today()
+        next_earn_date: str | None = None
+        days_to_earnings: int | None = None
+        for ts_key in ("earnings_release_next_date", "earnings_release_next_trading_date_fq"):
+            ts_val = safe_float(raw.get(ts_key))
+            if ts_val and ts_val > 0:
+                cand = datetime.fromtimestamp(ts_val, timezone.utc).date()
+                if cand >= today_utc:
+                    next_earn_date = cand.isoformat()
+                    days_to_earnings = (cand - today_utc).days
+                    break
+
         rows.append(
             {
                 "ticker": str(raw.get("name", "")).strip(),
@@ -206,6 +221,8 @@ def fetch_sp500_snapshot(cache_ttl_hours: float = 6.0, refresh: bool = False) ->
                 "div_yield": pct_to_dec(raw.get("dividend_yield_recent")),
                 "target_1y": target_1y,
                 "analyst_upside": analyst_upside,
+                "next_earnings": next_earn_date,
+                "days_to_earnings": days_to_earnings,
             }
         )
 
@@ -344,6 +361,10 @@ def format_display_table(df: pd.DataFrame, top_n: int) -> pd.DataFrame:
             "FCFYld": sub["fcf_yield"].map(lambda x: f"{x*100:.1f}%" if pd.notna(x) else "-"),
             "vs200D": sub["pct_above_200dma"].map(lambda x: f"{x*100:+.1f}%" if pd.notna(x) else "-"),
             "Upside": sub["analyst_upside"].map(lambda x: f"{x*100:+.1f}%" if pd.notna(x) else "-"),
+            "NextEarn": [
+                f"{d} ({int(n)}d)" if (pd.notna(d) and pd.notna(n)) else "-"
+                for d, n in zip(sub.get("next_earnings", [None] * len(sub)), sub.get("days_to_earnings", [None] * len(sub)))
+            ],
             "Score": sub["garp_score"].map(lambda x: f"{x:.1f}"),
         }
     )
