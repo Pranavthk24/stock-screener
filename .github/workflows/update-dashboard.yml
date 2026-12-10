@@ -33,6 +33,9 @@ jobs:
       - name: Run Live Options Premium Scanner
         run: python options_scanner.py --min-delta 0.12 --max-delta 0.42 --top 15
 
+      - name: Generate Live Research Brief
+        run: python generate_research.py
+
       - name: Build Mobile Web Dashboard
         run: python build_dashboard.py
 

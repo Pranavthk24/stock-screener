@@ -1,97 +1,87 @@
-# S&P 500 Quality Growth / GARP Deep-Dive Research Report
+# Live S&P 500 GARP & Options Research Brief
 
-**Date:** December 7, 2026  
-**Source Data:** Live S&P 500 screen (503 constituents -> 21 passing strict GARP/Quality filters) + current earnings & news research  
-**Disclaimer:** This report is for research and educational purposes only and is not personalized financial advice.
-
----
-
-## 1. Macro & Sector Context Behind the Screen
-
-A striking pattern emerged in the top 20 GARP rankings: **many of the highest-scoring stocks (`STX`, `LRCX`, `AMAT`, `AVGO`, `RDDT`, `VRT`) are trading 16%–34% below their 200-day moving averages.**
-
-Why? Late 2026 has brought a sharp **valuation reset and sentiment rotation across AI infrastructure and semiconductor stocks** driven by:
-- Investor skepticism over whether hyperscaler AI capex can keep accelerating ("AI ceiling" fears).
-- Profit-taking and analyst price-target trims after stretched mid-2026 multiples.
-- Geopolitical / export-control overhangs (e.g., proposed MATCH Act rules affecting semiconductor toolmakers' China revenue).
-
-Meanwhile, **actual reported earnings and revenue growth remain strong across most of these companies.** This splits our shortlist into two actionable buckets:
-1. **Constructive Uptrend + Reasonable Valuation:** Companies beating estimates while holding above their 200DMA (`NTAP`, `APP`, `APH`, `TEL`, `V`, `CSCO`).
-2. **Deep-Pullback Contrarian GARP:** High-ROIC leaders trading at compressed multiples well below their 200DMA (`AVGO`, `AMAT`, `LRCX`, `RDDT`, `STX`)—potentially attractive long-term entries, but requiring patience/technical confirmation to avoid catching a falling knife.
+**Auto-Generated:** December 10, 2026 (05:34 PM)  
+**Universe:** 503 S&P 500 stocks → **22 passing GARP/Quality filters** | **231 liquid credit spreads** | **258 single-leg options**  
+**Note:** Auto-updated on every scheduled scan. For research/educational use only, not financial advice.
 
 ---
 
-## 2. Deep-Dive Profiles on Top 5 Standout Candidates
-
-### 1) NetApp (`NTAP`) — Best Balance of Value, Quality, and Trend
-| Price | Market Cap | Fwd P/E | Eff. PEG | TTM Rev Growth | Op Margin | ROIC | FCF Yield | vs 200DMA | GARP Score |
-|------:|-----------:|--------:|---------:|---------------:|----------:|-----:|----------:|----------:|-----------:|
-| $173.09 | $34B | 15.5x | 0.52 | +20.3% | 26.1% | 43.1% | 5.7% | **+8.6%** | **64.8 (#4)** |
-
-- **Bull Thesis:** Unlike semicap hardware names in steep downtrends, NetApp is showing *both* accelerating fundamentals and positive technical momentum. In its latest fiscal Q2, revenue jumped **35% YoY to $2.30B**, all-flash array revenue surged **45% YoY**, and management closed ~450 enterprise AI data-infrastructure deals before raising full-year revenue guidance by ~$950M (EPS guidance $11.10–$11.40). At 15.5x forward earnings with a 5.7% FCF yield (~100% returned via buybacks and dividends), valuation leaves a real margin of safety.
-- **Key Risks:** Rising memory/NAND component costs have pressured hardware gross margins. Watch whether ONTAP software/public-cloud mix continues offsetting hardware cost inflation.
-- **Role in Watchlist:** Core GARP compounder with lower volatility than pure-play chipmakers.
+## 1. Live Market Regime & Shortlist Snapshot
+- **Trend Split:** **7 stocks above 200DMA** (constructive uptrend) vs. **15 stocks below 200DMA** (pullback/reset setups).
+- **Shortlist Averages:** Forward P/E `20.6x`, YoY Revenue Growth `28.8%`, ROIC `32.8%`.
+- **Top Uptrend Names:** `NTAP`, `CSCO`, `APP`, `V`, `COP`, `FFIV`
+- **Deepest Quality Pullbacks:** `CIEN` (-42.1%), `RDDT` (-37.1%), `LRCX` (-36.6%), `VRT` (-36.5%), `AMAT` (-33.3%)
 
 ---
 
-### 2) Broadcom (`AVGO`) — Mega-Cap AI Silicon & Software Leader on Pullback
-| Price | Market Cap | Fwd P/E | Eff. PEG | TTM Rev Growth | Op Margin | ROIC | FCF Yield | vs 200DMA | GARP Score |
-|------:|-----------:|--------:|---------:|---------------:|----------:|-----:|----------:|----------:|-----------:|
-| $308.88 | $1,474B | 26.4x | 0.67 | +48.7% | 48.6% | 26.1% | 2.7% | -15.9% | **63.7 (#5)** |
-
-- **IMMINENT CATALYST:** Broadcom reports **Q4 FY2026 earnings on Wednesday, December 9, 2026 (after market close)**—just 2 days from now. Avoid initiating an oversized position blindly ahead of a major binary earnings print.
-- **Bull Thesis:** Broadcom dominates custom AI accelerators (XPUs for Google, Meta, and newer programs like OpenAI/Anthropic) and high-speed AI cluster networking, cushioned by high-margin VMware infrastructure software. Management guided Q4 revenue to ~$34.8B (including $21.7B in AI chip sales) and previously outlined AI revenue potentially doubling from ~$58B in FY26 toward ~$115B in FY27. After pulling back from mid-2026 highs near $481, the forward multiple has compressed meaningfully.
-- **Key Risks:** Towering expectations into the Dec 9 report; high customer concentration among a handful of hyperscalers; sector-wide AI capex digestion risk.
-- **Role in Watchlist:** High-conviction watchlist leader—re-evaluate after the Dec 9 earnings call and FY27 AI guidance confirmation.
-
----
-
-### 3) Applied Materials (`AMAT`) & Lam Research (`LRCX`) — Semicap Equipment Oligopoly Reset
-| Ticker | Price | Market Cap | Fwd P/E | Eff. PEG | TTM Rev Growth | Op Margin | ROIC | FCF Yield | vs 200DMA | Score |
-|:-------|------:|-----------:|--------:|---------:|---------------:|----------:|-----:|----------:|----------:|------:|
-| **LRCX** | $187.06 | $234B | 19.4x | 0.50 | +33.4% | 37.0% | 53.5% | 2.8% | -33.6% | **70.2 (#2)** |
-| **AMAT** | $307.38 | $244B | 15.9x | 0.42 | +21.4% | 32.9% | 34.4% | 2.5% | -31.1% | **66.9 (#3)** |
-
-- **Bull Thesis:** Both sit at the heart of unavoidable secular complexity in chip manufacturing (High-Bandwidth Memory, Gate-All-Around transistors, advanced packaging). After stretching past 50x earnings earlier in 2026, multiples have reset down to 16x–19x forward earnings despite strong margins, high ROIC, and massive capital return (e.g., Lam's $25B share repurchase authorization).
-- **Key Risks:**
-  1. **China & Export Controls:** Roughly ~35% China revenue exposure makes both sensitive to export-control legislation (e.g., proposed MATCH Act).
-  2. **Downtrend Momentum:** Trading >30% below their 200DMAs signals active institutional de-risking.
-- **Role in Watchlist:** High-quality contrarian candidates—better suited for staged/tranche entries *after* price stabilizes (e.g., reclaiming the 50DMA or forming a multi-week base) rather than catching a falling knife.
+## 2. Live Upcoming Earnings Calendar (Nearest First)
+- **`TXN`** (Texas Instruments Incorporated) — **`2027-01-26`** (47 days away)
+- **`FFIV`** (F5, Inc.) — **`2027-01-26`** (47 days away)
+- **`STX`** (Seagate Technology Holdings PLC) — **`2027-01-27`** (48 days away)
+- **`LRCX`** (Lam Research Corporation) — **`2027-01-27`** (48 days away)
+- **`APH`** (Amphenol Corporation Class A) — **`2027-01-27`** (48 days away)
+- **`TEL`** (TE Connectivity plc) — **`2027-01-27`** (48 days away)
+- **`V`** (Visa Inc. Class A) — **`2027-01-28`** (49 days away)
+- **`JCI`** (Johnson Controls International plc) — **`2027-02-03`** (55 days away)
+- **`KLAC`** (KLA Corporation) — **`2027-02-04`** (56 days away)
+- **`PH`** (Parker-Hannifin Corporation) — **`2027-02-04`** (56 days away)
 
 ---
 
-### 4) AppLovin (`APP`) & Reddit (`RDDT`) — High-Margin Software & Ad-Tech Growth
-| Ticker | Price | Market Cap | Fwd P/E | Eff. PEG | TTM Rev Growth | Op Margin | ROIC | FCF Yield | vs 200DMA | Score |
-|:-------|------:|-----------:|--------:|---------:|---------------:|----------:|-----:|----------:|----------:|------:|
-| **APP** | $405.21 | $134B | 24.9x | 1.50 | +37.8% | **78.1%** | **85.0%** | 3.7% | **+0.4%** | **54.4 (#9)** |
-| **RDDT** | $100.66 | $19B | 18.4x | 0.77 | **+62.2%** | 29.4% | 31.8% | **6.2%** | -32.6% | **61.0 (#6)** |
+## 3. Top 6 Live GARP Spotlights & Best Spread Setups
 
-- **AppLovin (`APP`):** Now a pure-play, ultra-high-margin ad-tech software engine (AXON) following divestiture of its legacy Apps segment (~88% gross margins, 78% operating margin, aggressive buybacks). Holding right at its 200DMA while much of tech corrected. **Risk:** Tougher YoY growth comps ahead; high stock volatility on any slight deceleration.
-- **Reddit (`RDDT`):** Fast-growing social/ad platform (~91% gross margins, +62% YoY revenue growth, 6.2% FCF yield) augmented by AI data-licensing agreements and lower-funnel ad expansion, now at ~18.4x forward earnings after a steep pullback. **Risk:** Elevated stock-based compensation (SBC), insider selling, and reliance on Google organic search referral traffic.
+### 1) NetApp, Inc. (`NTAP`) — Uptrend Leader (Score 62.4)
+- **Valuation & Growth:** Price `$172.75` | Mkt Cap `$34B` | Fwd P/E `15.4x` | Eff. PEG `0.51` | Rev Growth `20.3%` | Fwd EPS `43.4%`
+- **Quality & Trend:** Op Margin `26.1%` | ROIC `43.1%` | FCF Yield `5.7%` | vs 200DMA `+7.7%` | 1Y Target `+19.1%` | **Next Earnings:** `2027-03-04 (84d)`
+- **Recent News:** NetApp, Inc. (NTAP) stock price, news, quote and history - Yahoo Finance UK
+- **Recent News:** Should You Be Adding NetApp (NASDAQ:NTAP) To Your Watchlist Today? - Moomoo
+
+### 2) Cisco Systems, Inc. (`CSCO`) — Uptrend Leader (Score 52.1)
+- **Valuation & Growth:** Price `$116.08` | Mkt Cap `$458B` | Fwd P/E `21.1x` | Eff. PEG `0.71` | Rev Growth `16.1%` | Fwd EPS `46.7%`
+- **Quality & Trend:** Op Margin `27.0%` | ROIC `21.1%` | FCF Yield `3.0%` | vs 200DMA `+11.3%` | 1Y Target `+12.4%` | **Next Earnings:** `2027-02-17 (69d)`
+- **Best Live Bull Put Spread:** Exp `2027-01-22` (43 DTE) · Sell `$110P` / Buy `$107P` (`$3w`) → **$98 credit** / **$202 max risk** (**48.9% RoR**, 69% POP, OI 30) *(before earnings)*
+- **Top Monthly Put:** Exp `2027-01-15` `$110P` → **$332** cash on `$11,000` collateral (3.0% ROC / 31% ann., -0.31Δ)
+- **Recent News:** Cisco Systems, Inc. (CSCO) Is a Trending Stock: Facts to Know Before Betting on It - Yahoo Finance
+- **Recent News:** What Will Decide Cisco Stock Over The Coming Six Months? - Trefis
+
+### 3) AppLovin Corp. Class A (`APP`) — Uptrend Leader (Score 51.9)
+- **Valuation & Growth:** Price `$438.37` | Mkt Cap `$145B` | Fwd P/E `26.9x` | Eff. PEG `1.60` | Rev Growth `37.8%` | Fwd EPS `9.8%`
+- **Quality & Trend:** Op Margin `78.1%` | ROIC `85.0%` | FCF Yield `3.4%` | vs 200DMA `+8.5%` | 1Y Target `+7.2%` | **Next Earnings:** `2027-02-17 (69d)`
+- **Best Live Bull Put Spread:** Exp `2027-01-15` (36 DTE) · Sell `$420P` / Buy `$400P` (`$20w`) → **$760 credit** / **$1240 max risk** (**61.3% RoR**, 63% POP, OI 229) *(before earnings)*
+- **Top Monthly Put:** Exp `2027-01-15` `$420P` → **$2570** cash on `$42,000` collateral (6.1% ROC / 62% ann., -0.37Δ)
+- **Recent News:** AppLovin (APP) Up 12.6% Since Last Earnings Report: Can It Continue? - Yahoo Finance
+- **Recent News:** Wall Street Shrugs Off Short Seller Report on AppLovin as Stock Surges 11% - 24/7 Wall St.
+
+### 4) Seagate Technology Holdings PLC (`STX`) — Pullback GARP (Score 82.3)
+- **Valuation & Growth:** Price `$504.57` | Mkt Cap `$116B` | Fwd P/E `12.5x` | Eff. PEG `0.28` | Rev Growth `44.4%` | Fwd EPS `112.5%`
+- **Quality & Trend:** Op Margin `40.5%` | ROIC `92.0%` | FCF Yield `3.6%` | vs 200DMA `-29.0%` | 1Y Target `+95.7%` | **Next Earnings:** `2027-01-27 (48d)`
+- **Best Live Bull Put Spread:** Exp `2026-12-18` (8 DTE) · Sell `$487.5P` / Buy `$475P` (`$12.5w`) → **$550 credit** / **$700 max risk** (**78.6% RoR**, 62% POP, OI 80) *(before earnings)*
+- **Top Monthly Put:** Exp `2026-12-31` `$490P` → **$3310** cash on `$49,000` collateral (6.8% ROC / 117% ann., -0.40Δ)
+- **Recent News:** Seagate Technology Holdings plc (STX) interactive stock chart - Yahoo Finance Australia
+- **Recent News:** Will Seagate's Edge IoT Business Maintain Its Growth Trajectory? - TradingView
+
+### 5) Broadcom Inc. (`AVGO`) — Pullback GARP (Score 76.9)
+- **Valuation & Growth:** Price `$322.66` | Mkt Cap `$1540B` | Fwd P/E `16.5x` | Eff. PEG `0.37` | Rev Growth `66.7%` | Fwd EPS `110.7%`
+- **Quality & Trend:** Op Margin `51.7%` | ROIC `28.9%` | FCF Yield `2.9%` | vs 200DMA `-12.1%` | 1Y Target `+56.0%` | **Next Earnings:** `2027-03-11 (91d)`
+- **Best Live Bull Put Spread:** Exp `2026-12-31` (21 DTE) · Sell `$310P` / Buy `$305P` (`$5w`) → **$185 credit** / **$315 max risk** (**58.7% RoR**, 64% POP, OI 495) *(before earnings)*
+- **Top Monthly Put:** Exp `2026-12-31` `$315P` → **$1395** cash on `$31,500` collateral (4.4% ROC / 77% ann., -0.40Δ)
+- **Recent News:** Broadcom beats on earnings and issues strong guidance as AI chip sales soar 245% - CNBC
+- **Recent News:** What to Watch for in Broadcom Earnings as AI Jitters Pressure Shares - Morningstar
+
+### 6) Lam Research Corporation (`LRCX`) — Pullback GARP (Score 69.1)
+- **Valuation & Growth:** Price `$177.87` | Mkt Cap `$222B` | Fwd P/E `18.4x` | Eff. PEG `0.47` | Rev Growth `33.4%` | Fwd EPS `43.7%`
+- **Quality & Trend:** Op Margin `37.0%` | ROIC `53.5%` | FCF Yield `2.9%` | vs 200DMA `-36.6%` | 1Y Target `+101.4%` | **Next Earnings:** `2027-01-27 (48d)`
+- **Best Live Bull Put Spread:** Exp `2026-12-18` (8 DTE) · Sell `$167.5P` / Buy `$165P` (`$2.5w`) → **$105 credit** / **$145 max risk** (**72.4% RoR**, 70% POP, OI 61) *(before earnings)*
+- **Top Monthly Put:** Exp `2027-01-22` `$175P` → **$1545** cash on `$17,500` collateral (8.8% ROC / 75% ann., -0.42Δ)
+- **Recent News:** Lam Research Corporation (LRCX) stock price, news, quote and history - Yahoo Finance Singapore
+- **Recent News:** What Moved Lam Research Stock On Thursday? - Trefis
 
 ---
 
-### 5) Seagate Technology (`STX`) — Top Quantitative Score, Peak-Cycle Caution
-| Price | Market Cap | Fwd P/E | Eff. PEG | TTM Rev Growth | Op Margin | ROIC | FCF Yield | vs 200DMA | GARP Score |
-|------:|-----------:|--------:|---------:|---------------:|----------:|-----:|----------:|----------:|-----------:|
-| $507.71 | $117B | 12.6x | 0.28 | +44.4% | 40.5% | 92.0% | 3.6% | -28.4% | **82.8 (#1)** |
-
-- **Why #1 Quantitatively — And Why to Be Careful:** Seagate's HAMR/Mozaic nearline HDD ramp has driven record +61% quarterly revenue growth, soaring margins, rapid debt paydown, and hyperscale capacity reportedly sold out into 2027—leaving it at just 12.6x forward earnings. However, **Goldman Sachs recently downgraded STX from Buy to Neutral** (cutting target from $900 to $700) on classic **cyclical peak** concerns: hardware storage historically looks cheapest on P/E right near cycle peaks before competitors expand supply or hyperscalers digest inventory.
-- **Role in Watchlist:** Higher-beta tactical/cyclical trade rather than a "buy and forget" compounder; requires strict position sizing and stop-loss/risk rules.
-
----
-
-## 3. Non-Tech Diversification Picks from the Shortlist
-
-To avoid building a portfolio that is 100% correlated to AI/semiconductors, three strong non-tech names also passed the GARP screen:
-- **Visa (`V`, #15):** `66.5%` operating margin, `41.0%` ROIC, `+14.8%` revenue growth, `+23.1%` above 200DMA—classic defensive quality compounder at 29.0x forward P/E.
-- **TE Connectivity (`TEL`, #17):** `15.7x` forward P/E, `0.84` PEG, `5.5%` FCF yield, `+1.4%` above 200DMA—diversified industrial/auto/data-connectivity exposure.
-- **ConocoPhillips (`COP`, #14):** `11.6x` forward P/E, `6.8%` FCF yield, `+10.4%` above 200DMA—energy cash-flow hedge against inflation/geopolitical shocks.
-
----
-
-## 4. Suggested Next Steps
-
-1. **Wait for Dec 9 `AVGO` Earnings:** Watch Broadcom's Q4 report and FY27 AI commentary—it will likely set the tone for the entire AI/semi group (`AVGO`, `LRCX`, `AMAT`, `STX`, `VRT`).
-2. **Backtest This GARP Strategy:** Build a historical backtester to test whether combining these GARP filters with a trend filter (e.g., only buying stocks above their 50DMA or 200DMA) improves risk-adjusted returns (Sharpe ratio & max drawdown).
-3. **Set Up Automated Alerts / Watchlist Tracking:** Track key entry levels (e.g., `AMAT`/`LRCX` reclaiming 50DMA, `NTAP` pullbacks to support, `AVGO` post-earnings reaction) before risking real capital.
+## 4. Non-Tech Diversification Picks Passing Today
+- **`LRCX`** (Lam Research Corporation — Producer Manufacturing): Fwd P/E `18.4x`, ROIC `53.5%`, FCF Yield `2.9%`, 200DMA `-36.6%`, Next Earn `2027-01-27`
+- **`AMAT`** (Applied Materials, Inc. — Producer Manufacturing): Fwd P/E `15.2x`, ROIC `34.4%`, FCF Yield `2.6%`, 200DMA `-33.3%`, Next Earn `2027-02-18`
+- **`FIX`** (Comfort Systems USA, Inc. — Industrial Services): Fwd P/E `21.1x`, ROIC `51.6%`, FCF Yield `6.5%`, 200DMA `-32.2%`, Next Earn `2027-02-25`
+- **`V`** (Visa Inc. Class A — Finance): Fwd P/E `28.6x`, ROIC `41.0%`, FCF Yield `2.8%`, 200DMA `+20.9%`, Next Earn `2027-01-28`
+- **`COP`** (ConocoPhillips — Energy Minerals): Fwd P/E `11.3x`, ROIC `13.1%`, FCF Yield `7.0%`, 200DMA `+7.4%`, Next Earn `2027-02-11`
+- **`PH`** (Parker-Hannifin Corporation — Producer Manufacturing): Fwd P/E `24.9x`, ROIC `14.9%`, FCF Yield `3.3%`, 200DMA `-2.1%`, Next Earn `2027-02-04`
