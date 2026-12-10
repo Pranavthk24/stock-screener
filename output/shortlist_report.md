@@ -1,4 +1,4 @@
-# S&P 500 Quality Growth / GARP Shortlist (2026-12-10 17:23)
+# S&P 500 Quality Growth / GARP Shortlist (2026-12-10 23:27)
 
 - **Universe screened**: 503 S&P 500 stocks
 - **Passed filters**: 22 stocks
@@ -21,3 +21,10 @@
 |     13 | VRT      | Vertiv Holdings Co. Clas | Electronic Technol | $170.46   | $66B     | 23.7x   |  0.82 | 35.3%   | 34.5%    | 20.9%   | 27.2%  | 4.8%     | -36.5%   | +84.4%   | 2027-02-24 (76d) |    46.3 |
 |     14 | APH      | Amphenol Corporation Cla | Electronic Technol | $73.26    | $181B    | 25.9x   |  0.89 | 57.6%   | 23.0%    | 28.7%   | 22.0%  | 2.8%     | -3.5%    | +51.7%   | 2027-01-27 (48d) |    46   |
 |     15 | V        | Visa Inc. Class A        | Finance            | $430.51   | $798B    | 28.6x   |  1.59 | 14.8%   | 23.1%    | 66.5%   | 41.0%  | 2.8%     | +20.9%   | +7.4%    | 2027-01-28 (49d) |    45.9 |
+|     16 | COP      | ConocoPhillips           | Energy Minerals    | $135.20   | $160B    | 11.3x   |  0.59 | 13.5%   | 25.7%    | 24.9%   | 13.1%  | 7.0%     | +7.4%    | +14.4%   | 2027-02-11 (63d) |    44.4 |
+|     17 | FFIV     | F5, Inc.                 | Technology Service | $387.27   | $22B     | 21.8x   |  0.84 | 10.6%   | 41.9%    | 24.2%   | 18.0%  | 3.9%     | +4.1%    | +14.8%   | 2027-01-26 (47d) |    41.7 |
+|     18 | TEL      | TE Connectivity plc      | Electronic Technol | $198.97   | $57B     | 14.6x   |  0.78 | 15.2%   | 23.5%    | 21.5%   | 17.6%  | 6.0%     | -5.5%    | +31.6%   | 2027-01-27 (48d) |    41.6 |
+|     19 | TXN      | Texas Instruments Incorp | Electronic Technol | $269.79   | $247B    | 29.8x   |  1.88 | 20.3%   | 17.6%    | 41.1%   | 22.7%  | 3.0%     | -0.2%    | +26.8%   | 2027-01-26 (47d) |    39.4 |
+|     20 | PH       | Parker-Hannifin Corporat | Producer Manufactu | $924.22   | $117B    | 24.9x   |  1.24 | 11.9%   | 27.5%    | 21.7%   | 14.9%  | 3.3%     | -2.1%    | +25.5%   | 2027-02-04 (56d) |    29.8 |
+|     21 | JCI      | Johnson Controls Interna | Producer Manufactu | $133.64   | $80B     | 21.2x   |  0.95 | 8.8%    | 34.9%    | 15.6%   | 12.9%  | 4.1%     | -6.2%    | +32.2%   | 2027-02-03 (55d) |    28.7 |
+|     22 | A        | Agilent Technologies, In | Health Technology  | $176.63   | $50B     | 26.0x   |  1.3  | 8.7%    | 32.2%    | 24.4%   | 14.0%  | 2.6%     | +23.9%   | +15.5%   | 2027-03-02 (82d) |    27.6 |
