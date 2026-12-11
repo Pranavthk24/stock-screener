@@ -1,4 +1,4 @@
-# S&P 500 Quality Growth / GARP Shortlist (2026-12-11 08:41)
+# S&P 500 Quality Growth / GARP Shortlist (2026-12-11 10:38)
 
 - **Universe screened**: 503 S&P 500 stocks
 - **Passed filters**: 22 stocks
@@ -16,7 +16,7 @@
 |      8 | KLAC     | KLA Corporation          | Electronic Technol | $136.25   | $178B    | 23.6x   |  0.7  | 15.8%   | 44.4%    | 42.7%   | 44.8%  | 2.3%     | -25.0%   | +60.7%   | 2027-02-04 (55d) |    55.8 |
 |      9 | CSCO     | Cisco Systems, Inc.      | Electronic Technol | $116.08   | $458B    | 21.1x   |  0.71 | 16.1%   | 46.7%    | 27.0%   | 21.1%  | 3.0%     | +11.3%   | +12.4%   | 2027-02-17 (68d) |    52.1 |
 |     10 | APP      | AppLovin Corp. Class A   | Technology Service | $438.37   | $145B    | 26.9x   |  1.6  | 37.8%   | 9.8%     | 78.1%   | 85.0%  | 3.4%     | +8.5%    | +7.2%    | 2027-02-17 (68d) |    51.9 |
-|     11 | CIEN     | Ciena Corporation        | Electronic Technol | $233.57   | $33B     | 19.0x   |  0.48 | 35.6%   | 111.4%   | 15.2%   | 15.8%  | 2.1%     | -42.1%   | +76.9%   | 2027-03-08 (87d) |    48.4 |
+|     11 | CIEN     | Ciena Corporation        | Electronic Technol | $233.57   | $33B     | 19.0x   |  0.48 | 35.6%   | 111.4%   | 15.2%   | 15.8%  | 2.1%     | -42.1%   | +74.6%   | 2027-03-08 (87d) |    48.4 |
 |     12 | FIX      | Comfort Systems USA, Inc | Industrial Service | $1,078.59 | $38B     | 21.1x   |  1.05 | 50.7%   | 10.2%    | 16.7%   | 51.6%  | 6.5%     | -32.2%   | +62.6%   | 2027-02-25 (76d) |    46.3 |
 |     13 | VRT      | Vertiv Holdings Co. Clas | Electronic Technol | $170.46   | $66B     | 23.7x   |  0.82 | 35.3%   | 34.5%    | 20.9%   | 27.2%  | 4.8%     | -36.5%   | +84.4%   | 2027-02-24 (75d) |    46.3 |
 |     14 | APH      | Amphenol Corporation Cla | Electronic Technol | $73.26    | $181B    | 25.9x   |  0.89 | 57.6%   | 23.0%    | 28.7%   | 22.0%  | 2.8%     | -3.5%    | +51.7%   | 2027-01-27 (47d) |    46   |

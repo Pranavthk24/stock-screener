@@ -1,6 +1,6 @@
 # Live S&P 500 GARP & Options Research Brief
 
-**Auto-Generated:** December 11, 2026 (08:41 AM)  
+**Auto-Generated:** December 11, 2026 (10:39 AM)  
 **Universe:** 503 S&P 500 stocks → **22 passing GARP/Quality filters** | **231 liquid credit spreads** | **259 single-leg options**  
 **Note:** Auto-updated on every scheduled scan. For research/educational use only, not financial advice.
 
@@ -33,8 +33,8 @@
 ### 1) NetApp, Inc. (`NTAP`) — Uptrend Leader (Score 62.4)
 - **Valuation & Growth:** Price `$172.75` | Mkt Cap `$34B` | Fwd P/E `15.4x` | Eff. PEG `0.51` | Rev Growth `20.3%` | Fwd EPS `43.4%`
 - **Quality & Trend:** Op Margin `26.1%` | ROIC `43.1%` | FCF Yield `5.7%` | vs 200DMA `+7.7%` | 1Y Target `+19.1%` | **Next Earnings:** `2027-03-04 (83d)`
+- **Recent News:** NetApp, Inc. (NTAP) Stock Price, News, Quote & History - Yahoo! Finance Canada
 - **Recent News:** NetApp, Inc. (NTAP) stock price, news, quote and history - Yahoo Finance UK
-- **Recent News:** Should You Be Adding NetApp (NASDAQ:NTAP) To Your Watchlist Today? - Moomoo
 
 ### 2) Cisco Systems, Inc. (`CSCO`) — Uptrend Leader (Score 52.1)
 - **Valuation & Growth:** Price `$116.08` | Mkt Cap `$458B` | Fwd P/E `21.1x` | Eff. PEG `0.71` | Rev Growth `16.1%` | Fwd EPS `46.7%`
@@ -57,8 +57,8 @@
 - **Quality & Trend:** Op Margin `40.5%` | ROIC `92.0%` | FCF Yield `3.6%` | vs 200DMA `-29.0%` | 1Y Target `+95.7%` | **Next Earnings:** `2027-01-27 (47d)`
 - **Best Live Bull Put Spread:** Exp `2026-12-18` (7 DTE) · Sell `$487.5P` / Buy `$475P` (`$12.5w`) → **$550 credit** / **$700 max risk** (**78.6% RoR**, 62% POP, OI 80) *(before earnings)*
 - **Top Monthly Put:** Exp `2026-12-31` `$490P` → **$3310** cash on `$49,000` collateral (6.8% ROC / 123% ann., -0.40Δ)
-- **Recent News:** Will Seagate's Edge IoT Business Maintain Its Growth Trajectory? - Yahoo Finance
-- **Recent News:** A 63-Year-Old Who Bought 1,000 Seagate Shares at $257 Just Watched the AI Selloff Send It Down 6%. Here's What's Left of Her $292,000 Gain - 24/7 Wall St.
+- **Recent News:** Seagate Technology Holdings plc (STX) stock price, news, quote and history - Yahoo Finance Singapore
+- **Recent News:** Will Seagate's Edge IoT Business Maintain Its Growth Trajectory? - TradingView
 
 ### 5) Broadcom Inc. (`AVGO`) — Pullback GARP (Score 76.9)
 - **Valuation & Growth:** Price `$322.66` | Mkt Cap `$1540B` | Fwd P/E `16.4x` | Eff. PEG `0.36` | Rev Growth `66.7%` | Fwd EPS `111.2%`
@@ -73,6 +73,8 @@
 - **Quality & Trend:** Op Margin `37.0%` | ROIC `53.5%` | FCF Yield `2.9%` | vs 200DMA `-36.6%` | 1Y Target `+99.3%` | **Next Earnings:** `2027-01-27 (47d)`
 - **Best Live Bull Put Spread:** Exp `2026-12-18` (7 DTE) · Sell `$167.5P` / Buy `$165P` (`$2.5w`) → **$105 credit** / **$145 max risk** (**72.4% RoR**, 70% POP, OI 61) *(before earnings)*
 - **Top Monthly Put:** Exp `2027-01-22` `$175P` → **$1545** cash on `$17,500` collateral (8.8% ROC / 77% ann., -0.42Δ)
+- **Recent News:** Lam Research (LRCX) Stock Sees Modest Fair Value Cut As Analysts Trim Targets - Yahoo Finance
+- **Recent News:** What Moved Lam Research Stock On Thursday? - Trefis
 
 ---
 

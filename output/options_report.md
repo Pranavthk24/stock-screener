@@ -1,4 +1,4 @@
-# Live Options & Credit Spreads Scan (2026-12-11 08:41)
+# Live Options & Credit Spreads Scan (2026-12-11 10:39)
 
 - **Tickers scanned:** 22 (STX, AVGO, LRCX, AMAT, NTAP, RDDT, KEYS, KLAC, CSCO, APP, CIEN, FIX, VRT, APH, V, COP, FFIV, TEL, TXN, PH, JCI, A)
 - **Filters:** OTM `0.12–0.42` |Delta|, `3–55` DTE, Bid-Ask spread `<= 20%`, OI `>= 10` (or Vol `>= 5`)
