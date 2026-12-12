@@ -1,6 +1,6 @@
 # Live S&P 500 GARP & Options Research Brief
 
-**Auto-Generated:** December 12, 2026 (08:57 AM)  
+**Auto-Generated:** December 12, 2026 (10:45 AM)  
 **Universe:** 503 S&P 500 stocks → **23 passing GARP/Quality filters** | **153 liquid credit spreads** | **161 single-leg options**  
 **Note:** Auto-updated on every scheduled scan. For research/educational use only, not financial advice.
 
