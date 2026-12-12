@@ -1,89 +1,84 @@
 # Live S&P 500 GARP & Options Research Brief
 
-**Auto-Generated:** December 11, 2026 (06:55 PM)  
-**Universe:** 503 S&P 500 stocks → **23 passing GARP/Quality filters** | **529 liquid credit spreads** | **536 single-leg options**  
+**Auto-Generated:** December 12, 2026 (07:27 AM)  
+**Universe:** 503 S&P 500 stocks → **23 passing GARP/Quality filters** | **153 liquid credit spreads** | **161 single-leg options**  
 **Note:** Auto-updated on every scheduled scan. For research/educational use only, not financial advice.
 
 ---
 
 ## 1. Live Market Regime & Shortlist Snapshot
-- **Trend Split:** **9 stocks above 200DMA** (constructive uptrend) vs. **14 stocks below 200DMA** (pullback/reset setups).
-- **Shortlist Averages:** Forward P/E `21.3x`, YoY Revenue Growth `28.7%`, ROIC `33.0%`.
+- **Trend Split:** **8 stocks above 200DMA** (constructive uptrend) vs. **15 stocks below 200DMA** (pullback/reset setups).
+- **Shortlist Averages:** Forward P/E `21.2x`, YoY Revenue Growth `28.7%`, ROIC `33.0%`.
 - **Top Uptrend Names:** `NTAP`, `APP`, `CSCO`, `V`, `COP`, `FFIV`
-- **Deepest Quality Pullbacks:** `CIEN` (-41.0%), `RDDT` (-35.9%), `VRT` (-35.8%), `LRCX` (-34.7%), `TPL` (-32.7%)
+- **Deepest Quality Pullbacks:** `CIEN` (-39.7%), `RDDT` (-36.1%), `VRT` (-35.7%), `LRCX` (-35.0%), `TPL` (-33.7%)
 
 ---
 
 ## 2. Live Upcoming Earnings Calendar (Nearest First)
-- **`TXN`** (Texas Instruments Incorporated) — **`2027-01-26`** (46 days away)
-- **`FFIV`** (F5, Inc.) — **`2027-01-26`** (46 days away)
-- **`STX`** (Seagate Technology Holdings PLC) — **`2027-01-27`** (47 days away)
-- **`LRCX`** (Lam Research Corporation) — **`2027-01-27`** (47 days away)
-- **`APH`** (Amphenol Corporation Class A) — **`2027-01-27`** (47 days away)
-- **`TEL`** (TE Connectivity plc) — **`2027-01-27`** (47 days away)
-- **`V`** (Visa Inc. Class A) — **`2027-01-28`** (48 days away)
-- **`JCI`** (Johnson Controls International plc) — **`2027-02-03`** (54 days away)
-- **`KLAC`** (KLA Corporation) — **`2027-02-04`** (55 days away)
-- **`PH`** (Parker-Hannifin Corporation) — **`2027-02-04`** (55 days away)
+- **`TXN`** (Texas Instruments Incorporated) — **`2027-01-26`** (45 days away)
+- **`FFIV`** (F5, Inc.) — **`2027-01-26`** (45 days away)
+- **`STX`** (Seagate Technology Holdings PLC) — **`2027-01-27`** (46 days away)
+- **`LRCX`** (Lam Research Corporation) — **`2027-01-27`** (46 days away)
+- **`APH`** (Amphenol Corporation Class A) — **`2027-01-27`** (46 days away)
+- **`TEL`** (TE Connectivity plc) — **`2027-01-27`** (46 days away)
+- **`V`** (Visa Inc. Class A) — **`2027-01-28`** (47 days away)
+- **`JCI`** (Johnson Controls International plc) — **`2027-02-03`** (53 days away)
+- **`KLAC`** (KLA Corporation) — **`2027-02-04`** (54 days away)
+- **`PH`** (Parker-Hannifin Corporation) — **`2027-02-04`** (54 days away)
 
 ---
 
 ## 3. Top 6 Live GARP Spotlights & Best Spread Setups
 
-### 1) NetApp, Inc. (`NTAP`) — Uptrend Leader (Score 63.7)
-- **Valuation & Growth:** Price `$165.14` | Mkt Cap `$32B` | Fwd P/E `14.7x` | Eff. PEG `0.49` | Rev Growth `20.3%` | Fwd EPS `43.4%`
-- **Quality & Trend:** Op Margin `26.1%` | ROIC `43.1%` | FCF Yield `5.9%` | vs 200DMA `+2.7%` | 1Y Target `+24.6%` | **Next Earnings:** `2027-03-04 (83d)`
-- **Best Live Bull Put Spread:** Exp `2027-01-15` (35 DTE) · Sell `$160P` / Buy `$155P` (`$5w`) → **$195 credit** / **$305 max risk** (**63.9% RoR**, 62% POP, OI 332) *(before earnings)*
-- **Top Monthly Put:** Exp `2027-01-15` `$160P` → **$810** cash on `$16,000` collateral (5.1% ROC / 53% ann., -0.38Δ)
+### 1) NetApp, Inc. (`NTAP`) — Uptrend Leader (Score 63.5)
+- **Valuation & Growth:** Price `$164.13` | Mkt Cap `$32B` | Fwd P/E `14.6x` | Eff. PEG `0.48` | Rev Growth `20.3%` | Fwd EPS `43.4%`
+- **Quality & Trend:** Op Margin `26.1%` | ROIC `43.1%` | FCF Yield `6.0%` | vs 200DMA `+2.1%` | 1Y Target `+25.4%` | **Next Earnings:** `2027-03-04 (82d)`
 - **Recent News:** NetApp, Inc. (NTAP) Stock Price, News, Quote & History - Yahoo! Finance Canada
 - **Recent News:** NetApp, Inc. (NTAP) stock price, news, quote and history - Yahoo Finance UK
 
-### 2) AppLovin Corp. Class A (`APP`) — Uptrend Leader (Score 54.0)
-- **Valuation & Growth:** Price `$451.74` | Mkt Cap `$150B` | Fwd P/E `27.7x` | Eff. PEG `1.65` | Rev Growth `37.8%` | Fwd EPS `9.8%`
-- **Quality & Trend:** Op Margin `78.1%` | ROIC `85.0%` | FCF Yield `3.3%` | vs 200DMA `+11.8%` | 1Y Target `+4.0%` | **Next Earnings:** `2027-02-17 (68d)`
-- **Best Live Bull Put Spread:** Exp `2027-01-15` (35 DTE) · Sell `$430P` / Buy `$420P` (`$10w`) → **$450 credit** / **$550 max risk** (**81.8% RoR**, 64% POP, OI 250) *(before earnings)*
-- **Top Monthly Put:** Exp `2027-01-15` `$440P` → **$2885** cash on `$44,000` collateral (6.6% ROC / 68% ann., -0.41Δ)
-- **Recent News:** APP Stock Quote Price and Forecast - CNN
-- **Recent News:** AppLovin Corp. (APP) Gets Double Boost From Investors, Analyst - Yahoo Finance
+### 2) AppLovin Corp. Class A (`APP`) — Uptrend Leader (Score 53.5)
+- **Valuation & Growth:** Price `$448.53` | Mkt Cap `$149B` | Fwd P/E `27.5x` | Eff. PEG `1.64` | Rev Growth `37.8%` | Fwd EPS `9.8%`
+- **Quality & Trend:** Op Margin `78.1%` | ROIC `85.0%` | FCF Yield `3.3%` | vs 200DMA `+11.0%` | 1Y Target `+4.8%` | **Next Earnings:** `2027-02-17 (67d)`
+- **Top Monthly Put:** Exp `2027-01-15` `$420P` → **$2075** cash on `$42,000` collateral (4.9% ROC / 53% ann., -0.32Δ)
+- **Recent News:** AppLovin shares volatile after Culper Research short report - Yahoo Finance
+- **Recent News:** AppLovin Stock Adds To Rebound Rally After JPMorgan Upgrade - Investor's Business Daily
 
-### 3) Cisco Systems, Inc. (`CSCO`) — Uptrend Leader (Score 52.2)
-- **Valuation & Growth:** Price `$118.75` | Mkt Cap `$468B` | Fwd P/E `21.5x` | Eff. PEG `0.73` | Rev Growth `16.1%` | Fwd EPS `46.7%`
-- **Quality & Trend:** Op Margin `27.0%` | ROIC `21.1%` | FCF Yield `2.9%` | vs 200DMA `+13.6%` | 1Y Target `+9.9%` | **Next Earnings:** `2027-02-17 (68d)`
-- **Best Live Bull Put Spread:** Exp `2026-12-31` (20 DTE) · Sell `$116P` / Buy `$115P` (`$1w`) → **$38 credit** / **$62 max risk** (**60.0% RoR**, 63% POP, OI 80) *(before earnings)*
-- **Top Monthly Put:** Exp `2026-12-31` `$116P` → **$312** cash on `$11,600` collateral (2.7% ROC / 49% ann., -0.37Δ)
+### 3) Cisco Systems, Inc. (`CSCO`) — Uptrend Leader (Score 51.9)
+- **Valuation & Growth:** Price `$117.58` | Mkt Cap `$464B` | Fwd P/E `21.3x` | Eff. PEG `0.72` | Rev Growth `16.1%` | Fwd EPS `46.7%`
+- **Quality & Trend:** Op Margin `27.0%` | ROIC `21.1%` | FCF Yield `3.0%` | vs 200DMA `+12.5%` | 1Y Target `+11.0%` | **Next Earnings:** `2027-02-17 (67d)`
 - **Recent News:** Cisco Systems, Inc. (CSCO) Is a Trending Stock: Facts to Know Before Betting on It - Yahoo Finance
-- **Recent News:** What Will Decide Cisco Stock Over The Coming Six Months? - Trefis
+- **Recent News:** CSCO Stock Price and Chart — NASDAQ:CSCO - TradingView
 
-### 4) Seagate Technology Holdings PLC (`STX`) — Pullback GARP (Score 82.3)
-- **Valuation & Growth:** Price `$508.46` | Mkt Cap `$117B` | Fwd P/E `12.6x` | Eff. PEG `0.28` | Rev Growth `44.4%` | Fwd EPS `112.5%`
-- **Quality & Trend:** Op Margin `40.5%` | ROIC `92.0%` | FCF Yield `3.6%` | vs 200DMA `-28.5%` | 1Y Target `+94.2%` | **Next Earnings:** `2027-01-27 (47d)`
-- **Best Live Bull Put Spread:** Exp `2027-01-15` (35 DTE) · Sell `$480P` / Buy `$470P` (`$10w`) → **$510 credit** / **$490 max risk** (**104.1% RoR**, 65% POP, OI 160) *(before earnings)*
-- **Top Monthly Put:** Exp `2026-12-31` `$500P` → **$3575** cash on `$50,000` collateral (7.1% ROC / 130% ann., -0.42Δ)
+### 4) Seagate Technology Holdings PLC (`STX`) — Pullback GARP (Score 82.1)
+- **Valuation & Growth:** Price `$509.54` | Mkt Cap `$117B` | Fwd P/E `12.6x` | Eff. PEG `0.28` | Rev Growth `44.4%` | Fwd EPS `112.5%`
+- **Quality & Trend:** Op Margin `40.5%` | ROIC `92.0%` | FCF Yield `3.6%` | vs 200DMA `-28.3%` | 1Y Target `+93.8%` | **Next Earnings:** `2027-01-27 (46d)`
+- **Best Live Bull Put Spread:** Exp `2026-12-18` (6 DTE) · Sell `$487.5P` / Buy `$482.5P` (`$5w`) → **$235 credit** / **$265 max risk** (**88.7% RoR**, 66% POP, OI 198) *(before earnings)*
+- **Top Monthly Put:** Exp `2027-01-22` `$500P` → **$5095** cash on `$50,000` collateral (10.2% ROC / 91% ann., -0.41Δ)
 - **Recent News:** Will Seagate's Edge IoT Business Maintain Its Growth Trajectory? - TradingView
 - **Recent News:** Seagate Technology Holdings plc (STX) interactive stock chart – Yahoo Finance - Yahoo Finance Singapore
 
-### 5) Broadcom Inc. (`AVGO`) — Pullback GARP (Score 75.7)
-- **Valuation & Growth:** Price `$351.42` | Mkt Cap `$1678B` | Fwd P/E `17.9x` | Eff. PEG `0.40` | Rev Growth `66.7%` | Fwd EPS `111.2%`
-- **Quality & Trend:** Op Margin `51.7%` | ROIC `28.9%` | FCF Yield `2.7%` | vs 200DMA `-4.3%` | 1Y Target `+43.0%` | **Next Earnings:** `2027-03-11 (90d)`
-- **Best Live Bull Put Spread:** Exp `2026-12-31` (20 DTE) · Sell `$340P` / Buy `$335P` (`$5w`) → **$210 credit** / **$290 max risk** (**72.4% RoR**, 64% POP, OI 134) *(before earnings)*
-- **Top Monthly Put:** Exp `2026-12-31` `$345P` → **$1458** cash on `$34,500` collateral (4.2% ROC / 77% ann., -0.40Δ)
+### 5) Broadcom Inc. (`AVGO`) — Pullback GARP (Score 75.4)
+- **Valuation & Growth:** Price `$350.80` | Mkt Cap `$1675B` | Fwd P/E `17.8x` | Eff. PEG `0.40` | Rev Growth `66.7%` | Fwd EPS `111.2%`
+- **Quality & Trend:** Op Margin `51.7%` | ROIC `28.9%` | FCF Yield `2.7%` | vs 200DMA `-4.4%` | 1Y Target `+43.2%` | **Next Earnings:** `2027-03-11 (89d)`
+- **Best Live Bull Put Spread:** Exp `2027-01-22` (41 DTE) · Sell `$335P` / Buy `$330P` (`$5w`) → **$207 credit** / **$293 max risk** (**70.9% RoR**, 64% POP, OI 63) *(before earnings)*
+- **Top Monthly Put:** Exp `2027-01-08` `$345P` → **$1740** cash on `$34,500` collateral (5.0% ROC / 68% ann., -0.42Δ)
 - **Recent News:** Broadcom beats on earnings and issues strong guidance as AI chip sales soar 245% - CNBC
 - **Recent News:** Broadcom gives upbeat outlook, tops revenue and earnings estimates - Yahoo Finance
 
-### 6) Lam Research Corporation (`LRCX`) — Pullback GARP (Score 69.4)
-- **Valuation & Growth:** Price `$183.18` | Mkt Cap `$229B` | Fwd P/E `19.0x` | Eff. PEG `0.49` | Rev Growth `33.4%` | Fwd EPS `43.7%`
-- **Quality & Trend:** Op Margin `37.0%` | ROIC `53.5%` | FCF Yield `2.9%` | vs 200DMA `-34.7%` | 1Y Target `+93.5%` | **Next Earnings:** `2027-01-27 (47d)`
-- **Best Live Bull Put Spread:** Exp `2027-01-22` (42 DTE) · Sell `$170P` / Buy `$165P` (`$5w`) → **$215 credit** / **$285 max risk** (**75.4% RoR**, 67% POP, OI 11) *(before earnings)*
-- **Top Monthly Put:** Exp `2027-01-08` `$180P` → **$1292** cash on `$18,000` collateral (7.2% ROC / 94% ann., -0.42Δ)
-- **Recent News:** Lam Research Corporation (LRCX) stock price, news, quote and history - Yahoo Finance Singapore
-- **Recent News:** Lam Research Keeps Sliding: Why New Street Sees 43% Upside - TIKR.com
+### 6) Lam Research Corporation (`LRCX`) — Pullback GARP (Score 69.2)
+- **Valuation & Growth:** Price `$182.15` | Mkt Cap `$228B` | Fwd P/E `18.9x` | Eff. PEG `0.48` | Rev Growth `33.4%` | Fwd EPS `43.7%`
+- **Quality & Trend:** Op Margin `37.0%` | ROIC `53.5%` | FCF Yield `2.9%` | vs 200DMA `-35.0%` | 1Y Target `+94.6%` | **Next Earnings:** `2027-01-27 (46d)`
+- **Best Live Bull Put Spread:** Exp `2026-12-18` (6 DTE) · Sell `$175P` / Buy `$170P` (`$5w`) → **$168 credit** / **$332 max risk** (**50.6% RoR**, 66% POP, OI 5885) *(before earnings)*
+- **Top Monthly Put:** Exp `2027-01-15` `$175P` → **$1240** cash on `$17,500` collateral (7.1% ROC / 76% ann., -0.38Δ)
+- **Recent News:** Lam Research (LRCX) Stock Sees Modest Fair Value Cut As Analysts Trim Targets - Yahoo Finance
+- **Recent News:** Lam Research (LRCX) Outperforms Broader Market: What You Need to Know - Nasdaq
 
 ---
 
 ## 4. Non-Tech Diversification Picks Passing Today
-- **`LRCX`** (Lam Research Corporation — Producer Manufacturing): Fwd P/E `19.0x`, ROIC `53.5%`, FCF Yield `2.9%`, 200DMA `-34.7%`, Next Earn `2027-01-27`
-- **`AMAT`** (Applied Materials, Inc. — Producer Manufacturing): Fwd P/E `16.0x`, ROIC `34.4%`, FCF Yield `2.5%`, 200DMA `-30.1%`, Next Earn `2027-02-18`
-- **`FIX`** (Comfort Systems USA, Inc. — Industrial Services): Fwd P/E `21.6x`, ROIC `51.6%`, FCF Yield `6.3%`, 200DMA `-30.5%`, Next Earn `2027-02-25`
-- **`V`** (Visa Inc. Class A — Finance): Fwd P/E `28.7x`, ROIC `41.0%`, FCF Yield `2.8%`, 200DMA `+20.9%`, Next Earn `2027-01-28`
-- **`COP`** (ConocoPhillips — Energy Minerals): Fwd P/E `10.9x`, ROIC `13.1%`, FCF Yield `7.2%`, 200DMA `+3.1%`, Next Earn `2027-02-11`
-- **`TPL`** (Texas Pacific Land Corporation — Miscellaneous): Fwd P/E `27.9x`, ROIC `36.7%`, FCF Yield `3.2%`, 200DMA `-32.7%`, Next Earn `2027-02-24`
+- **`LRCX`** (Lam Research Corporation — Producer Manufacturing): Fwd P/E `18.9x`, ROIC `53.5%`, FCF Yield `2.9%`, 200DMA `-35.0%`, Next Earn `2027-01-27`
+- **`AMAT`** (Applied Materials, Inc. — Producer Manufacturing): Fwd P/E `15.9x`, ROIC `34.4%`, FCF Yield `2.5%`, 200DMA `-30.3%`, Next Earn `2027-02-18`
+- **`FIX`** (Comfort Systems USA, Inc. — Industrial Services): Fwd P/E `21.5x`, ROIC `51.6%`, FCF Yield `6.3%`, 200DMA `-30.8%`, Next Earn `2027-02-25`
+- **`V`** (Visa Inc. Class A — Finance): Fwd P/E `28.5x`, ROIC `41.0%`, FCF Yield `2.8%`, 200DMA `+20.4%`, Next Earn `2027-01-28`
+- **`TPL`** (Texas Pacific Land Corporation — Miscellaneous): Fwd P/E `27.5x`, ROIC `36.7%`, FCF Yield `3.2%`, 200DMA `-33.7%`, Next Earn `2027-02-24`
+- **`COP`** (ConocoPhillips — Energy Minerals): Fwd P/E `10.7x`, ROIC `13.1%`, FCF Yield `7.3%`, 200DMA `+1.9%`, Next Earn `2027-02-11`
