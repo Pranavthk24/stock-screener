@@ -1,6 +1,6 @@
 # Live S&P 500 GARP & Options Research Brief
 
-**Auto-Generated:** December 12, 2026 (07:27 AM)  
+**Auto-Generated:** December 12, 2026 (08:57 AM)  
 **Universe:** 503 S&P 500 stocks → **23 passing GARP/Quality filters** | **153 liquid credit spreads** | **161 single-leg options**  
 **Note:** Auto-updated on every scheduled scan. For research/educational use only, not financial advice.
 
@@ -47,7 +47,7 @@
 - **Valuation & Growth:** Price `$117.58` | Mkt Cap `$464B` | Fwd P/E `21.3x` | Eff. PEG `0.72` | Rev Growth `16.1%` | Fwd EPS `46.7%`
 - **Quality & Trend:** Op Margin `27.0%` | ROIC `21.1%` | FCF Yield `3.0%` | vs 200DMA `+12.5%` | 1Y Target `+11.0%` | **Next Earnings:** `2027-02-17 (67d)`
 - **Recent News:** Cisco Systems, Inc. (CSCO) Is a Trending Stock: Facts to Know Before Betting on It - Yahoo Finance
-- **Recent News:** CSCO Stock Price and Chart — NASDAQ:CSCO - TradingView
+- **Recent News:** CSCO Stock Quote Price and Forecast - CNN
 
 ### 4) Seagate Technology Holdings PLC (`STX`) — Pullback GARP (Score 82.1)
 - **Valuation & Growth:** Price `$509.54` | Mkt Cap `$117B` | Fwd P/E `12.6x` | Eff. PEG `0.28` | Rev Growth `44.4%` | Fwd EPS `112.5%`
