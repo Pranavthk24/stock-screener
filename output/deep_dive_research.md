@@ -1,7 +1,7 @@
 # Live S&P 500 GARP & Options Research Brief
 
-**Auto-Generated:** December 14, 2026 (02:32 PM)  
-**Universe:** 503 S&P 500 stocks → **23 passing GARP/Quality filters** | **7 liquid credit spreads** | **6 single-leg options**  
+**Auto-Generated:** December 14, 2026 (02:34 PM)  
+**Universe:** 503 S&P 500 stocks → **23 passing GARP/Quality filters** | **3 liquid credit spreads** | **4 single-leg options**  
 **Note:** Auto-updated on every scheduled scan. For research/educational use only, not financial advice.
 
 ---
@@ -33,12 +33,14 @@
 ### 1) NetApp, Inc. (`NTAP`) — Uptrend Leader (Score 63.5)
 - **Valuation & Growth:** Price `$164.13` | Mkt Cap `$32B` | Fwd P/E `14.6x` | Eff. PEG `0.48` | Rev Growth `20.3%` | Fwd EPS `43.4%`
 - **Quality & Trend:** Op Margin `26.1%` | ROIC `43.1%` | FCF Yield `6.0%` | vs 200DMA `+2.1%` | 1Y Target `+25.4%` | **Next Earnings:** `2027-03-04 (80d)`
+- **Recent News:** NetApp, Inc. (NTAP) Stock Price, News, Quote & History - Yahoo! Finance Canada
+- **Recent News:** NetApp, Inc. (NTAP) stock price, news, quote and history - Yahoo Finance UK
 
 ### 2) AppLovin Corp. Class A (`APP`) — Uptrend Leader (Score 53.5)
 - **Valuation & Growth:** Price `$448.53` | Mkt Cap `$149B` | Fwd P/E `27.5x` | Eff. PEG `1.64` | Rev Growth `37.8%` | Fwd EPS `9.8%`
 - **Quality & Trend:** Op Margin `78.1%` | ROIC `85.0%` | FCF Yield `3.3%` | vs 200DMA `+11.0%` | 1Y Target `+4.8%` | **Next Earnings:** `2027-02-17 (65d)`
-- **Recent News:** AppLovin Stock Adds To Rebound Rally After JPMorgan Upgrade - Investor's Business Daily
 - **Recent News:** AppLovin shares volatile after Culper Research short report - Yahoo Finance
+- **Recent News:** AppLovin Stock Adds To Rebound Rally After JPMorgan Upgrade - Investor's Business Daily
 
 ### 3) Cisco Systems, Inc. (`CSCO`) — Uptrend Leader (Score 51.9)
 - **Valuation & Growth:** Price `$117.58` | Mkt Cap `$464B` | Fwd P/E `21.3x` | Eff. PEG `0.72` | Rev Growth `16.1%` | Fwd EPS `46.7%`
