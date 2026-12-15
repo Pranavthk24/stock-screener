@@ -1,31 +1,30 @@
-# S&P 500 Quality Growth / GARP Shortlist (2026-12-14 14:34)
+# S&P 500 Quality Growth / GARP Shortlist (2026-12-15 11:52)
 
 - **Universe screened**: 503 S&P 500 stocks
-- **Passed filters**: 23 stocks
+- **Passed filters**: 22 stocks
 - **Hard Filters**: Fwd P/E `8.0–35.0x`, Effective PEG `<= 2.2`, TTM Rev Growth `>= 8%`, Fwd Rev Growth `>= 6%`, EPS Growth `>= 8%`, Op Margin `>= 15%`, ROIC `>= 12%` (non-financials), ROE `>= 15%`, Positive FCF & D/E `<= 2.0x`
 
 |   Rank | Ticker   | Company                  | Sector             | Price     | MktCap   | FwdPE   |   PEG | RevGr   | FwdEPS   | OpMgn   | ROIC   | FCFYld   | vs200D   | Upside   | NextEarn         |   Score |
 |-------:|:---------|:-------------------------|:-------------------|:----------|:---------|:--------|------:|:--------|:---------|:--------|:-------|:---------|:---------|:---------|:-----------------|--------:|
-|      1 | STX      | Seagate Technology Holdi | Electronic Technol | $509.54   | $117B    | 12.6x   |  0.28 | 44.4%   | 112.5%   | 40.5%   | 92.0%  | 3.6%     | -28.3%   | +93.8%   | 2027-01-27 (44d) |    82.1 |
-|      2 | AVGO     | Broadcom Inc.            | Electronic Technol | $350.80   | $1,675B  | 17.8x   |  0.4  | 66.7%   | 111.2%   | 51.7%   | 28.9%  | 2.7%     | -4.4%    | +43.2%   | 2027-03-11 (87d) |    75.4 |
-|      3 | LRCX     | Lam Research Corporation | Producer Manufactu | $182.15   | $228B    | 18.9x   |  0.48 | 33.4%   | 43.7%    | 37.0%   | 53.5%  | 2.9%     | -35.0%   | +94.6%   | 2027-01-27 (44d) |    69.2 |
-|      4 | AMAT     | Applied Materials, Inc.  | Producer Manufactu | $309.87   | $246B    | 15.9x   |  0.42 | 21.4%   | 54.5%    | 32.9%   | 34.4%  | 2.5%     | -30.3%   | +79.0%   | 2027-02-18 (66d) |    65.4 |
-|      5 | NTAP     | NetApp, Inc.             | Electronic Technol | $164.13   | $32B     | 14.6x   |  0.48 | 20.3%   | 43.4%    | 26.1%   | 43.1%  | 6.0%     | +2.1%    | +25.4%   | 2027-03-04 (80d) |    63.5 |
-|      6 | RDDT     | Reddit, Inc. Class A     | Technology Service | $94.78    | $18B     | 17.3x   |  0.73 | 62.2%   | 11.8%    | 29.4%   | 31.8%  | 6.5%     | -36.1%   | +43.3%   | 2027-02-17 (65d) |    61.2 |
-|      7 | KEYS     | Keysight Technologies In | Electronic Technol | $295.84   | $50B     | 19.5x   |  0.54 | 33.2%   | 73.6%    | 27.9%   | 17.3%  | 3.5%     | -8.9%    | +32.4%   | 2027-02-23 (71d) |    58.3 |
-|      8 | KLAC     | KLA Corporation          | Electronic Technol | $142.10   | $185B    | 24.6x   |  0.73 | 15.8%   | 44.4%    | 42.7%   | 44.8%  | 2.2%     | -21.7%   | +54.1%   | 2027-02-04 (52d) |    56   |
-|      9 | APP      | AppLovin Corp. Class A   | Technology Service | $448.53   | $149B    | 27.5x   |  1.64 | 37.8%   | 9.8%     | 78.1%   | 85.0%  | 3.3%     | +11.0%   | +4.8%    | 2027-02-17 (65d) |    53.5 |
-|     10 | CSCO     | Cisco Systems, Inc.      | Electronic Technol | $117.58   | $464B    | 21.3x   |  0.72 | 16.1%   | 46.7%    | 27.0%   | 21.1%  | 3.0%     | +12.5%   | +11.0%   | 2027-02-17 (65d) |    51.9 |
-|     11 | CIEN     | Ciena Corporation        | Electronic Technol | $243.01   | $34B     | 19.8x   |  0.5  | 35.6%   | 111.4%   | 15.2%   | 15.8%  | 2.0%     | -39.7%   | +67.8%   | 2027-03-08 (84d) |    48.5 |
-|     12 | VRT      | Vertiv Holdings Co. Clas | Electronic Technol | $172.29   | $66B     | 24.0x   |  0.83 | 35.3%   | 34.5%    | 20.9%   | 27.2%  | 4.7%     | -35.7%   | +82.5%   | 2027-02-24 (72d) |    47.5 |
-|     13 | FIX      | Comfort Systems USA, Inc | Industrial Service | $1,098.47 | $38B     | 21.5x   |  1.07 | 50.7%   | 10.2%    | 16.7%   | 51.6%  | 6.3%     | -30.8%   | +59.6%   | 2027-02-25 (73d) |    47.3 |
-|     14 | APH      | Amphenol Corporation Cla | Electronic Technol | $74.54    | $184B    | 26.3x   |  0.91 | 57.6%   | 23.0%    | 28.7%   | 22.0%  | 2.8%     | -1.8%    | +49.1%   | 2027-01-27 (44d) |    47   |
-|     15 | V        | Visa Inc. Class A        | Finance            | $429.40   | $796B    | 28.5x   |  1.58 | 14.8%   | 23.1%    | 66.5%   | 41.0%  | 2.8%     | +20.4%   | +7.7%    | 2027-01-28 (45d) |    46.3 |
-|     16 | TPL      | Texas Pacific Land Corpo | Miscellaneous      | $254.99   | $18B     | 27.5x   |  2.16 | 25.3%   | 9.0%     | 75.5%   | 36.7%  | 3.2%     | -33.7%   | +45.6%   | 2027-02-24 (72d) |    44.8 |
-|     17 | COP      | ConocoPhillips           | Energy Minerals    | $128.37   | $152B    | 10.7x   |  0.56 | 13.5%   | 25.7%    | 24.9%   | 13.1%  | 7.3%     | +1.9%    | +20.5%   | 2027-02-11 (59d) |    43.6 |
-|     18 | FFIV     | F5, Inc.                 | Technology Service | $398.95   | $23B     | 22.5x   |  0.87 | 10.6%   | 41.9%    | 24.2%   | 18.0%  | 3.8%     | +7.1%    | +11.4%   | 2027-01-26 (43d) |    42.2 |
-|     19 | TEL      | TE Connectivity plc      | Electronic Technol | $206.20   | $59B     | 15.1x   |  0.81 | 15.2%   | 23.5%    | 21.5%   | 17.6%  | 5.8%     | -2.0%    | +27.0%   | 2027-01-27 (44d) |    41.8 |
-|     20 | TXN      | Texas Instruments Incorp | Electronic Technol | $275.85   | $252B    | 30.4x   |  1.93 | 20.3%   | 17.6%    | 41.1%   | 22.7%  | 2.9%     | +2.0%    | +24.0%   | 2027-01-26 (43d) |    39.2 |
-|     21 | PH       | Parker-Hannifin Corporat | Producer Manufactu | $935.62   | $118B    | 25.2x   |  1.25 | 11.9%   | 27.5%    | 21.7%   | 14.9%  | 3.3%     | -0.8%    | +24.0%   | 2027-02-04 (52d) |    30.4 |
-|     22 | JCI      | Johnson Controls Interna | Producer Manufactu | $134.19   | $81B     | 21.3x   |  0.96 | 8.8%    | 34.9%    | 15.6%   | 12.9%  | 4.1%     | -5.8%    | +31.7%   | 2027-02-03 (51d) |    30.1 |
-|     23 | A        | Agilent Technologies, In | Health Technology  | $176.13   | $50B     | 25.9x   |  1.29 | 8.7%    | 32.2%    | 24.4%   | 14.0%  | 2.6%     | +23.3%   | +15.8%   | 2027-03-02 (78d) |    28.5 |
+|      1 | STX      | Seagate Technology Holdi | Electronic Technol | $525.71   | $121B    | 13.0x   |  0.29 | 44.4%   | 112.5%   | 40.5%   | 92.0%  | 3.4%     | -26.1%   | +87.8%   | 2027-01-27 (43d) |    82.6 |
+|      2 | AVGO     | Broadcom Inc.            | Electronic Technol | $348.12   | $1,662B  | 17.7x   |  0.39 | 66.7%   | 111.2%   | 51.7%   | 28.9%  | 2.7%     | -5.2%    | +44.3%   | 2027-03-11 (86d) |    76.5 |
+|      3 | LRCX     | Lam Research Corporation | Producer Manufactu | $174.49   | $218B    | 18.1x   |  0.46 | 33.4%   | 43.7%    | 37.0%   | 53.5%  | 3.0%     | -37.7%   | +103.2%  | 2027-01-27 (43d) |    69.7 |
+|      4 | AMAT     | Applied Materials, Inc.  | Producer Manufactu | $297.27   | $236B    | 15.2x   |  0.4  | 21.4%   | 54.5%    | 32.9%   | 34.4%  | 2.6%     | -33.1%   | +86.6%   | 2027-02-18 (65d) |    65.9 |
+|      5 | NTAP     | NetApp, Inc.             | Electronic Technol | $164.91   | $32B     | 14.7x   |  0.49 | 20.3%   | 43.4%    | 26.1%   | 43.1%  | 6.0%     | +2.4%    | +24.8%   | 2027-03-04 (79d) |    62.9 |
+|      6 | RDDT     | Reddit, Inc. Class A     | Technology Service | $94.11    | $18B     | 17.2x   |  0.72 | 62.2%   | 11.8%    | 29.4%   | 31.8%  | 6.6%     | -36.5%   | +44.3%   | 2027-02-17 (64d) |    61.1 |
+|      7 | KLAC     | KLA Corporation          | Electronic Technol | $135.30   | $176B    | 23.4x   |  0.69 | 15.8%   | 44.4%    | 42.7%   | 44.8%  | 2.3%     | -25.4%   | +61.9%   | 2027-02-04 (51d) |    59   |
+|      8 | KEYS     | Keysight Technologies In | Electronic Technol | $303.38   | $52B     | 20.0x   |  0.56 | 33.2%   | 73.6%    | 27.9%   | 17.3%  | 3.4%     | -6.5%    | +29.1%   | 2027-02-23 (70d) |    57.3 |
+|      9 | APP      | AppLovin Corp. Class A   | Technology Service | $431.93   | $143B    | 26.5x   |  1.58 | 37.8%   | 9.8%     | 78.1%   | 85.0%  | 3.4%     | +6.9%    | +8.8%    | 2027-02-17 (64d) |    52.1 |
+|     10 | CSCO     | Cisco Systems, Inc.      | Electronic Technol | $119.01   | $469B    | 21.6x   |  0.73 | 16.1%   | 46.7%    | 27.0%   | 21.1%  | 2.9%     | +13.7%   | +9.6%    | 2027-02-17 (64d) |    50.9 |
+|     11 | CIEN     | Ciena Corporation        | Electronic Technol | $249.96   | $35B     | 20.1x   |  0.51 | 35.6%   | 114.1%   | 15.2%   | 15.8%  | 1.9%     | -37.9%   | +63.2%   | 2027-03-08 (83d) |    48.3 |
+|     12 | FIX      | Comfort Systems USA, Inc | Industrial Service | $1,091.75 | $38B     | 21.4x   |  1.06 | 50.7%   | 10.2%    | 16.7%   | 51.6%  | 6.4%     | -31.2%   | +60.6%   | 2027-02-25 (72d) |    46.6 |
+|     13 | VRT      | Vertiv Holdings Co. Clas | Electronic Technol | $170.58   | $66B     | 23.7x   |  0.82 | 35.3%   | 34.5%    | 20.9%   | 27.2%  | 4.8%     | -36.2%   | +84.3%   | 2027-02-24 (71d) |    46.6 |
+|     14 | APH      | Amphenol Corporation Cla | Electronic Technol | $72.75    | $180B    | 25.7x   |  0.89 | 57.6%   | 23.0%    | 28.7%   | 22.0%  | 2.9%     | -4.2%    | +52.8%   | 2027-01-27 (43d) |    46.4 |
+|     15 | V        | Visa Inc. Class A        | Finance            | $428.69   | $794B    | 28.5x   |  1.58 | 14.8%   | 23.1%    | 66.5%   | 41.0%  | 2.8%     | +20.0%   | +7.8%    | 2027-01-28 (44d) |    45.9 |
+|     16 | COP      | ConocoPhillips           | Energy Minerals    | $125.27   | $148B    | 10.5x   |  0.55 | 13.5%   | 25.6%    | 24.9%   | 13.1%  | 7.5%     | -0.6%    | +23.5%   | 2027-02-11 (58d) |    43.5 |
+|     17 | FFIV     | F5, Inc.                 | Technology Service | $394.22   | $22B     | 22.2x   |  0.86 | 10.6%   | 41.9%    | 24.2%   | 18.0%  | 3.9%     | +5.6%    | +12.8%   | 2027-01-26 (42d) |    41.7 |
+|     18 | TEL      | TE Connectivity plc      | Electronic Technol | $202.70   | $58B     | 14.8x   |  0.8  | 15.2%   | 23.5%    | 21.5%   | 17.6%  | 5.9%     | -3.6%    | +29.2%   | 2027-01-27 (43d) |    41.4 |
+|     19 | TXN      | Texas Instruments Incorp | Electronic Technol | $261.85   | $239B    | 28.9x   |  1.83 | 20.3%   | 17.6%    | 41.1%   | 22.7%  | 3.1%     | -3.3%    | +30.6%   | 2027-01-26 (42d) |    39.6 |
+|     20 | JCI      | Johnson Controls Interna | Producer Manufactu | $133.87   | $80B     | 21.2x   |  0.95 | 8.8%    | 34.9%    | 15.6%   | 12.9%  | 4.1%     | -6.0%    | +32.0%   | 2027-02-03 (50d) |    29.9 |
+|     21 | PH       | Parker-Hannifin Corporat | Producer Manufactu | $933.47   | $118B    | 25.1x   |  1.25 | 11.9%   | 27.5%    | 21.7%   | 14.9%  | 3.3%     | -1.0%    | +24.2%   | 2027-02-04 (51d) |    29.8 |
+|     22 | A        | Agilent Technologies, In | Health Technology  | $174.70   | $49B     | 25.7x   |  1.28 | 8.7%    | 32.2%    | 24.4%   | 14.0%  | 2.6%     | +22.1%   | +16.7%   | 2027-03-02 (77d) |    27.7 |
