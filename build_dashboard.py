@@ -21,6 +21,7 @@ import pandas as pd
 BASE_DIR = Path(__file__).resolve().parent
 OUTPUT_DIR = BASE_DIR / "output"
 DOCS_DIR = BASE_DIR / "docs"
+PAPER_DIR = BASE_DIR / "paper"
 
 
 def clean_records(df: pd.DataFrame) -> list[dict[str, Any]]:
@@ -452,7 +453,17 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div class="card-list" id="stk-list"></div>
     </section>
 
-    <!-- TAB 4: RESEARCH -->
+    <!-- TAB 4: PAPER TRADING -->
+    <section id="tab-paper" class="hidden">
+      <div class="kpi-grid" id="paper-kpis"></div>
+      <div class="notice">
+        <strong>Automated Paper Trading Lab (GitHub Actions):</strong> Runs every weekday automatically — <strong>Day-Trade Scan</strong> at 8:35 AM CT, <strong>NES Futures Close</strong> at 2:55 PM CT, and <strong>Day-Trade EOD Settle</strong> at 3:15 PM CT.
+        <a href="https://github.com/Pranavthk24/stock-screener/actions/workflows/paper-trading.yml" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;margin-left:6px">⚡ Run Paper Workflow</a>
+      </div>
+      <div id="paper-content"></div>
+    </section>
+
+    <!-- TAB 5: RESEARCH -->
     <section id="tab-research" class="hidden">
       <div class="research-box" id="research-content"></div>
     </section>
@@ -462,6 +473,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <button class="nav-btn active" data-tab="spreads">Spreads</button>
     <button class="nav-btn" data-tab="options">Options</button>
     <button class="nav-btn" data-tab="stocks">GARP</button>
+    <button class="nav-btn" data-tab="paper">Paper</button>
     <button class="nav-btn" data-tab="research">Research</button>
   </nav>
 
@@ -797,12 +809,179 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       return (meta && meta.updated_display) || "";
     }
 
+    function renderPaper() {
+      const p = DATA.paper || {};
+      const dt = p.daytrade_state || {};
+      const nes = p.nes_state || {};
+      const dtTrades = (p.daytrade_trades || []).slice().reverse();
+      const nesTrades = (p.nes_trades || []).slice().reverse();
+
+      const dtEq = dt.equity != null ? dt.equity : 10000;
+      const dtNet = dt.total_net_usd != null ? dt.total_net_usd : 0;
+      const dtWr = dt.closed_trades ? ((dt.wins / dt.closed_trades) * 100).toFixed(0) + "% win" : "0 closed";
+
+      const lm = nes.last_market || {};
+      const se = nes.strategy_e || {};
+      const sc = nes.strategy_c || {};
+      const esClose = lm.close || 0;
+      const eUnr = ((se.core_qty ? (esClose - se.core_entry) * 0.5 * se.core_qty : 0) + (se.tac_qty ? (esClose - se.tac_entry) * 0.5 * se.tac_qty : 0));
+      const cUnr = sc.qty ? (esClose - sc.avg_entry) * 0.5 * sc.qty : 0;
+      const eEqTv = (se.cash_tv != null ? se.cash_tv : 5000) + eUnr;
+      const eEqRh = (se.cash_rh != null ? se.cash_rh : 5000) + eUnr;
+      const cEqTv = (sc.cash_tv != null ? sc.cash_tv : 5000) + cUnr;
+      const cEqRh = (sc.cash_rh != null ? sc.cash_rh : 5000) + cUnr;
+
+      const ls = dt.last_scan || {};
+      const spyReg = ls.regime || "-";
+      const nesReg = lm.regime || "-";
+
+      document.getElementById("paper-kpis").innerHTML = `
+        <div class="kpi"><div class="kpi-label">Day-Trade ($10K)</div><div class="kpi-val ${dtNet >= 0 ? 'pos' : 'neg'}">${fmtUsd(dtEq, 2)}</div><div class="kpi-sub">${dtNet >= 0 ? '+' : ''}${fmtUsd(dtNet, 2)} · ${dtWr}</div></div>
+        <div class="kpi"><div class="kpi-label">NES Strat E ($5K)</div><div class="kpi-val ${eEqTv >= 5000 ? 'pos' : 'neg'}">${fmtUsd(eEqTv, 2)}</div><div class="kpi-sub">TV · RH ${fmtUsd(eEqRh, 2)}</div></div>
+        <div class="kpi"><div class="kpi-label">NES Strat C ($5K)</div><div class="kpi-val ${cEqTv >= 5000 ? 'pos' : 'neg'}">${fmtUsd(cEqTv, 2)}</div><div class="kpi-sub">TV · RH ${fmtUsd(cEqRh, 2)}</div></div>
+        <div class="kpi"><div class="kpi-label">Market Regimes</div><div class="kpi-val">${spyReg} / ${nesReg}</div><div class="kpi-sub">SPY 50d · ES 200d</div></div>
+      `;
+
+      // Day-Trade active pick or watchlist
+      const openTr = dt.open_trade || (ls.pick && ls.status && ls.status.startsWith("SETTLED") ? ls.pick : null);
+      let dtBody = "";
+      if (openTr) {
+        const isLong = openTr.side === "LONG";
+        const badgeCls = isLong ? "pill-green" : "pill-red";
+        const statusTxt = dt.open_trade ? "LIVE PAPER TRADE" : (ls.status || "SETTLED");
+        dtBody = `
+          <div class="card" style="border-color:var(--blue)">
+            <div class="card-hdr">
+              <div>
+                <div class="ticker-badge">
+                  <span>${openTr.ticker}</span>
+                  <span class="pill ${badgeCls}">${openTr.side}</span>
+                  <span class="pill pill-blue">${statusTxt}</span>
+                </div>
+                <div class="sub-txt">${openTr.date} · Prev RSI(2) ${openTr.prev_rsi2} · IBS ${openTr.prev_ibs} · Gap ${openTr.gap_pct >= 0 ? '+' : ''}${openTr.gap_pct}%</div>
+              </div>
+              <div style="text-align:right">
+                <div class="pill pill-muted">${openTr.shares} sh</div>
+                <div class="sub-txt" style="margin-top:3px">R:R ${openTr.rr}x</div>
+              </div>
+            </div>
+            <div class="metrics">
+              <div class="m-item"><span class="m-lbl">Entry</span><span class="m-val">${fmtUsd(openTr.entry, 2)}</span></div>
+              <div class="m-item"><span class="m-lbl">Stop-Loss</span><span class="m-val neg">${fmtUsd(openTr.stop, 2)}</span></div>
+              <div class="m-item"><span class="m-lbl">Take-Profit</span><span class="m-val pos">${fmtUsd(openTr.target, 2)}</span></div>
+              <div class="m-item"><span class="m-lbl">Max Risk</span><span class="m-val neg">-${fmtUsd(openTr.risk_usd, 2)}</span></div>
+              <div class="m-item"><span class="m-lbl">Target Gain</span><span class="m-val pos">+${fmtUsd(openTr.reward_usd, 2)}</span></div>
+              <div class="m-item"><span class="m-lbl">Exit Rule</span><span class="m-val">3:55 PM ET</span></div>
+            </div>
+          </div>
+        `;
+      } else {
+        const wl = (ls.watchlist || []).map(w =>
+          `<div class="m-item"><span class="m-lbl">${w.ticker} (Gap ${w.gap_pct >= 0 ? '+' : ''}${w.gap_pct}%)</span><span class="m-val">${fmtUsd(w.open, 2)} · RSI2 ${w.prev_rsi2} · IBS ${w.prev_ibs}</span></div>`
+        ).join("");
+        dtBody = `
+          <div class="card">
+            <div class="card-hdr">
+              <div>
+                <div class="ticker-badge"><span>Daily Stock Scanner (${ls.date || "Pending"})</span><span class="pill ${spyReg === 'BULL' ? 'pill-green' : 'pill-red'}">${spyReg} TAPE</span></div>
+                <div class="sub-txt">SPY Prev Close ${fmtUsd(ls.spy_prev_close, 2)} vs 50-SMA ${fmtUsd(ls.spy_sma50, 2)} · <strong>No A+ setup today — 100% Cash</strong></div>
+              </div>
+            </div>
+            ${wl ? `<div class="metrics" style="grid-template-columns:1fr">${wl}</div>` : ""}
+          </div>
+        `;
+      }
+
+      const dtHistHtml = dtTrades.length ? dtTrades.slice(0, 15).map(t => `
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="ticker-badge"><span>${t.ticker}</span><span class="pill ${t.side === 'LONG' ? 'pill-green' : 'pill-red'}">${t.side}</span><span class="pill pill-muted">${t.outcome}</span></div>
+              <div class="sub-txt">${t.date} · ${t.shares} sh · ${fmtUsd(t.entry, 2)} → ${fmtUsd(t.exit_px, 2)}</div>
+            </div>
+            <div style="text-align:right">
+              <div class="pill ${t.net_usd >= 0 ? 'pill-green' : 'pill-red'}">${t.net_usd >= 0 ? '+' : ''}${fmtUsd(t.net_usd, 2)}</div>
+              <div class="sub-txt" style="margin-top:3px">Eq ${fmtUsd(t.equity_after, 2)}</div>
+            </div>
+          </div>
+        </div>
+      `).join("") : `<div class="sub-txt" style="padding:6px 2px">No settled day trades yet — ledger fills automatically after each 3:15 PM CT settle.</div>`;
+
+      // NES Futures section
+      const nesActions = (nes.last_actions || ["No runs yet"]).join(" · ");
+      const nesHtml = `
+        <div class="card-list" style="margin-top:10px">
+          <div class="card">
+            <div class="card-hdr">
+              <div>
+                <div class="ticker-badge"><span>NES Strategy E (Hybrid)</span><span class="pill ${nesReg === 'BULL' ? 'pill-green' : 'pill-red'}">${nesReg}</span></div>
+                <div class="sub-txt">1 Core (>200-SMA ${fmtUsd(lm.reclaim_level_e, 2)}) + 1 Tactical IBS&lt;0.20</div>
+              </div>
+              <div class="pill pill-blue">${(se.core_qty || 0) + (se.tac_qty || 0)} NES</div>
+            </div>
+            <div class="metrics">
+              <div class="m-item"><span class="m-lbl">ES/NES Close</span><span class="m-val">${fmtUsd(lm.close, 2)}</span></div>
+              <div class="m-item"><span class="m-lbl">200-SMA</span><span class="m-val">${fmtUsd(lm.sma200, 2)}</span></div>
+              <div class="m-item"><span class="m-lbl">IBS / RSI2</span><span class="m-val">${lm.ibs != null ? lm.ibs.toFixed(2) : '-'} / ${lm.rsi2 != null ? lm.rsi2.toFixed(0) : '-'}</span></div>
+              <div class="m-item"><span class="m-lbl">Core Entry</span><span class="m-val">${se.core_qty ? fmtUsd(se.core_entry, 2) : 'FLAT'}</span></div>
+              <div class="m-item"><span class="m-lbl">Booster Stop</span><span class="m-val">${se.tac_qty ? fmtUsd(se.tac_stop, 2) : 'FLAT'}</span></div>
+              <div class="m-item"><span class="m-lbl">Open P&amp;L</span><span class="m-val ${eUnr >= 0 ? 'pos' : 'neg'}">${eUnr >= 0 ? '+' : ''}${fmtUsd(eUnr, 2)}</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-hdr">
+              <div>
+                <div class="ticker-badge"><span>NES Strategy C (IBS Ladder)</span><span class="pill pill-muted">${sc.closed_trades || 0} closed</span></div>
+                <div class="sub-txt">1-2 NES on IBS&lt;0.20 pullbacks (&gt;200-SMA) · 75% backtest win rate</div>
+              </div>
+              <div class="pill pill-blue">${sc.qty || 0} NES</div>
+            </div>
+            <div class="metrics">
+              <div class="m-item"><span class="m-lbl">Avg Entry</span><span class="m-val">${sc.qty ? fmtUsd(sc.avg_entry, 2) : 'FLAT'}</span></div>
+              <div class="m-item"><span class="m-lbl">Hard Stop</span><span class="m-val">${sc.qty ? fmtUsd(sc.stop, 2) : 'FLAT'}</span></div>
+              <div class="m-item"><span class="m-lbl">ATR(14)</span><span class="m-val">${lm.atr14 != null ? lm.atr14.toFixed(1) + ' pts' : '-'}</span></div>
+              <div class="m-item"><span class="m-lbl">Tradovate Eq</span><span class="m-val">${fmtUsd(cEqTv, 2)}</span></div>
+              <div class="m-item"><span class="m-lbl">Robinhood Eq</span><span class="m-val">${fmtUsd(cEqRh, 2)}</span></div>
+              <div class="m-item"><span class="m-lbl">Last Signal</span><span class="m-val" style="font-size:0.75rem">${nesActions}</span></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const nesHistHtml = nesTrades.length ? nesTrades.slice(0, 15).map(t => `
+        <div class="card">
+          <div class="card-hdr">
+            <div>
+              <div class="ticker-badge"><span>${t.strategy} (${t.leg})</span><span class="pill pill-muted">${t.reason}</span></div>
+              <div class="sub-txt">${t.entry_date} → ${t.exit_date} · ${t.qty} NES · ${t.entry_px} → ${t.exit_px}</div>
+            </div>
+            <div style="text-align:right">
+              <div class="pill ${t.net_tv_usd >= 0 ? 'pill-green' : 'pill-red'}">TV ${t.net_tv_usd >= 0 ? '+' : ''}${fmtUsd(t.net_tv_usd, 2)}</div>
+              <div class="sub-txt" style="margin-top:3px">RH ${t.net_rh_usd >= 0 ? '+' : ''}${fmtUsd(t.net_rh_usd, 2)}</div>
+            </div>
+          </div>
+        </div>
+      `).join("") : `<div class="sub-txt" style="padding:6px 2px">No closed NES paper trades yet — waiting for ES/NES to reclaim 200-SMA (${fmtUsd(lm.reclaim_level_e, 2)}).</div>`;
+
+      document.getElementById("paper-content").innerHTML = `
+        <h3 style="margin:6px 0 8px;color:var(--blue);font-size:0.95rem">1. Daily Stock Day-Trade Scanner (Strategy S2 · $10K)</h3>
+        ${dtBody}
+        <h4 style="margin:12px 0 6px;color:var(--muted);font-size:0.8rem;text-transform:uppercase">Recent Settled Day Trades</h4>
+        <div class="card-list">${dtHistHtml}</div>
+        <h3 style="margin:18px 0 8px;color:var(--blue);font-size:0.95rem">2. CME E-nano S&amp;P 500 Futures (NES · $5K Each)</h3>
+        ${nesHtml}
+        <h4 style="margin:12px 0 6px;color:var(--muted);font-size:0.8rem;text-transform:uppercase">Recent Closed NES Paper Trades</h4>
+        <div class="card-list">${nesHistHtml}</div>
+      `;
+    }
+
     function updateHeaderAndViews() {
       document.getElementById("updated-stamp").textContent = "Updated " + formatLocalTime(DATA.meta);
       document.getElementById("research-content").innerHTML = simpleMarkdown(DATA.research_md);
       renderSpreads();
       renderOptions();
       renderStocks();
+      renderPaper();
     }
 
     async function fetchLatestData(showFeedback = false) {
@@ -860,7 +1039,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           const tab = btn.dataset.tab;
-          ["spreads", "options", "stocks", "research"].forEach(t => {
+          ["spreads", "options", "stocks", "paper", "research"].forEach(t => {
             document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
           });
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -893,6 +1072,17 @@ def main() -> None:
     universe_count = len(pd.read_csv(all_csv)) if all_csv.exists() else 503
     research_md = research_md_path.read_text(encoding="utf-8") if research_md_path.exists() else ""
 
+    dt_state_path = PAPER_DIR / "daytrade_state.json"
+    dt_trades_path = PAPER_DIR / "daytrade_trades.csv"
+    nes_state_path = PAPER_DIR / "nes_state.json"
+    nes_trades_path = PAPER_DIR / "nes_trades.csv"
+    paper_payload = {
+        "daytrade_state": json.loads(dt_state_path.read_text(encoding="utf-8")) if dt_state_path.exists() else {},
+        "daytrade_trades": clean_records(pd.read_csv(dt_trades_path)) if dt_trades_path.exists() else [],
+        "nes_state": json.loads(nes_state_path.read_text(encoding="utf-8")) if nes_state_path.exists() else {},
+        "nes_trades": clean_records(pd.read_csv(nes_trades_path)) if nes_trades_path.exists() else [],
+    }
+
     now_utc = datetime.now(timezone.utc)
     now_local = datetime.now()
     payload = {
@@ -907,6 +1097,7 @@ def main() -> None:
         "stocks": stocks,
         "options": options,
         "spreads": spreads,
+        "paper": paper_payload,
         "research_md": research_md,
     }
 

@@ -1,0 +1,42 @@
+{
+  "created_utc": "2026-12-16T20:17:48.925021+00:00",
+  "updated_utc": "2026-12-16T20:17:50.956577+00:00",
+  "start_capital": 10000.0,
+  "equity": 10000.0,
+  "open_trade": null,
+  "last_scan_date": "2026-12-16",
+  "last_scan": {
+    "date": "2026-12-16",
+    "regime": "BEAR",
+    "spy_prev_close": 688.57,
+    "spy_sma50": 745.75,
+    "qualified_count": 0,
+    "watchlist": [
+      {
+        "ticker": "ORCL",
+        "open": 112.59,
+        "gap_pct": 3.94,
+        "prev_rsi2": 96.0,
+        "prev_ibs": 0.77
+      },
+      {
+        "ticker": "TSLA",
+        "open": 371.61,
+        "gap_pct": 1.48,
+        "prev_rsi2": 84.2,
+        "prev_ibs": 0.04
+      },
+      {
+        "ticker": "MU",
+        "open": 788.7,
+        "gap_pct": 6.11,
+        "prev_rsi2": 59.6,
+        "prev_ibs": 0.04
+      }
+    ],
+    "status": "NO_SETUP"
+  },
+  "closed_trades": 0,
+  "wins": 0,
+  "total_net_usd": 0.0
+}

@@ -1,0 +1,99 @@
+name: Automated Paper Trading (Day-Trade & NES Futures)
+
+on:
+  schedule:
+    # Weekdays (Mon-Fri), DST-proof (EDT & EST pairs — scripts check NY clock & are idempotent per day):
+    # 9:35 AM ET (8:35 AM CT) — Daily Stock Day-Trade Scan
+    - cron: "35 13 * * 1-5"
+    - cron: "35 14 * * 1-5"
+    # 3:55 PM ET (2:55 PM CT) — CME NES Futures Daily Signal & Paper Trade
+    - cron: "55 19 * * 1-5"
+    - cron: "55 20 * * 1-5"
+    # 4:15 PM ET (3:15 PM CT) — Daily Stock Day-Trade EOD Settle (15m exact bars)
+    - cron: "15 20 * * 1-5"
+    - cron: "15 21 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Paper trading action to run"
+        required: true
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - daytrade_scan
+          - daytrade_settle
+          - nes_run
+          - run_all
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+
+jobs:
+  paper-trade:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies (for dashboard build)
+        run: pip install -r requirements.txt
+
+      - name: Run Paper Trading Tasks
+        env:
+          MANUAL_ACTION: ${{ inputs.action || 'auto' }}
+        run: |
+          python3 - <<'PY'
+          import os, subprocess
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+
+          action = os.environ.get("MANUAL_ACTION", "auto")
+          ny = datetime.now(ZoneInfo("America/New_York"))
+          hm = ny.hour * 60 + ny.minute
+          print(f"NY Time: {ny.strftime('%Y-%m-%d %H:%M %Z')} | Action: {action}")
+
+          if action == "daytrade_scan":
+              subprocess.run(["python3", "paper/daytrade_paper_trader.py", "scan"], check=True)
+          elif action == "daytrade_settle":
+              subprocess.run(["python3", "paper/daytrade_paper_trader.py", "settle"], check=True)
+          elif action == "nes_run":
+              subprocess.run(["python3", "paper/nes_paper_trader.py"], check=True)
+          elif action == "run_all":
+              subprocess.run(["python3", "paper/daytrade_paper_trader.py", "scan"], check=True)
+              subprocess.run(["python3", "paper/nes_paper_trader.py"], check=True)
+              subprocess.run(["python3", "paper/daytrade_paper_trader.py", "settle"], check=True)
+          else:
+              # Auto mode based on America/New_York clock (DST-safe!)
+              if 9 * 60 + 31 <= hm < 11 * 60:
+                  subprocess.run(["python3", "paper/daytrade_paper_trader.py", "scan"], check=True)
+              if hm >= 15 * 60 + 45:
+                  subprocess.run(["python3", "paper/nes_paper_trader.py"], check=True)
+              if hm >= 16 * 60 + 5:
+                  subprocess.run(["python3", "paper/daytrade_paper_trader.py", "settle"], check=True)
+          PY
+
+      - name: Rebuild Web Dashboard (with Paper Tab)
+        run: python3 build_dashboard.py
+
+      - name: Commit and push updated paper ledgers & dashboard
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add paper/ docs/
+          if ! git diff --cached --quiet; then
+            git commit -m "Update paper trading ledgers & dashboard ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git pull --rebase origin main
+            git push
+          else
+            echo "No paper trading changes to commit."
+          fi
