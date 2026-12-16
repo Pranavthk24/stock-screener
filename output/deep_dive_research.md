@@ -1,6 +1,6 @@
 # Live S&P 500 GARP & Options Research Brief
 
-**Auto-Generated:** December 16, 2026 (08:10 AM)  
+**Auto-Generated:** December 16, 2026 (09:21 AM)  
 **Universe:** 503 S&P 500 stocks → **23 passing GARP/Quality filters** | **145 liquid credit spreads** | **168 single-leg options**  
 **Note:** Auto-updated on every scheduled scan. For research/educational use only, not financial advice.
 
@@ -47,8 +47,8 @@
 - **Quality & Trend:** Op Margin `27.0%` | ROIC `21.1%` | FCF Yield `2.9%` | vs 200DMA `+12.9%` | 1Y Target `+9.6%` | **Next Earnings:** `2027-02-17 (63d)`
 - **Best Live Bull Put Spread:** Exp `2027-01-15` (30 DTE) · Sell `$115P` / Buy `$110P` (`$5w`) → **$147 credit** / **$353 max risk** (**41.8% RoR**, 63% POP, OI 4057) *(before earnings)*
 - **Top Monthly Put:** Exp `2027-01-15` `$115P` → **$385** cash on `$11,500` collateral (3.3% ROC / 41% ann., -0.37Δ)
+- **Recent News:** Cisco Systems, Inc. (CSCO) stock price, news, quote and history - Yahoo Finance Australia
 - **Recent News:** Where Could Cisco Stock Be A Year From Now? - Trefis
-- **Recent News:** CSCO is Overvalued at 20.79X P/E: Should You Still Buy the Stock? - Yahoo Finance
 
 ### 4) Seagate Technology Holdings PLC (`STX`) — Pullback GARP (Score 82.1)
 - **Valuation & Growth:** Price `$510.69` | Mkt Cap `$117B` | Fwd P/E `12.6x` | Eff. PEG `0.28` | Rev Growth `44.4%` | Fwd EPS `112.3%`
@@ -64,7 +64,7 @@
 - **Best Live Bull Put Spread:** Exp `2027-01-22` (37 DTE) · Sell `$330P` / Buy `$325P` (`$5w`) → **$202 credit** / **$298 max risk** (**68.1% RoR**, 67% POP, OI 43) *(before earnings)*
 - **Top Monthly Put:** Exp `2027-01-08` `$340P` → **$1385** cash on `$34,000` collateral (4.1% ROC / 65% ann., -0.38Δ)
 - **Recent News:** Broadcom beats on earnings and issues strong guidance as AI chip sales soar 245% - CNBC
-- **Recent News:** Broadcom (AVGO) Q4 2026 Earnings Call Transcript - The Motley Fool
+- **Recent News:** Broadcom (AVGO) Stock Can Q4 Earnings Justify Its AI Valuation - Yahoo Finance
 
 ### 6) Lam Research Corporation (`LRCX`) — Pullback GARP (Score 69.0)
 - **Valuation & Growth:** Price `$171.27` | Mkt Cap `$214B` | Fwd P/E `17.7x` | Eff. PEG `0.45` | Rev Growth `33.4%` | Fwd EPS `43.8%`
