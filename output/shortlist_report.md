@@ -1,4 +1,4 @@
-# S&P 500 Quality Growth / GARP Shortlist (2026-12-16 09:21)
+# S&P 500 Quality Growth / GARP Shortlist (2026-12-16 13:28)
 
 - **Universe screened**: 503 S&P 500 stocks
 - **Passed filters**: 23 stocks
@@ -14,7 +14,7 @@
 |      6 | RDDT     | Reddit, Inc. Class A     | Technology Service | $96.06    | $19B     | 17.5x   |  0.74 | 62.2%   | 11.7%    | 29.4%   | 31.8%  | 6.5%     | -35.0%   | +38.6%   | 2027-02-17 (63d) |    60.4 |
 |      7 | KLAC     | KLA Corporation          | Electronic Technol | $132.71   | $173B    | 23.0x   |  0.68 | 15.8%   | 44.4%    | 42.7%   | 44.8%  | 2.3%     | -26.8%   | +63.4%   | 2027-02-04 (50d) |    59.8 |
 |      8 | KEYS     | Keysight Technologies In | Electronic Technol | $302.61   | $51B     | 19.9x   |  0.55 | 33.2%   | 73.6%    | 27.9%   | 17.3%  | 3.4%     | -6.8%    | +27.4%   | 2027-02-23 (69d) |    56.8 |
-|      9 | APP      | AppLovin Corp. Class A   | Technology Service | $432.54   | $143B    | 26.5x   |  1.58 | 37.8%   | 9.8%     | 78.1%   | 85.0%  | 3.4%     | +7.0%    | +10.9%   | 2027-02-17 (63d) |    54   |
+|      9 | APP      | AppLovin Corp. Class A   | Technology Service | $432.54   | $143B    | 26.5x   |  1.58 | 37.8%   | 9.8%     | 78.1%   | 85.0%  | 3.4%     | +7.0%    | +11.4%   | 2027-02-17 (63d) |    54   |
 |     10 | CSCO     | Cisco Systems, Inc.      | Electronic Technol | $118.44   | $467B    | 21.5x   |  0.72 | 16.1%   | 46.7%    | 27.0%   | 21.1%  | 2.9%     | +12.9%   | +9.6%    | 2027-02-17 (63d) |    50.5 |
 |     11 | CIEN     | Ciena Corporation        | Electronic Technol | $245.79   | $35B     | 19.3x   |  0.49 | 35.6%   | 119.3%   | 15.2%   | 15.8%  | 1.8%     | -38.9%   | +57.1%   | 2027-03-08 (82d) |    49.4 |
 |     12 | FIX      | Comfort Systems USA, Inc | Industrial Service | $1,104.16 | $39B     | 21.6x   |  1.07 | 50.7%   | 10.2%    | 16.7%   | 51.6%  | 6.3%     | -30.3%   | +54.4%   | 2027-02-25 (71d) |    47.5 |
@@ -27,5 +27,5 @@
 |     19 | FFIV     | F5, Inc.                 | Technology Service | $410.68   | $23B     | 23.1x   |  0.89 | 10.6%   | 41.9%    | 24.2%   | 18.0%  | 3.7%     | +9.9%    | +8.3%    | 2027-01-26 (41d) |    41.2 |
 |     20 | TXN      | Texas Instruments Incorp | Electronic Technol | $259.04   | $237B    | 28.6x   |  1.81 | 20.3%   | 17.6%    | 41.1%   | 22.7%  | 3.1%     | -4.4%    | +31.7%   | 2027-01-26 (41d) |    39   |
 |     21 | PH       | Parker-Hannifin Corporat | Producer Manufactu | $910.72   | $115B    | 24.5x   |  1.22 | 11.9%   | 27.5%    | 21.7%   | 14.9%  | 3.4%     | -3.4%    | +27.1%   | 2027-02-04 (50d) |    30   |
-|     22 | JCI      | Johnson Controls Interna | Producer Manufactu | $132.22   | $79B     | 20.9x   |  0.94 | 8.8%    | 35.1%    | 15.6%   | 12.9%  | 4.2%     | -7.1%    | +30.8%   | 2027-02-03 (49d) |    29.8 |
+|     22 | JCI      | Johnson Controls Interna | Producer Manufactu | $132.22   | $79B     | 20.9x   |  0.94 | 8.8%    | 35.0%    | 15.6%   | 12.9%  | 4.2%     | -7.1%    | +30.4%   | 2027-02-03 (49d) |    29.8 |
 |     23 | A        | Agilent Technologies, In | Health Technology  | $175.58   | $49B     | 25.8x   |  1.29 | 8.7%    | 32.2%    | 24.4%   | 14.0%  | 2.6%     | +22.4%   | +16.2%   | 2027-03-02 (76d) |    27.9 |
