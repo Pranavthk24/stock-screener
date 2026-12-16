@@ -1,6 +1,6 @@
-# Live Options & Credit Spreads Scan (2026-12-16 22:31)
+# Live Options & Credit Spreads Scan (2026-12-16 23:36)
 
-- **Tickers scanned:** 22 (STX, AVGO, LRCX, AMAT, NTAP, RDDT, KEYS, KLAC, APP, CSCO, V, APH, FIX, VRT, CIEN, COP, TEL, FFIV, TXN, PH, JCI, A)
+- **Tickers scanned:** 23 (STX, AVGO, LRCX, AMAT, NTAP, RDDT, KEYS, KLAC, CSCO, APP, V, APH, VRT, FIX, CIEN, COP, TEL, FFIV, TXN, PH, NDSN, JCI, A)
 - **Filters:** OTM `0.12–0.42` |Delta|, `3–55` DTE, Bid-Ask spread `<= 20%`, OI `>= 10` (or Vol `>= 5`)
 - **`⚠️` in NextEarn:** Earnings date falls **on or before** contract expiration (elevated gap risk).
 
