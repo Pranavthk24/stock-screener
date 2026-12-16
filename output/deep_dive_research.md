@@ -1,7 +1,7 @@
 # Live S&P 500 GARP & Options Research Brief
 
-**Auto-Generated:** December 16, 2026 (07:18 AM)  
-**Universe:** 503 S&P 500 stocks → **23 passing GARP/Quality filters** | **145 liquid credit spreads** | **167 single-leg options**  
+**Auto-Generated:** December 16, 2026 (08:10 AM)  
+**Universe:** 503 S&P 500 stocks → **23 passing GARP/Quality filters** | **145 liquid credit spreads** | **168 single-leg options**  
 **Note:** Auto-updated on every scheduled scan. For research/educational use only, not financial advice.
 
 ---
@@ -56,7 +56,7 @@
 - **Best Live Bull Put Spread:** Exp `2027-01-15` (30 DTE) · Sell `$480P` / Buy `$470P` (`$10w`) → **$395 credit** / **$605 max risk** (**65.3% RoR**, 65% POP, OI 169) *(before earnings)*
 - **Top Monthly Put:** Exp `2027-01-08` `$500P` → **$3830** cash on `$50,000` collateral (7.7% ROC / 122% ann., -0.41Δ)
 - **Recent News:** Will Seagate's Edge IoT Business Maintain Its Growth Trajectory? - Yahoo Finance
-- **Recent News:** Seagate Technology Holdings PLC (STX) Shares Surge 4.7% -- What GF Score of 81 Tells Investors - GuruFocus
+- **Recent News:** Western Digital Shares Plummet 55% in 6 Months: Time to Buy? - TradingView
 
 ### 5) Broadcom Inc. (`AVGO`) — Pullback GARP (Score 75.1)
 - **Valuation & Growth:** Price `$349.95` | Mkt Cap `$1671B` | Fwd P/E `17.7x` | Eff. PEG `0.39` | Rev Growth `66.7%` | Fwd EPS `112.2%`
