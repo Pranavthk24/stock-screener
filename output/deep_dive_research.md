@@ -1,6 +1,6 @@
 # Live S&P 500 GARP & Options Research Brief
 
-**Auto-Generated:** December 17, 2026 (09:31 PM)  
+**Auto-Generated:** December 17, 2026 (11:55 PM)  
 **Universe:** 502 S&P 500 stocks → **23 passing GARP/Quality filters** | **157 liquid credit spreads** | **184 single-leg options**  
 **Note:** Auto-updated on every scheduled scan. For research/educational use only, not financial advice.
 
@@ -36,7 +36,7 @@
 - **Best Live Bull Put Spread:** Exp `2027-01-22` (36 DTE) · Sell `$345P` / Buy `$335P` (`$10w`) → **$378 credit** / **$622 max risk** (**60.6% RoR**, 64% POP, OI 21) *(before earnings)*
 - **Top Monthly Put:** Exp `2027-01-08` `$350P` → **$1370** cash on `$35,000` collateral (3.9% ROC / 65% ann., -0.38Δ)
 - **Recent News:** Investors Are Gobbling Up Broadcom (AVGO) Shares Ahead of These Shareholder Initiatives - Yahoo Finance
-- **Recent News:** Prediction: This Will Be Broadcom's Stock Price at the End of 2027 - Nasdaq
+- **Recent News:** Broadcom raises fiscal 2027 AI revenue forecast on strong chip demand - Reuters
 
 ### 2) NetApp, Inc. (`NTAP`) — Uptrend Leader (Score 63.9)
 - **Valuation & Growth:** Price `$190.74` | Mkt Cap `$37B` | Fwd P/E `16.9x` | Eff. PEG `0.55` | Rev Growth `20.3%` | Fwd EPS `44.0%`
@@ -55,7 +55,7 @@
 - **Quality & Trend:** Op Margin `40.5%` | ROIC `92.0%` | FCF Yield `2.9%` | vs 200DMA `-11.7%` | 1Y Target `+56.5%` | **Next Earnings:** `2027-01-27 (41d)`
 - **Top Monthly Put:** Exp `2027-01-08` `$550P` → **$3735** cash on `$55,000` collateral (6.8% ROC / 113% ann., -0.39Δ)
 - **Recent News:** Seagate Stock Plunges 52% in 6 Months: How Should Investors Play Now? - Yahoo Finance Australia
-- **Recent News:** Seagate Dropped 45% Over 6 Months: This Wall Street Analyst Expects 115% Gains Over The Next 12 Months - 24/7 Wall St.
+- **Recent News:** Seagate Technology climbs 9% as technology and storage peers rise (STX) - Seeking Alpha
 
 ### 5) Lam Research Corporation (`LRCX`) — Pullback GARP (Score 69.6)
 - **Valuation & Growth:** Price `$199.65` | Mkt Cap `$249B` | Fwd P/E `20.7x` | Eff. PEG `0.53` | Rev Growth `33.4%` | Fwd EPS `43.7%`
@@ -70,8 +70,8 @@
 - **Quality & Trend:** Op Margin `32.9%` | ROIC `34.0%` | FCF Yield `2.4%` | vs 200DMA `-26.4%` | 1Y Target `+64.5%` | **Next Earnings:** `2027-02-18 (63d)`
 - **Best Live Bull Put Spread:** Exp `2027-01-15` (29 DTE) · Sell `$290P` / Buy `$280P` (`$10w`) → **$373 credit** / **$627 max risk** (**59.4% RoR**, 64% POP, OI 1502) *(before earnings)*
 - **Top Monthly Put:** Exp `2027-01-08` `$290P` → **$1380** cash on `$29,000` collateral (4.8% ROC / 79% ann., -0.35Δ)
-- **Recent News:** Applied Materials, Inc. (AMAT) stock price, news, quote and history - Yahoo Finance UK
 - **Recent News:** Applied Materials (AMAT) Reports Q4 Earnings: What Key Metrics Have to Say - Yahoo Finance
+- **Recent News:** Applied Materials Rises 4% After Leading Thursday's Rate-Hike Selloff, but the Chip Equipment Maker Is Still Down 17% in a Month - 24/7 Wall St.
 
 ---
 

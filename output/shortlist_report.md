@@ -1,4 +1,4 @@
-# S&P 500 Quality Growth / GARP Shortlist (2026-12-17 21:30)
+# S&P 500 Quality Growth / GARP Shortlist (2026-12-17 23:54)
 
 - **Universe screened**: 502 S&P 500 stocks
 - **Passed filters**: 23 stocks
@@ -14,7 +14,7 @@
 |      6 | RDDT     | Reddit, Inc. Class A     | Technology Service | $100.53   | $19B     | 18.4x   |  0.77 | 62.2%   | 11.7%    | 29.4%   | 31.8%  | 6.2%     | -31.8%   | +32.5%   | 2027-02-17 (62d) |    62   |
 |      7 | KEYS     | Keysight Technologies In | Electronic Technol | $330.58   | $56B     | 21.7x   |  0.61 | 33.2%   | 73.6%    | 27.9%   | 17.3%  | 3.1%     | +1.8%    | +16.7%   | 2027-02-23 (68d) |    59.8 |
 |      8 | KLAC     | KLA Corporation          | Electronic Technol | $151.30   | $197B    | 26.1x   |  0.77 | 15.8%   | 44.7%    | 42.7%   | 44.8%  | 2.0%     | -16.6%   | +38.5%   | 2027-02-04 (49d) |    57.5 |
-|      9 | APP      | AppLovin Corp. Class A   | Technology Service | $450.08   | $149B    | 27.6x   |  1.65 | 37.8%   | 9.8%     | 78.1%   | 85.0%  | 3.3%     | +11.4%   | +8.5%    | 2027-02-17 (62d) |    53.8 |
+|      9 | APP      | AppLovin Corp. Class A   | Technology Service | $450.08   | $149B    | 27.6x   |  1.65 | 37.8%   | 9.8%     | 78.1%   | 85.0%  | 3.3%     | +11.4%   | +9.0%    | 2027-02-17 (62d) |    53.8 |
 |     10 | CSCO     | Cisco Systems, Inc.      | Electronic Technol | $125.22   | $494B    | 22.7x   |  0.77 | 16.1%   | 46.7%    | 27.0%   | 21.1%  | 2.8%     | +18.9%   | +3.7%    | 2027-02-17 (62d) |    53.7 |
 |     11 | APH      | Amphenol Corporation Cla | Electronic Technol | $77.40    | $191B    | 27.4x   |  0.94 | 57.6%   | 23.1%    | 28.7%   | 22.0%  | 2.7%     | +1.8%    | +42.7%   | 2027-01-27 (41d) |    48.9 |
 |     12 | V        | Visa Inc. Class A        | Finance            | $423.64   | $785B    | 28.2x   |  1.56 | 14.8%   | 23.0%    | 66.5%   | 41.0%  | 2.8%     | +18.1%   | +9.1%    | 2027-01-28 (42d) |    48.1 |
