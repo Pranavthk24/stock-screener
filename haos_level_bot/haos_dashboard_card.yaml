@@ -1,36 +1,37 @@
-# Paste into a new Manual / Markdown card on your HAOS Dashboard (alongside your Market Breaking News card!)
 type: vertical-stack
 cards:
   - type: entities
-    title: "Live Market Pulse & Levels"
+    title: Live Market Pulse & Levels
     entities:
       - entity: input_boolean.market_level_alerts
         name: Level & Insight Push Alerts
       - entity: sensor.market_level_pulse
         name: Intraday Regime
   - type: markdown
-    content: >
-      {% set s = 'sensor.market_level_pulse' %}
-      {% set lv = state_attr(s, 'levels') or {} %}
-      {% set rec = state_attr(s, 'recent') or [] %}
+    content: |
+      {%- set s = 'sensor.market_level_pulse' -%}
+      {%- set lv = state_attr(s, 'levels') or {} -%}
+      {%- set rec = state_attr(s, 'recent') or [] -%}
       **Updated:** {{ state_attr(s, 'updated') or 'Pending' }} · **VIX:** {{ state_attr(s, 'vix') or 'N/A' }}
+      {%- for sym in ['SPY', 'QQQ', 'ES'] if sym in lv %}
+      {%- set r = lv[sym] %}
+      {%- set is_fut = (sym == 'ES') %}
+      {%- set pfx = '' if is_fut else '$' %}
+      {%- set dot = '🟢' if (r.price is not none and r.vwap is not none and r.price >= r.vwap) else '🔴' %}
 
-      {{ state_attr(s, 'summary') or 'Waiting for market hours (8:30 AM – 3:05 PM CT).' }}
+      ---
+      ### {{ dot }} {{ 'ES / NES' if is_fut else sym }} — {{ pfx }}{{ '%.2f' | format(r.price | float(0)) }}
+      - **VWAP:** {{ pfx }}{{ '%.2f' | format(r.vwap | float(0)) }} · **15m OR:** {{ pfx }}{{ '%.2f' | format(r.orl | float(0)) }} – {{ pfx }}{{ '%.2f' | format(r.orh | float(0)) }}
+      - **Long:** {{ pfx }}{{ '%.2f' | format(r.long_entry | float(0)) }} *(SL {{ pfx }}{{ '%.2f' | format(r.long_stop | float(0)) }} · TP1 {{ pfx }}{{ '%.2f' | format(r.long_tp1 | float(0)) }})*
+      - **Short:** {{ pfx }}{{ '%.2f' | format(r.short_entry | float(0)) }} *(SL {{ pfx }}{{ '%.2f' | format(r.short_stop | float(0)) }} · TP1 {{ pfx }}{{ '%.2f' | format(r.short_tp1 | float(0)) }})*
+      {%- endfor %}
 
-      {% if lv %}
-      | Ticker | Live | VWAP | Long | Short |
-      |---|---:|---:|---:|---:|
-      {% for sym in ['SPY', 'QQQ', 'ES'] if sym in lv -%}
-      {% set r = lv[sym] -%}
-      | **{{ sym }}** | {{ r.price or '-' }} | {{ r.vwap or '-' }} | {{ r.long_entry }} | {{ r.short_entry }} |
-      {% endfor %}
-      {% endif %}
-
-      **Today's Triggered Alerts ({{ state_attr(s, 'alert_count') or 0 }}):**
-      {% for a in rec[:6] %}
-      - **{{ a.time }}** · **{{ a.title }}** — {{ a.message }}
-      {% else %}
+      ---
+      ### 🔔 Alerts Today ({{ state_attr(s, 'alert_count') or 0 }})
+      {%- for a in rec[:6] %}
+      - **{{ a.time }}** · {{ a.title }}
+      {%- else %}
       - _No levels triggered yet today._
-      {% endfor %}
+      {%- endfor %}
 
-      [Open Full Dashboard & Paper Lab](https://pranavthk24.github.io/stock-screener/)
+      [📊 Open Full Paper & Options Dashboard](https://pranavthk24.github.io/stock-screener/)
