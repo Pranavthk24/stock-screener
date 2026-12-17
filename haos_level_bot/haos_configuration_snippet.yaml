@@ -1,0 +1,28 @@
+# Merge these into your existing sections in /homeassistant/configuration.yaml
+# (Do NOT create duplicate input_boolean:, shell_command:, or template: top-level keys!)
+
+# 1. Under your existing `input_boolean:` section, add:
+  market_level_alerts:
+    name: Market Level & Insight Alerts
+    icon: mdi:radar
+    initial: true
+
+# 2. Under your existing `shell_command:` section, add:
+  check_market_levels: "python3 /config/scripts/level_bot/live_level_alert_bot.py"
+
+# 3. Under your existing `template:` section (right below your market_news_updated block), add:
+  - triggers:
+      - trigger: event
+        event_type: market_level_alerts_updated
+    sensor:
+      - name: "Market Level Pulse"
+        unique_id: market_level_pulse_feed
+        icon: mdi:pulse
+        state: "{{ trigger.event.data.tone | default('Waiting for market open') }}"
+        attributes:
+          updated: "{{ trigger.event.data.updated | default('') }}"
+          summary: "{{ trigger.event.data.summary | default('') }}"
+          vix: "{{ trigger.event.data.vix | default('N/A') }}"
+          levels: "{{ trigger.event.data.levels | default({}) }}"
+          recent: "{{ trigger.event.data.recent | default([]) }}"
+          alert_count: "{{ trigger.event.data.alert_count | default(0) }}"

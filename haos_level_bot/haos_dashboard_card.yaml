@@ -1,0 +1,36 @@
+# Paste into a new Manual / Markdown card on your HAOS Dashboard (alongside your Market Breaking News card!)
+type: vertical-stack
+cards:
+  - type: entities
+    title: "Live Market Pulse & Levels"
+    entities:
+      - entity: input_boolean.market_level_alerts
+        name: Level & Insight Push Alerts
+      - entity: sensor.market_level_pulse
+        name: Intraday Regime
+  - type: markdown
+    content: >
+      {% set s = 'sensor.market_level_pulse' %}
+      {% set lv = state_attr(s, 'levels') or {} %}
+      {% set rec = state_attr(s, 'recent') or [] %}
+      **Updated:** {{ state_attr(s, 'updated') or 'Pending' }} · **VIX:** {{ state_attr(s, 'vix') or 'N/A' }}
+
+      {{ state_attr(s, 'summary') or 'Waiting for market hours (8:30 AM – 3:05 PM CT).' }}
+
+      {% if lv %}
+      | Ticker | Live | VWAP | Long | Short |
+      |---|---:|---:|---:|---:|
+      {% for sym in ['SPY', 'QQQ', 'ES'] if sym in lv -%}
+      {% set r = lv[sym] -%}
+      | **{{ sym }}** | {{ r.price or '-' }} | {{ r.vwap or '-' }} | {{ r.long_entry }} | {{ r.short_entry }} |
+      {% endfor %}
+      {% endif %}
+
+      **Today's Triggered Alerts ({{ state_attr(s, 'alert_count') or 0 }}):**
+      {% for a in rec[:6] %}
+      - **{{ a.time }}** · **{{ a.title }}** — {{ a.message }}
+      {% else %}
+      - _No levels triggered yet today._
+      {% endfor %}
+
+      [Open Full Dashboard & Paper Lab](https://pranavthk24.github.io/stock-screener/)

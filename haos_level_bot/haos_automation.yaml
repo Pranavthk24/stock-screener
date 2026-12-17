@@ -1,0 +1,50 @@
+alias: "Market Level & Insight Push Alerts"
+description: "Watches SPY, QQQ, ES/NES key structural levels + VWAP/ORH/VIX every 2 minutes during US market hours, updates HAOS Market Level Pulse card, and pushes triggered level alerts to Pixel 11 Pro XL & Pixel Watch 4."
+mode: single
+triggers:
+  - trigger: time_pattern
+    minutes: "/2"
+conditions:
+  - condition: state
+    entity_id: input_boolean.market_level_alerts
+    state: "on"
+  - condition: time
+    after: "08:30:00"
+    before: "15:05:00"
+    weekday:
+      - mon
+      - tue
+      - wed
+      - thu
+      - fri
+actions:
+  - action: shell_command.check_market_levels
+    response_variable: level_result
+  - condition: template
+    value_template: >
+      {{ level_result.returncode == 0 and level_result.stdout | length > 0 }}
+  - variables:
+      parsed: "{{ level_result.stdout | from_json }}"
+  - event: market_level_alerts_updated
+    event_data:
+      updated: "{{ parsed.updated }}"
+      tone: "{{ parsed.tone }}"
+      summary: "{{ parsed.summary }}"
+      vix: "{{ parsed.vix }}"
+      levels: "{{ parsed.levels }}"
+      recent: "{{ parsed.recent }}"
+      alert_count: "{{ parsed.alert_count }}"
+  - repeat:
+      for_each: "{{ parsed.alerts }}"
+      sequence:
+        - action: notify.mobile_app_pixel_11_pro_xl
+          data:
+            title: "{{ repeat.item.title }}"
+            message: "{{ repeat.item.message }}"
+            data:
+              url: "{{ repeat.item.url }}"
+              clickAction: "{{ repeat.item.url }}"
+              channel: "Market Level Alerts"
+              importance: "{{ 'high' if repeat.item.priority == 'high' else 'default' }}"
+              tag: "{{ repeat.item.tag }}"
+              group: "market_level_alerts"
