@@ -1,16 +1,16 @@
 # Live S&P 500 GARP & Options Research Brief
 
-**Auto-Generated:** December 17, 2026 (01:38 AM)  
-**Universe:** 503 S&P 500 stocks → **23 passing GARP/Quality filters** | **157 liquid credit spreads** | **184 single-leg options**  
+**Auto-Generated:** December 17, 2026 (04:59 PM)  
+**Universe:** 502 S&P 500 stocks → **23 passing GARP/Quality filters** | **157 liquid credit spreads** | **184 single-leg options**  
 **Note:** Auto-updated on every scheduled scan. For research/educational use only, not financial advice.
 
 ---
 
 ## 1. Live Market Regime & Shortlist Snapshot
-- **Trend Split:** **8 stocks above 200DMA** (constructive uptrend) vs. **15 stocks below 200DMA** (pullback/reset setups).
-- **Shortlist Averages:** Forward P/E `21.6x`, YoY Revenue Growth `28.0%`, ROIC `31.9%`.
-- **Top Uptrend Names:** `NTAP`, `CSCO`, `APP`, `V`, `FFIV`, `TXN`
-- **Deepest Quality Pullbacks:** `LRCX` (-33.9%), `RDDT` (-33.7%), `VRT` (-32.1%), `AMAT` (-31.3%), `CIEN` (-30.5%)
+- **Trend Split:** **12 stocks above 200DMA** (constructive uptrend) vs. **11 stocks below 200DMA** (pullback/reset setups).
+- **Shortlist Averages:** Forward P/E `22.4x`, YoY Revenue Growth `28.0%`, ROIC `31.9%`.
+- **Top Uptrend Names:** `AVGO`, `NTAP`, `KEYS`, `APP`, `CSCO`, `APH`
+- **Deepest Quality Pullbacks:** `RDDT` (-31.1%), `LRCX` (-29.2%), `VRT` (-27.4%), `AMAT` (-26.9%), `CIEN` (-26.2%)
 
 ---
 
@@ -19,64 +19,66 @@
 - **`FFIV`** (F5, Inc.) — **`2027-01-26`** (40 days away)
 - **`STX`** (Seagate Technology Holdings PLC) — **`2027-01-27`** (41 days away)
 - **`LRCX`** (Lam Research Corporation) — **`2027-01-27`** (41 days away)
-- **`APH`** (Amphenol Corporation Class A) — **`2027-01-27`** (41 days away)
 - **`TEL`** (TE Connectivity plc) — **`2027-01-27`** (41 days away)
+- **`APH`** (Amphenol Corporation Class A) — **`2027-01-27`** (41 days away)
 - **`V`** (Visa Inc. Class A) — **`2027-01-28`** (42 days away)
 - **`JCI`** (Johnson Controls International plc) — **`2027-02-03`** (48 days away)
-- **`KLAC`** (KLA Corporation) — **`2027-02-04`** (49 days away)
 - **`PH`** (Parker-Hannifin Corporation) — **`2027-02-04`** (49 days away)
+- **`KLAC`** (KLA Corporation) — **`2027-02-04`** (49 days away)
 
 ---
 
 ## 3. Top 6 Live GARP Spotlights & Best Spread Setups
 
-### 1) NetApp, Inc. (`NTAP`) — Uptrend Leader (Score 64.4)
-- **Valuation & Growth:** Price `$177.62` | Mkt Cap `$35B` | Fwd P/E `15.7x` | Eff. PEG `0.52` | Rev Growth `20.3%` | Fwd EPS `44.0%`
-- **Quality & Trend:** Op Margin `26.1%` | ROIC `43.1%` | FCF Yield `5.5%` | vs 200DMA `+9.7%` | 1Y Target `+15.9%` | **Next Earnings:** `2027-03-04 (77d)`
-- **Recent News:** Will Raised Guidance Change NetApp (NTAP) Narrative - Yahoo Finance
-- **Recent News:** NetApp (NASDAQ:NTAP) Fits Dividend Quality Screen With Strong Profitability and Adequate Financial Health - ChartMill
+### 1) Broadcom Inc. (`AVGO`) — Uptrend Leader (Score 78.4)
+- **Valuation & Growth:** Price `$379.79` | Mkt Cap `$1813B` | Fwd P/E `19.2x` | Eff. PEG `0.43` | Rev Growth `66.7%` | Fwd EPS `112.2%`
+- **Quality & Trend:** Op Margin `51.7%` | ROIC `28.9%` | FCF Yield `2.5%` | vs 200DMA `+3.2%` | 1Y Target `+29.4%` | **Next Earnings:** `2027-03-11 (84d)`
+- **Best Live Bull Put Spread:** Exp `2027-01-22` (36 DTE) · Sell `$345P` / Buy `$335P` (`$10w`) → **$378 credit** / **$622 max risk** (**60.6% RoR**, 64% POP, OI 21) *(before earnings)*
+- **Top Monthly Put:** Exp `2027-01-08` `$350P` → **$1370** cash on `$35,000` collateral (3.9% ROC / 65% ann., -0.38Δ)
+- **Recent News:** Investors Are Gobbling Up Broadcom (AVGO) Shares Ahead of These Shareholder Initiatives - Yahoo Finance
+- **Recent News:** Should You Buy, Sell or Hold Broadcom Stock Post Q4 Earnings Beat? - Nasdaq
 
-### 2) Cisco Systems, Inc. (`CSCO`) — Uptrend Leader (Score 53.7)
-- **Valuation & Growth:** Price `$120.15` | Mkt Cap `$474B` | Fwd P/E `21.8x` | Eff. PEG `0.74` | Rev Growth `16.1%` | Fwd EPS `46.7%`
-- **Quality & Trend:** Op Margin `27.0%` | ROIC `21.1%` | FCF Yield `2.9%` | vs 200DMA `+14.3%` | 1Y Target `+8.0%` | **Next Earnings:** `2027-02-17 (62d)`
-- **Recent News:** Cisco Systems, Inc. (CSCO) stock price, news, quote and history - Yahoo Finance Australia
-- **Recent News:** Cisco Stock Is Making a Comeback Few Expected - 24/7 Wall St.
+### 2) NetApp, Inc. (`NTAP`) — Uptrend Leader (Score 63.8)
+- **Valuation & Growth:** Price `$191.72` | Mkt Cap `$37B` | Fwd P/E `17.0x` | Eff. PEG `0.56` | Rev Growth `20.3%` | Fwd EPS `44.0%`
+- **Quality & Trend:** Op Margin `26.1%` | ROIC `43.1%` | FCF Yield `5.1%` | vs 200DMA `+18.1%` | 1Y Target `+7.3%` | **Next Earnings:** `2027-03-04 (77d)`
+- **Recent News:** NetApp, Inc. (NTAP) is Attracting Investor Attention: Here is What You Should Know - Yahoo Finance
+- **Recent News:** NetApp climbs 7% as technology stocks advance (NTAP) - Seeking Alpha
 
-### 3) AppLovin Corp. Class A (`APP`) — Uptrend Leader (Score 53.1)
-- **Valuation & Growth:** Price `$448.21` | Mkt Cap `$149B` | Fwd P/E `27.5x` | Eff. PEG `1.64` | Rev Growth `37.8%` | Fwd EPS `9.8%`
-- **Quality & Trend:** Op Margin `78.1%` | ROIC `85.0%` | FCF Yield `3.3%` | vs 200DMA `+10.9%` | 1Y Target `+7.5%` | **Next Earnings:** `2027-02-17 (62d)`
-- **Recent News:** APP Stock Quote Price and Forecast - CNN
-- **Recent News:** Why Is AppLovin Stock Climbing Today? - Yahoo Finance
+### 3) Keysight Technologies Inc (`KEYS`) — Uptrend Leader (Score 59.7)
+- **Valuation & Growth:** Price `$329.62` | Mkt Cap `$56B` | Fwd P/E `21.7x` | Eff. PEG `0.60` | Rev Growth `33.2%` | Fwd EPS `73.6%`
+- **Quality & Trend:** Op Margin `27.9%` | ROIC `17.3%` | FCF Yield `3.1%` | vs 200DMA `+1.5%` | 1Y Target `+17.0%` | **Next Earnings:** `2027-02-23 (68d)`
+- **Recent News:** Analyst Upgrade Might Change The Case For Investing In Keysight Stock (KEYS) - Yahoo Finance
+- **Recent News:** KEY vs. NTRS: Which Stock Should Value Investors Buy Now? - Nasdaq
 
-### 4) Seagate Technology Holdings PLC (`STX`) — Pullback GARP (Score 80.6)
-- **Valuation & Growth:** Price `$567.56` | Mkt Cap `$130B` | Fwd P/E `14.0x` | Eff. PEG `0.31` | Rev Growth `44.4%` | Fwd EPS `112.3%`
-- **Quality & Trend:** Op Margin `40.5%` | ROIC `92.0%` | FCF Yield `3.2%` | vs 200DMA `-20.4%` | 1Y Target `+74.0%` | **Next Earnings:** `2027-01-27 (41d)`
+### 4) Seagate Technology Holdings PLC (`STX`) — Pullback GARP (Score 82.7)
+- **Valuation & Growth:** Price `$617.63` | Mkt Cap `$142B` | Fwd P/E `15.3x` | Eff. PEG `0.34` | Rev Growth `44.4%` | Fwd EPS `112.3%`
+- **Quality & Trend:** Op Margin `40.5%` | ROIC `92.0%` | FCF Yield `2.9%` | vs 200DMA `-13.6%` | 1Y Target `+59.9%` | **Next Earnings:** `2027-01-27 (41d)`
 - **Top Monthly Put:** Exp `2027-01-08` `$550P` → **$3735** cash on `$55,000` collateral (6.8% ROC / 113% ann., -0.39Δ)
 - **Recent News:** Seagate Stock Plunges 52% in 6 Months: How Should Investors Play Now? - Yahoo Finance Australia
 - **Recent News:** Seagate Technology climbs 9% as technology and storage peers rise (STX) - Seeking Alpha
 
-### 5) Broadcom Inc. (`AVGO`) — Pullback GARP (Score 77.7)
-- **Valuation & Growth:** Price `$360.68` | Mkt Cap `$1722B` | Fwd P/E `18.3x` | Eff. PEG `0.41` | Rev Growth `66.7%` | Fwd EPS `112.2%`
-- **Quality & Trend:** Op Margin `51.7%` | ROIC `28.9%` | FCF Yield `2.6%` | vs 200DMA `-1.9%` | 1Y Target `+36.3%` | **Next Earnings:** `2027-03-11 (84d)`
-- **Best Live Bull Put Spread:** Exp `2027-01-22` (36 DTE) · Sell `$345P` / Buy `$335P` (`$10w`) → **$378 credit** / **$622 max risk** (**60.6% RoR**, 64% POP, OI 21) *(before earnings)*
-- **Top Monthly Put:** Exp `2027-01-08` `$350P` → **$1370** cash on `$35,000` collateral (3.9% ROC / 65% ann., -0.38Δ)
-- **Recent News:** Investors Are Gobbling Up Broadcom (AVGO) Shares Ahead of These Shareholder Initiatives - Yahoo Finance
-- **Recent News:** Broadcom’s stock rises as the chip maker projects doubling of revenue and analysts weigh in on mystery client - MarketWatch
-
-### 6) Lam Research Corporation (`LRCX`) — Pullback GARP (Score 69.4)
-- **Valuation & Growth:** Price `$184.87` | Mkt Cap `$231B` | Fwd P/E `19.1x` | Eff. PEG `0.49` | Rev Growth `33.4%` | Fwd EPS `43.8%`
-- **Quality & Trend:** Op Margin `37.0%` | ROIC `53.5%` | FCF Yield `2.8%` | vs 200DMA `-33.9%` | 1Y Target `+80.5%` | **Next Earnings:** `2027-01-27 (41d)`
+### 5) Lam Research Corporation (`LRCX`) — Pullback GARP (Score 69.6)
+- **Valuation & Growth:** Price `$197.76` | Mkt Cap `$247B` | Fwd P/E `20.5x` | Eff. PEG `0.52` | Rev Growth `33.4%` | Fwd EPS `43.7%`
+- **Quality & Trend:** Op Margin `37.0%` | ROIC `53.5%` | FCF Yield `2.6%` | vs 200DMA `-29.2%` | 1Y Target `+65.5%` | **Next Earnings:** `2027-01-27 (41d)`
 - **Best Live Bull Put Spread:** Exp `2027-01-15` (29 DTE) · Sell `$175P` / Buy `$170P` (`$5w`) → **$192 credit** / **$308 max risk** (**62.6% RoR**, 65% POP, OI 1355) *(before earnings)*
 - **Top Monthly Put:** Exp `2027-01-08` `$180P` → **$995** cash on `$18,000` collateral (5.5% ROC / 92% ann., -0.40Δ)
 - **Recent News:** Lam Research (LRCX) Stock Sees Modest Fair Value Cut As Analysts Trim Targets - Yahoo Finance
 - **Recent News:** What Are Lam Research Stock Investors Betting On? - Trefis
 
+### 6) Applied Materials, Inc. (`AMAT`) — Pullback GARP (Score 67.5)
+- **Valuation & Growth:** Price `$324.14` | Mkt Cap `$255B` | Fwd P/E `16.6x` | Eff. PEG `0.44` | Rev Growth `21.4%` | Fwd EPS `54.2%`
+- **Quality & Trend:** Op Margin `32.9%` | ROIC `34.0%` | FCF Yield `2.4%` | vs 200DMA `-26.9%` | 1Y Target `+65.8%` | **Next Earnings:** `2027-02-18 (63d)`
+- **Best Live Bull Put Spread:** Exp `2027-01-15` (29 DTE) · Sell `$290P` / Buy `$280P` (`$10w`) → **$373 credit** / **$627 max risk** (**59.4% RoR**, 64% POP, OI 1502) *(before earnings)*
+- **Top Monthly Put:** Exp `2027-01-08` `$290P` → **$1380** cash on `$29,000` collateral (4.8% ROC / 79% ann., -0.35Δ)
+- **Recent News:** Applied Materials, Inc. (AMAT) stock price, news, quote and history - Yahoo Finance UK
+- **Recent News:** Applied Materials (AMAT) Reports Q4 Earnings: What Key Metrics Have to Say - Yahoo Finance
+
 ---
 
 ## 4. Non-Tech Diversification Picks Passing Today
-- **`LRCX`** (Lam Research Corporation — Producer Manufacturing): Fwd P/E `19.1x`, ROIC `53.5%`, FCF Yield `2.8%`, 200DMA `-33.9%`, Next Earn `2027-01-27`
-- **`AMAT`** (Applied Materials, Inc. — Producer Manufacturing): Fwd P/E `15.6x`, ROIC `34.0%`, FCF Yield `2.6%`, 200DMA `-31.3%`, Next Earn `2027-02-18`
-- **`V`** (Visa Inc. Class A — Finance): Fwd P/E `27.9x`, ROIC `41.0%`, FCF Yield `2.8%`, 200DMA `+16.9%`, Next Earn `2027-01-28`
-- **`FIX`** (Comfort Systems USA, Inc. — Industrial Services): Fwd P/E `22.6x`, ROIC `51.6%`, FCF Yield `6.0%`, 200DMA `-27.2%`, Next Earn `2027-02-25`
-- **`COP`** (ConocoPhillips — Energy Minerals): Fwd P/E `10.3x`, ROIC `13.1%`, FCF Yield `7.6%`, 200DMA `-2.0%`, Next Earn `2027-02-11`
-- **`PH`** (Parker-Hannifin Corporation — Producer Manufacturing): Fwd P/E `24.6x`, ROIC `14.9%`, FCF Yield `3.4%`, 200DMA `-3.2%`, Next Earn `2027-02-04`
+- **`LRCX`** (Lam Research Corporation — Producer Manufacturing): Fwd P/E `20.5x`, ROIC `53.5%`, FCF Yield `2.6%`, 200DMA `-29.2%`, Next Earn `2027-01-27`
+- **`AMAT`** (Applied Materials, Inc. — Producer Manufacturing): Fwd P/E `16.6x`, ROIC `34.0%`, FCF Yield `2.4%`, 200DMA `-26.9%`, Next Earn `2027-02-18`
+- **`V`** (Visa Inc. Class A — Finance): Fwd P/E `28.0x`, ROIC `41.0%`, FCF Yield `2.8%`, 200DMA `+17.2%`, Next Earn `2027-01-28`
+- **`COP`** (ConocoPhillips — Energy Minerals): Fwd P/E `10.6x`, ROIC `13.1%`, FCF Yield `7.4%`, 200DMA `+0.5%`, Next Earn `2027-02-11`
+- **`FIX`** (Comfort Systems USA, Inc. — Industrial Services): Fwd P/E `23.9x`, ROIC `51.6%`, FCF Yield `5.7%`, 200DMA `-22.9%`, Next Earn `2027-02-25`
+- **`NDSN`** (Nordson Corporation — Producer Manufacturing): Fwd P/E `23.9x`, ROIC `12.0%`, FCF Yield `4.3%`, 200DMA `+5.4%`, Next Earn `2027-02-24`
