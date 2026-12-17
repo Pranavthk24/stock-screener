@@ -1,0 +1,10 @@
+{
+  "discord_webhook_url": "",
+  "ha_url": "http://127.0.0.1:8123",
+  "ha_token": "",
+  "ha_notify_service": "mobile_app_pixel_11_pro_xl",
+  "approach_pct": 0.0012,
+  "enable_approach_alerts": true,
+  "enable_vwap_shift_alerts": true,
+  "watch_symbols": ["SPY", "QQQ", "ES"]
+}
