@@ -1,15 +1,15 @@
 DEC 17, 2026 — MORNING BRIEFING
-Bias: Cautious / bearish below 50 SMA — respect key reclaim/reject levels (Premarket SPY +1.16%)
+Bias: Cautious / bearish below 50 SMA — respect key reclaim/reject levels (Premarket SPY +1.16%, GAP UP)
 
-SPY
-Long: Reclaim/retest $696.15 | Stop $695.01 | TP1 $698.62 / TP2 $701.89
-Short: Break/retest below $691.90 | Stop $693.04 | TP1 $688.57 / TP2 $687.76
-R:R: Long 2.2 / 5.0 | Short 2.9 / 3.6
+SPY (GAP UP)
+Long: Reclaim/retest $698.62 | Stop $697.48 | TP1 $705.02 / TP2 $711.43
+Short: Reject $711.43, break/retest below $710.80 | Stop $711.94 | TP1 $704.71 / TP2 $698.62
+R:R: Long 5.6 / 11.2 | Short 5.3 / 10.7
 
-QQQ
-Long: Reclaim/retest $638.94 | Stop $637.53 | TP1 $641.92 / TP2 $646.69
-Short: Break/retest below $635.36 | Stop $636.77 | TP1 $631.60 / TP2 $627.83
-R:R: Long 2.1 / 5.5 | Short 2.7 / 5.3
+QQQ (GAP UP)
+Long: Reclaim/retest $641.92 | Stop $640.58 | TP1 $647.05 / TP2 $652.18
+Short: Reject $652.18, break/retest below $651.44 | Stop $652.78 | TP1 $646.68 / TP2 $641.92
+R:R: Long 3.8 / 7.7 | Short 3.6 / 7.1
 
 ES / MES / NES (S&P 500 Futures)
 Long: Reclaim/retest 7,042.00 | Stop 7,032.50 (-$4.75/NES) | TP1 7,061.00 / TP2 7,129.50
