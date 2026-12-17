@@ -3,6 +3,9 @@ name: Automated Paper Trading (Day-Trade & NES Futures)
 on:
   schedule:
     # Weekdays (Mon-Fri), DST-proof (EDT & EST pairs — scripts check NY clock & are idempotent per day):
+    # 8:00 AM ET (7:00 AM CT) — Pre-Market Morning Briefing (SPY, QQQ, ES/MES/NES)
+    - cron: "0 12 * * 1-5"
+    - cron: "0 13 * * 1-5"
     # 9:35 AM ET (8:35 AM CT) — Daily Stock Day-Trade Scan
     - cron: "35 13 * * 1-5"
     - cron: "35 14 * * 1-5"
@@ -21,6 +24,7 @@ on:
         type: choice
         options:
           - auto
+          - morning_briefing
           - daytrade_scan
           - daytrade_settle
           - nes_run
@@ -62,18 +66,23 @@ jobs:
           hm = ny.hour * 60 + ny.minute
           print(f"NY Time: {ny.strftime('%Y-%m-%d %H:%M %Z')} | Action: {action}")
 
-          if action == "daytrade_scan":
+          if action == "morning_briefing":
+              subprocess.run(["python3", "paper/morning_briefing.py"], check=True)
+          elif action == "daytrade_scan":
               subprocess.run(["python3", "paper/daytrade_paper_trader.py", "scan"], check=True)
           elif action == "daytrade_settle":
               subprocess.run(["python3", "paper/daytrade_paper_trader.py", "settle"], check=True)
           elif action == "nes_run":
               subprocess.run(["python3", "paper/nes_paper_trader.py"], check=True)
           elif action == "run_all":
+              subprocess.run(["python3", "paper/morning_briefing.py"], check=True)
               subprocess.run(["python3", "paper/daytrade_paper_trader.py", "scan"], check=True)
               subprocess.run(["python3", "paper/nes_paper_trader.py"], check=True)
               subprocess.run(["python3", "paper/daytrade_paper_trader.py", "settle"], check=True)
           else:
               # Auto mode based on America/New_York clock (DST-safe!)
+              if 7 * 60 + 30 <= hm < 9 * 60 + 30:
+                  subprocess.run(["python3", "paper/morning_briefing.py"], check=True)
               if 9 * 60 + 31 <= hm < 11 * 60:
                   subprocess.run(["python3", "paper/daytrade_paper_trader.py", "scan"], check=True)
               if hm >= 15 * 60 + 45:

@@ -963,7 +963,44 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         </div>
       `).join("") : `<div class="sub-txt" style="padding:6px 2px">No closed NES paper trades yet — waiting for ES/NES to reclaim 200-SMA (${fmtUsd(lm.reclaim_level_e, 2)}).</div>`;
 
+      const mb = p.morning_briefing || {};
+      let mbHtml = "";
+      if (mb.spy && mb.qqq && mb.es) {
+        const cardFor = (title, obj, isFut) => {
+          const f = isFut ? (v) => Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : (v) => fmtUsd(v, 2);
+          const sTxt = isFut
+            ? `Reject ${f(obj.short.reject)}, retest &lt; <strong>${f(obj.short.entry)}</strong>`
+            : `Break/retest &lt; <strong>${f(obj.short.entry)}</strong>`;
+          const nesExtraL = isFut ? ` (-$${obj.long.nes_risk_usd}/NES)` : "";
+          const nesExtraS = isFut ? ` (-$${obj.short.nes_risk_usd}/NES)` : "";
+          return `
+            <div class="card">
+              <div class="card-hdr">
+                <div>
+                  <div class="ticker-badge"><span>${title}</span><span class="pill pill-muted">Prev C ${f(obj.prev_close)}</span></div>
+                  <div class="sub-txt">R:R Long <strong>${obj.long.rr1} / ${obj.long.rr2}</strong> · Short <strong>${obj.short.rr1} / ${obj.short.rr2}</strong></div>
+                </div>
+              </div>
+              <div class="metrics" style="grid-template-columns:1fr;gap:6px">
+                <div class="m-item"><span class="m-lbl pos">LONG · Reclaim/Retest ${f(obj.long.entry)}</span><span class="m-val">Stop <span class="neg">${f(obj.long.stop)}</span>${nesExtraL} · TP1 <span class="pos">${f(obj.long.tp1)}</span> / TP2 <span class="pos">${f(obj.long.tp2)}</span></span></div>
+                <div class="m-item"><span class="m-lbl neg">SHORT · ${sTxt}</span><span class="m-val">Stop <span class="neg">${f(obj.short.stop)}</span>${nesExtraS} · TP1 <span class="pos">${f(obj.short.tp1)}</span> / TP2 <span class="pos">${f(obj.short.tp2)}</span></span></div>
+              </div>
+            </div>
+          `;
+        };
+        mbHtml = `
+          <h3 style="margin:6px 0 6px;color:var(--blue);font-size:0.95rem">0. Pre-Market Morning Briefing (${mb.date_display || ""} · ${mb.time_ct || ""})</h3>
+          <div class="sub-txt" style="margin-bottom:8px"><strong>Bias:</strong> ${mb.bias || ""}</div>
+          <div class="card-list" style="margin-bottom:16px">
+            ${cardFor("SPY", mb.spy, false)}
+            ${cardFor("QQQ", mb.qqq, false)}
+            ${cardFor("ES / MES / NES", mb.es, true)}
+          </div>
+        `;
+      }
+
       document.getElementById("paper-content").innerHTML = `
+        ${mbHtml}
         <h3 style="margin:6px 0 8px;color:var(--blue);font-size:0.95rem">1. Daily Stock Day-Trade Scanner (Strategy S2 · $10K)</h3>
         ${dtBody}
         <h4 style="margin:12px 0 6px;color:var(--muted);font-size:0.8rem;text-transform:uppercase">Recent Settled Day Trades</h4>
@@ -1076,7 +1113,9 @@ def main() -> None:
     dt_trades_path = PAPER_DIR / "daytrade_trades.csv"
     nes_state_path = PAPER_DIR / "nes_state.json"
     nes_trades_path = PAPER_DIR / "nes_trades.csv"
+    mb_path = PAPER_DIR / "morning_briefing.json"
     paper_payload = {
+        "morning_briefing": json.loads(mb_path.read_text(encoding="utf-8")) if mb_path.exists() else {},
         "daytrade_state": json.loads(dt_state_path.read_text(encoding="utf-8")) if dt_state_path.exists() else {},
         "daytrade_trades": clean_records(pd.read_csv(dt_trades_path)) if dt_trades_path.exists() else [],
         "nes_state": json.loads(nes_state_path.read_text(encoding="utf-8")) if nes_state_path.exists() else {},
