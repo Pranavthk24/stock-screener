@@ -7,6 +7,26 @@ cards:
         name: Level & Insight Push Alerts
       - entity: sensor.market_level_pulse
         name: Intraday Regime
+  - type: horizontal-stack
+    cards:
+      - type: button
+        name: Refresh / Run Scan
+        icon: mdi:refresh
+        show_state: false
+        tap_action:
+          action: perform-action
+          perform_action: automation.trigger
+          target:
+            entity_id: automation.market_level_insight_push_alerts
+          data:
+            skip_condition: true
+      - type: button
+        name: Open Paper & Options
+        icon: mdi:chart-areaspline
+        show_state: false
+        tap_action:
+          action: url
+          url_path: https://pranavthk24.github.io/stock-screener/
   - type: markdown
     content: |
       {%- set s = 'sensor.market_level_pulse' -%}
@@ -17,11 +37,14 @@ cards:
       {%- set r = lv[sym] %}
       {%- set is_fut = (sym == 'ES') %}
       {%- set pfx = '' if is_fut else '$' %}
-      {%- set dot = '🟢' if (r.price is not none and r.vwap is not none and r.price >= r.vwap) else '🔴' %}
+      {%- set is_rth = (r.session | default('RTH') == 'RTH') %}
+      {%- set dot = '🟡' if not is_rth else ('🟢' if (r.price is not none and r.vwap is not none and r.price >= r.vwap) else '🔴') %}
 
       ---
-      ### {{ dot }} {{ 'ES / NES' if is_fut else sym }} — {{ pfx }}{{ '%.2f' | format(r.price | float(0)) }}
+      ### {{ dot }} {{ 'ES / NES' if is_fut else sym }} — {{ pfx }}{{ '%.2f' | format(r.price | float(0)) }}{{ ' _(Pre-Mkt)_' if not is_rth else '' }}
+      {%- if r.orh is not none and r.orl is not none %}
       - **VWAP:** {{ pfx }}{{ '%.2f' | format(r.vwap | float(0)) }} · **15m OR:** {{ pfx }}{{ '%.2f' | format(r.orl | float(0)) }} – {{ pfx }}{{ '%.2f' | format(r.orh | float(0)) }}
+      {%- endif %}
       - **Long:** {{ pfx }}{{ '%.2f' | format(r.long_entry | float(0)) }} *(SL {{ pfx }}{{ '%.2f' | format(r.long_stop | float(0)) }} · TP1 {{ pfx }}{{ '%.2f' | format(r.long_tp1 | float(0)) }})*
       - **Short:** {{ pfx }}{{ '%.2f' | format(r.short_entry | float(0)) }} *(SL {{ pfx }}{{ '%.2f' | format(r.short_stop | float(0)) }} · TP1 {{ pfx }}{{ '%.2f' | format(r.short_tp1 | float(0)) }})*
       {%- endfor %}
@@ -33,5 +56,3 @@ cards:
       {%- else %}
       - _No levels triggered yet today._
       {%- endfor %}
-
-      [📊 Open Full Paper & Options Dashboard](https://pranavthk24.github.io/stock-screener/)
