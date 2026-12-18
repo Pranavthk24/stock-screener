@@ -309,21 +309,28 @@ def compute_intraday_metrics(sym: str, today_ny: str) -> dict[str, Any] | None:
         return None
 
     cum_pv = cum_v = 0.0
+    prev_cum_pv = prev_cum_v = 0.0
     ema9 = bars[0]["close"]
-    for b in bars:
+    for idx, b in enumerate(bars):
         tp = (b["high"] + b["low"] + b["close"]) / 3.0
         vol = max(b["volume"], 1.0)
         cum_pv += tp * vol
         cum_v += vol
+        if idx == len(bars) - 2:
+            prev_cum_pv, prev_cum_v = cum_pv, cum_v
         ema9 = 0.2 * b["close"] + 0.8 * ema9
 
     last = bars[-1]
+    prev_closed = bars[-2] if len(bars) >= 2 else last
     vwap = cum_pv / cum_v if cum_v > 0 else last["close"]
+    closed_vwap = prev_cum_pv / prev_cum_v if prev_cum_v > 0 else vwap
     or_bars = rth_bars[:3] if len(rth_bars) >= 3 else []
 
     return {
         "session": session,
         "price": round(last["close"], 2),
+        "closed_price": round(prev_closed["close"], 2),
+        "closed_vwap": round(closed_vwap, 2),
         "bar_high": round(last["high"], 2),
         "bar_low": round(last["low"], 2),
         "day_high": round(max(b["high"] for b in bars), 2),
@@ -518,13 +525,23 @@ def run(dry_run: bool = False) -> dict[str, Any]:
                     risk = max(stop_ref - px, 0.5 if is_fut else 0.30)
                     register_tracked_signal(st, f"{label}_ORL_BREAK", today_ny, time_ct_str, label, "ORL_BREAK", "SHORT", px, stop_ref, px - 1.5 * risk, px - 2.5 * risk, True, vix_val)
 
+        # Anti-whipsaw SPY VWAP flip: requires completed 5m candle close >= 0.08% (~$0.58) past VWAP + 30-min cooldown
         if label == "SPY" and m["bar_count"] >= 4:
-            cur_side = "ABOVE" if m["above_vwap"] else "BELOW"
-            prev_side = st["last_vwap_side"].get("SPY")
-            if prev_side and prev_side != cur_side:
-                msg_dir = "Reclaimed ABOVE VWAP 🟢" if cur_side == "ABOVE" else "Lost BELOW VWAP 🔴"
-                emit(f"SPY_VWAP_{cur_side}_{m['bar_time_ct']}", f"📊 SPY {msg_dir} ({fmt(px)})", f"Crossed VWAP {fmt(m['vwap'])}. {tone} | {detail_line}", "normal")
-            st["last_vwap_side"]["SPY"] = cur_side
+            cpx, cvw = m["closed_price"], m["closed_vwap"]
+            decided_side = None
+            if cpx >= cvw * 1.0008:
+                decided_side = "ABOVE"
+            elif cpx <= cvw * 0.9992:
+                decided_side = "BELOW"
+            if decided_side:
+                prev_side = st["last_vwap_side"].get("SPY")
+                now_min = now_ny.hour * 60 + now_ny.minute
+                last_alert_min = st.get("last_vwap_alert_min", -999)
+                if prev_side and prev_side != decided_side and (now_min - last_alert_min) >= 30:
+                    msg_dir = "Reclaimed ABOVE VWAP 🟢" if decided_side == "ABOVE" else "Lost BELOW VWAP 🔴"
+                    if emit(f"SPY_VWAP_{decided_side}_{now_min}", f"📊 SPY {msg_dir} ({fmt(cpx)})", f"5m close cleared VWAP {fmt(cvw)} by >0.08%. {tone} | {detail_line}", "normal"):
+                        st["last_vwap_alert_min"] = now_min
+                st["last_vwap_side"]["SPY"] = decided_side
 
     if metrics.get("SPY", {}).get("session") == "RTH" and vix_val is not None and vix_chg is not None and vix_chg >= 5.0:
         emit("VIX_SPIKE_5PCT", f"⚠️ VIX Spike {vix_val:.2f} ({vix_chg:+.1f}%)", f"Volatility expanding — expect wider swings. {tone}", "high")
