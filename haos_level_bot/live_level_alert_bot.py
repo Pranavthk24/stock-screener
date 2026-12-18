@@ -308,12 +308,16 @@ def compute_intraday_metrics(sym: str, today_ny: str) -> dict[str, Any] | None:
     else:
         return None
 
+    # Winsorize outlier volume spikes (>10x median bar volume) to prevent Yahoo dark-pool/block-print glitches from corrupting VWAP
+    nz_vols = sorted(b["volume"] for b in bars if b["volume"] > 0)
+    vol_cap = (nz_vols[len(nz_vols) // 2] * 10.0) if len(nz_vols) >= 5 else float("inf")
+
     cum_pv = cum_v = 0.0
     prev_cum_pv = prev_cum_v = 0.0
     ema9 = bars[0]["close"]
     for idx, b in enumerate(bars):
         tp = (b["high"] + b["low"] + b["close"]) / 3.0
-        vol = max(b["volume"], 1.0)
+        vol = min(max(b["volume"], 1.0), vol_cap)
         cum_pv += tp * vol
         cum_v += vol
         if idx == len(bars) - 2:
