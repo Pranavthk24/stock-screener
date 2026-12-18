@@ -1,4 +1,4 @@
-# S&P 500 Quality Growth / GARP Shortlist (2026-12-18 21:19)
+# S&P 500 Quality Growth / GARP Shortlist (2026-12-18 23:55)
 
 - **Universe screened**: 503 S&P 500 stocks
 - **Passed filters**: 23 stocks
@@ -19,7 +19,7 @@
 |     11 | APH      | Amphenol Corporation Cla | Electronic Technol | $78.62    | $194B    | 27.8x   |  0.96 | 57.6%   | 23.1%    | 28.7%   | 22.0%  | 2.6%     | +3.3%    | +40.5%   | 2027-01-27 (40d) |    49   |
 |     12 | V        | Visa Inc. Class A        | Finance            | $428.21   | $793B    | 28.5x   |  1.58 | 14.8%   | 23.0%    | 66.5%   | 41.0%  | 2.8%     | +19.2%   | +8.3%    | 2027-01-28 (41d) |    48.4 |
 |     13 | VRT      | Vertiv Holdings Co. Clas | Electronic Technol | $191.81   | $74B     | 26.7x   |  0.92 | 35.3%   | 34.4%    | 20.9%   | 27.2%  | 4.2%     | -27.9%   | +56.8%   | 2027-02-24 (68d) |    47.7 |
-|     14 | CIEN     | Ciena Corporation        | Electronic Technol | $293.31   | $42B     | 23.0x   |  0.58 | 35.6%   | 119.5%   | 15.2%   | 15.8%  | 1.5%     | -27.0%   | +30.3%   | 2027-03-08 (80d) |    47.3 |
+|     14 | CIEN     | Ciena Corporation        | Electronic Technol | $293.31   | $42B     | 23.0x   |  0.58 | 35.6%   | 119.5%   | 15.2%   | 15.8%  | 1.5%     | -27.0%   | +30.4%   | 2027-03-08 (80d) |    47.3 |
 |     15 | COP      | ConocoPhillips           | Energy Minerals    | $129.81   | $153B    | 10.9x   |  0.56 | 13.5%   | 25.8%    | 24.9%   | 13.1%  | 7.2%     | +2.9%    | +19.7%   | 2027-02-04 (48d) |    47   |
 |     16 | TEL      | TE Connectivity plc      | Electronic Technol | $214.40   | $61B     | 15.7x   |  0.84 | 15.2%   | 23.5%    | 21.5%   | 17.6%  | 5.5%     | +2.0%    | +20.0%   | 2027-01-27 (40d) |    44.4 |
 |     17 | FIX      | Comfort Systems USA, Inc | Industrial Service | $1,217.38 | $43B     | 23.8x   |  1.18 | 50.7%   | 10.2%    | 16.7%   | 51.6%  | 5.7%     | -23.1%   | +40.1%   | 2027-02-25 (69d) |    44   |
