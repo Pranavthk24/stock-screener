@@ -7,12 +7,10 @@ cards:
         name: Level & Insight Push Alerts
       - entity: sensor.market_level_pulse
         name: Intraday Regime
-  - type: horizontal-stack
-    cards:
       - type: button
         name: Refresh / Run Scan
         icon: mdi:refresh
-        show_state: false
+        action_name: Run Now
         tap_action:
           action: perform-action
           perform_action: automation.trigger
@@ -20,13 +18,6 @@ cards:
             entity_id: automation.market_level_insight_push_alerts
           data:
             skip_condition: true
-      - type: button
-        name: Open Paper & Options
-        icon: mdi:chart-areaspline
-        show_state: false
-        tap_action:
-          action: url
-          url_path: https://pranavthk24.github.io/stock-screener/
   - type: markdown
     content: |
       {%- set s = 'sensor.market_level_pulse' -%}
