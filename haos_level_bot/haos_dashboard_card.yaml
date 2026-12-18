@@ -8,6 +8,7 @@ cards:
       - entity: sensor.market_level_pulse
         name: Intraday Regime
       - type: button
+        entity: automation.market_level_insight_push_alerts
         name: Refresh / Run Scan
         icon: mdi:refresh
         action_name: Run Now
