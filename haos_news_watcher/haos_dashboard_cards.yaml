@@ -10,6 +10,14 @@ cards:
         name: Push Alerts (Pixel 11 Pro XL)
       - entity: sensor.market_breaking_news
         name: Last News Scan
+      - type: button
+        entity: sensor.market_breaking_news
+        name: GARP & Options Scan
+        icon: mdi:flash
+        action_name: Run Scan
+        tap_action:
+          action: perform-action
+          perform_action: rest_command.trigger_stock_scan
 
   - type: markdown
     title: Live Breaking Market News

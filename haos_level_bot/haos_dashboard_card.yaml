@@ -9,7 +9,7 @@ cards:
         name: Intraday Regime
       - type: button
         entity: automation.market_level_insight_push_alerts
-        name: Refresh / Run Level Scan
+        name: Refresh / Run Scan
         icon: mdi:refresh
         action_name: Run Now
         tap_action:
@@ -19,14 +19,6 @@ cards:
             entity_id: automation.market_level_insight_push_alerts
           data:
             skip_condition: true
-      - type: button
-        entity: sensor.market_level_pulse
-        name: GARP & Options Scan
-        icon: mdi:flash
-        action_name: Run Scan
-        tap_action:
-          action: perform-action
-          perform_action: rest_command.trigger_stock_scan
   - type: markdown
     content: |
       {%- set s = 'sensor.market_level_pulse' -%}
