@@ -1,6 +1,6 @@
 # Live S&P 500 GARP & Options Research Brief
 
-**Auto-Generated:** December 21, 2026 (10:26 PM)  
+**Auto-Generated:** December 21, 2026 (11:50 PM)  
 **Universe:** 503 S&P 500 stocks → **23 passing GARP/Quality filters** | **157 liquid credit spreads** | **184 single-leg options**  
 **Note:** Auto-updated on every scheduled scan. For research/educational use only, not financial advice.
 
@@ -41,7 +41,7 @@
 ### 2) NetApp, Inc. (`NTAP`) — Uptrend Leader (Score 64.3)
 - **Valuation & Growth:** Price `$198.40` | Mkt Cap `$39B` | Fwd P/E `17.6x` | Eff. PEG `0.58` | Rev Growth `20.3%` | Fwd EPS `44.0%`
 - **Quality & Trend:** Op Margin `26.1%` | ROIC `43.1%` | FCF Yield `4.9%` | vs 200DMA `+21.5%` | 1Y Target `+3.7%` | **Next Earnings:** `2027-03-04 (73d)`
-- **Recent News:** NetApp, Inc. (NTAP) stock price, news, quote and history - Yahoo Finance UK
+- **Recent News:** NetApp, Inc. (NTAP) is Attracting Investor Attention: Here is What You Should Know - Yahoo Finance
 - **Recent News:** NetApp Inc (NTAP) Stock Price, Quote, News & History - Benzinga
 
 ### 3) Keysight Technologies Inc (`KEYS`) — Uptrend Leader (Score 59.1)
@@ -54,7 +54,7 @@
 - **Valuation & Growth:** Price `$611.68` | Mkt Cap `$140B` | Fwd P/E `15.1x` | Eff. PEG `0.34` | Rev Growth `44.4%` | Fwd EPS `112.3%`
 - **Quality & Trend:** Op Margin `40.5%` | ROIC `92.0%` | FCF Yield `3.0%` | vs 200DMA `-14.7%` | 1Y Target `+61.4%` | **Next Earnings:** `2027-01-27 (37d)`
 - **Top Monthly Put:** Exp `2027-01-08` `$550P` → **$3735** cash on `$55,000` collateral (6.8% ROC / 113% ann., -0.39Δ)
-- **Recent News:** Seagate Stock Plunges 52% in 6 Months: How Should Investors Play Now? - Yahoo Finance Australia
+- **Recent News:** Seagate Stock Plunges 52% in 6 Months: How Should Investors Play Now? - Nasdaq
 - **Recent News:** Seagate Technology (NASDAQ:STX) Screens Well for Dividend Quality and Income Investors - ChartMill
 
 ### 5) Lam Research Corporation (`LRCX`) — Pullback GARP (Score 71.2)
@@ -63,7 +63,7 @@
 - **Best Live Bull Put Spread:** Exp `2027-01-15` (29 DTE) · Sell `$175P` / Buy `$170P` (`$5w`) → **$192 credit** / **$308 max risk** (**62.6% RoR**, 65% POP, OI 1355) *(before earnings)*
 - **Top Monthly Put:** Exp `2027-01-08` `$180P` → **$995** cash on `$18,000` collateral (5.5% ROC / 92% ann., -0.40Δ)
 - **Recent News:** Lam Research: Strong Fundamentals And Sinking Share Price Converge To A Buy (Rating Upgrade) - Seeking Alpha
-- **Recent News:** Why Is Lam Research Stock Going Up? - Trefis
+- **Recent News:** Can Lam Research (LRCX) Hold A Premium After China Concerns? - Yahoo Finance
 
 ### 6) Applied Materials, Inc. (`AMAT`) — Pullback GARP (Score 68.5)
 - **Valuation & Growth:** Price `$317.75` | Mkt Cap `$250B` | Fwd P/E `16.3x` | Eff. PEG `0.43` | Rev Growth `21.4%` | Fwd EPS `54.2%`
