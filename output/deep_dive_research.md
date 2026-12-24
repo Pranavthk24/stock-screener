@@ -1,6 +1,6 @@
 # Live S&P 500 GARP & Options Research Brief
 
-**Auto-Generated:** December 24, 2026 (08:31 PM)  
+**Auto-Generated:** December 24, 2026 (10:13 PM)  
 **Universe:** 503 S&P 500 stocks → **23 passing GARP/Quality filters** | **157 liquid credit spreads** | **184 single-leg options**  
 **Note:** Auto-updated on every scheduled scan. For research/educational use only, not financial advice.
 
@@ -47,13 +47,15 @@
 ### 3) AppLovin Corp. Class A (`APP`) — Uptrend Leader (Score 52.4)
 - **Valuation & Growth:** Price `$505.65` | Mkt Cap `$164B` | Fwd P/E `31.0x` | Eff. PEG `1.85` | Rev Growth `37.8%` | Fwd EPS `9.8%`
 - **Quality & Trend:** Op Margin `78.1%` | ROIC `85.0%` | FCF Yield `3.0%` | vs 200DMA `+25.1%` | 1Y Target `-2.3%` | **Next Earnings:** `2027-02-17 (55d)`
-- **Recent News:** Are You Overpaying For AppLovin Stock Versus Its Rivals? - Trefis
 - **Recent News:** AppLovin (APP) Stock Gets Fair Value Bump As Analysts Rework Their View - Yahoo Finance
+- **Recent News:** Are You Overpaying For AppLovin Stock Versus Its Rivals? - Trefis
 
 ### 4) Seagate Technology Holdings PLC (`STX`) — Pullback GARP (Score 82.1)
 - **Valuation & Growth:** Price `$601.03` | Mkt Cap `$139B` | Fwd P/E `14.9x` | Eff. PEG `0.33` | Rev Growth `44.4%` | Fwd EPS `112.3%`
 - **Quality & Trend:** Op Margin `40.5%` | ROIC `92.0%` | FCF Yield `3.0%` | vs 200DMA `-16.6%` | 1Y Target `+64.3%` | **Next Earnings:** `2027-01-27 (34d)`
 - **Top Monthly Put:** Exp `2027-01-08` `$550P` → **$3735** cash on `$55,000` collateral (6.8% ROC / 113% ann., -0.39Δ)
+- **Recent News:** Seagate Technology (NASDAQ:STX) Screens Well for Dividend Quality and Income Investors - ChartMill
+- **Recent News:** Seagate Technology Holdings PLC (STX) Stock Forecasts - Yahoo! Finance Canada
 
 ### 5) Lam Research Corporation (`LRCX`) — Pullback GARP (Score 71.3)
 - **Valuation & Growth:** Price `$179.05` | Mkt Cap `$226B` | Fwd P/E `18.5x` | Eff. PEG `0.47` | Rev Growth `33.4%` | Fwd EPS `43.7%`
