@@ -24,6 +24,120 @@ DOCS_DIR = BASE_DIR / "docs"
 PAPER_DIR = BASE_DIR / "paper"
 
 
+def round_opt(v: Any, ndigits: int = 4) -> Any:
+    if v is None or pd.isna(v):
+        return None
+    if isinstance(v, (int, float)):
+        f = float(v)
+        if math.isnan(f) or math.isinf(f):
+            return None
+        return round(f, ndigits)
+    return v
+
+
+def build_universe_records(all_df: pd.DataFrame, shortlist_df: pd.DataFrame) -> list[dict[str, Any]]:
+    """Score all S&P 500 stocks on the same 4 GARP pillars so any ticker gets an instant insight."""
+    if all_df.empty:
+        return []
+
+    work = all_df.copy()
+
+    def pct_rank(series: pd.Series, ascending: bool = True, na_val: float = 50.0) -> pd.Series:
+        return (series.rank(pct=True, ascending=ascending) * 100.0).fillna(na_val)
+
+    def trend_curve(pct_200: Any) -> float:
+        if pct_200 is None or pd.isna(pct_200):
+            return 50.0
+        p = float(pct_200)
+        if p < -0.25:
+            return 10.0
+        if p <= 0.15:
+            return 50.0 + (p / 0.15) * 45.0
+        if p <= 0.40:
+            return 95.0 - ((p - 0.15) / 0.25) * 25.0
+        return 65.0
+
+    rev_c = work["sust_rev_growth"].clip(-0.20, 0.50)
+    eps_c = work["eff_eps_growth"].clip(-0.30, 0.60)
+    opm_c = work["op_margin"].clip(-0.15, 0.60)
+    roic_c = work["roic"].fillna(work["roe"]).clip(-0.15, 0.60)
+    fcf_m_c = work["fcf_margin"].clip(-0.15, 0.50)
+
+    # Penalize negative/missing P/E & PEG rather than giving them top ranks
+    pe_valid = work["forward_pe"].where(work["forward_pe"] > 0)
+    peg_valid = work["effective_peg"].where(work["effective_peg"] > 0)
+    pe_c = pe_valid.clip(6.0, 80.0)
+    peg_c = peg_valid.clip(0.3, 6.0)
+    fcf_y_c = work["fcf_yield"].clip(-0.05, 0.12)
+
+    work["u_growth"] = 0.55 * pct_rank(rev_c, True, 40.0) + 0.45 * pct_rank(eps_c, True, 40.0)
+    work["u_quality"] = (
+        0.40 * pct_rank(roic_c, True, 45.0)
+        + 0.35 * pct_rank(opm_c, True, 45.0)
+        + 0.25 * pct_rank(fcf_m_c, True, 45.0)
+    )
+    work["u_valuation"] = (
+        0.40 * pct_rank(peg_c, False, 25.0)
+        + 0.35 * pct_rank(pe_c, False, 25.0)
+        + 0.25 * pct_rank(fcf_y_c, True, 40.0)
+    )
+    trend_base = work["pct_above_200dma"].apply(trend_curve)
+    upside_rank = pct_rank(work["analyst_upside"].clip(-0.20, 0.50), True, 50.0)
+    work["u_trend"] = 0.55 * trend_base + 0.45 * upside_rank
+
+    work["u_score"] = (
+        0.30 * work["u_growth"]
+        + 0.30 * work["u_quality"]
+        + 0.25 * work["u_valuation"]
+        + 0.15 * work["u_trend"]
+    )
+    work["u_rank"] = work["u_score"].rank(ascending=False, method="min").astype(int)
+
+    shortlist_scores: dict[str, float] = {}
+    if not shortlist_df.empty and "ticker" in shortlist_df.columns and "garp_score" in shortlist_df.columns:
+        for _, srow in shortlist_df.iterrows():
+            if pd.notna(srow["garp_score"]):
+                shortlist_scores[str(srow["ticker"]).strip()] = round(float(srow["garp_score"]), 1)
+
+    keep_cols = [
+        ("ticker", 0), ("name", 0), ("sector", 0), ("industry", 0),
+        ("price", 2), ("market_cap_b", 1),
+        ("forward_pe", 2), ("trailing_pe", 2), ("effective_peg", 2), ("ev_ebitda", 2),
+        ("price_fcf", 2), ("price_sales", 2),
+        ("rev_growth_ttm", 4), ("fwd_rev_growth", 4), ("sust_rev_growth", 4),
+        ("eps_growth_ttm", 4), ("fwd_eps_growth", 4), ("eff_eps_growth", 4),
+        ("op_margin", 4), ("net_margin", 4), ("gross_margin", 4), ("fcf_margin", 4),
+        ("fcf_b", 2), ("fcf_yield", 4),
+        ("roic", 4), ("roe", 4), ("roa", 4),
+        ("debt_to_equity", 2), ("current_ratio", 2),
+        ("pct_above_200dma", 4), ("pct_from_52w_high", 4), ("ma50_vs_200", 4),
+        ("perf_1y", 4), ("perf_6m", 4), ("perf_3m", 4),
+        ("beta", 2), ("div_yield", 4), ("target_1y", 2), ("analyst_upside", 4),
+        ("next_earnings", 0), ("days_to_earnings", 0),
+        ("u_growth", 1), ("u_quality", 1), ("u_valuation", 1), ("u_trend", 1), ("u_score", 1),
+    ]
+
+    records: list[dict[str, Any]] = []
+    for row in work.sort_values("u_rank").to_dict(orient="records"):
+        tk = str(row.get("ticker", "")).strip()
+        if not tk:
+            continue
+        item: dict[str, Any] = {}
+        for col, nd in keep_cols:
+            val = row.get(col)
+            if col == "days_to_earnings":
+                item[col] = int(val) if (val is not None and not pd.isna(val)) else None
+            elif nd > 0:
+                item[col] = round_opt(val, nd)
+            else:
+                item[col] = None if (val is None or pd.isna(val)) else val
+        item["u_rank"] = int(row["u_rank"])
+        item["passes_garp"] = tk in shortlist_scores
+        item["garp_score"] = shortlist_scores.get(tk)
+        records.append(item)
+    return records
+
+
 def clean_records(df: pd.DataFrame) -> list[dict[str, Any]]:
     records = df.to_dict(orient="records")
     cleaned: list[dict[str, Any]] = []
@@ -123,6 +237,206 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       background: var(--blue-bg);
       color: var(--blue);
       border-color: rgba(56, 189, 248, 0.45);
+    }
+    .hdr-btn-search {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+    .card-clickable {
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+    .card-clickable:hover { border-color: rgba(56, 189, 248, 0.55); }
+    .card-clickable:active { transform: scale(0.995); }
+    .ticker-link {
+      background: none;
+      border: none;
+      color: var(--text);
+      font: inherit;
+      font-weight: 800;
+      padding: 0;
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: rgba(56, 189, 248, 0.45);
+      text-underline-offset: 3px;
+    }
+
+    /* Stock Search & Insight Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0;
+      overflow-y: auto;
+    }
+    @media (min-width: 680px) {
+      .modal-backdrop { padding: 24px 16px; }
+    }
+    .modal-panel {
+      width: 100%;
+      max-width: 780px;
+      min-height: 100dvh;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+    @media (min-width: 680px) {
+      .modal-panel {
+        min-height: auto;
+        max-height: calc(100dvh - 48px);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      }
+    }
+    .modal-top {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(15, 23, 42, 0.97);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .modal-search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .modal-search-row input {
+      flex: 1;
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--blue);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .modal-close {
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-body {
+      padding: 14px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .search-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .search-item:hover { border-color: var(--blue); }
+    .insight-hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .verdict-box {
+      border-radius: 12px;
+      padding: 12px 13px;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+    }
+    .verdict-box.v-green { background: rgba(16, 185, 129, 0.11); border-color: rgba(16, 185, 129, 0.35); }
+    .verdict-box.v-amber { background: rgba(245, 158, 11, 0.11); border-color: rgba(245, 158, 11, 0.35); }
+    .verdict-box.v-blue { background: rgba(56, 189, 248, 0.11); border-color: rgba(56, 189, 248, 0.35); }
+    .verdict-box.v-red { background: rgba(244, 63, 94, 0.11); border-color: rgba(244, 63, 94, 0.35); }
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (min-width: 560px) {
+      .pillar-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .pillar {
+      background: rgba(11, 17, 32, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 9px;
+    }
+    .pillar-top { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); }
+    .pillar-top strong { color: var(--text); font-size: 0.8rem; }
+    .pillar-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface2);
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .pillar-fill { height: 100%; border-radius: 999px; }
+    .insight-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 0.86rem;
+    }
+    .insight-list li { margin-bottom: 7px; }
+    .check-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .check-pill {
+      font-size: 0.72rem;
+      font-weight: 650;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .check-pass { background: var(--green-bg); color: var(--green); border-color: rgba(16, 185, 129, 0.3); }
+    .check-fail { background: var(--red-bg); color: var(--red); border-color: rgba(244, 63, 94, 0.3); }
+    .check-na { background: var(--surface2); color: var(--muted); }
+    .insight-sec {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+    .insight-sec h3 {
+      margin: 0 0 8px;
+      font-size: 0.85rem;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .ext-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
     }
     .stamp {
       font-size: 0.72rem;
@@ -332,6 +646,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <div class="stamp" id="updated-stamp" style="display:inline-block;margin-top:4px">Loading...</div>
       </div>
       <div class="hdr-actions">
+        <button class="hdr-btn hdr-btn-search" id="btn-search-stock" type="button">🔍 Search Stock</button>
         <button class="hdr-btn" id="btn-refresh" type="button">↻ Refresh</button>
         <a class="hdr-btn hdr-btn-accent" href="https://github.com/Pranavthk24/stock-screener/actions/workflows/update-dashboard.yml" target="_blank" rel="noopener">⚡ Run Scan</a>
       </div>
@@ -477,9 +792,24 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <button class="nav-btn" data-tab="research">Research</button>
   </nav>
 
+  <!-- STOCK SEARCH & INSIGHT MODAL -->
+  <div id="insight-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Search Stock and Get Insight">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <div class="modal-search-row">
+          <input type="search" id="insight-search" placeholder="Search any S&P 500 ticker or company (e.g. AAPL, NVDA, AVGO)..." autocomplete="off" spellcheck="false" />
+          <button class="modal-close" id="insight-close" type="button">✕ Close</button>
+        </div>
+        <div class="chips" id="insight-quick-chips"></div>
+      </div>
+      <div class="modal-body" id="insight-body"></div>
+    </div>
+  </div>
+
   <script>
     window.__INLINE_DATA__ = __INLINE_DATA_PLACEHOLDER__;
 
+    const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     const fmtUsd = (n, dec = 2) => n == null ? "-" : "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
     const fmtStrike = (n) => n == null ? "-" : "$" + Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 });
     const fmtPct = (n, dec = 1, signed = false) => {
@@ -604,7 +934,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             <div class="card-hdr">
               <div>
                 <div class="ticker-badge">
-                  <span>${r.ticker}</span>
+                  <button type="button" class="ticker-link" data-insight-ticker="${esc(r.ticker)}">${esc(r.ticker)}</button>
                   <span class="pill ${typeCls}">${label}</span>
                 </div>
                 <div class="sub-txt">Sell <strong>${fmtStrike(r.short_strike)}${sideChar}</strong> / Buy <strong>${fmtStrike(r.long_strike)}${sideChar}</strong> (${fmtStrike(r.width)}w)</div>
@@ -678,7 +1008,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             <div class="card-hdr">
               <div>
                 <div class="ticker-badge">
-                  <span>${r.ticker}</span>
+                  <button type="button" class="ticker-link" data-insight-ticker="${esc(r.ticker)}">${esc(r.ticker)}</button>
                   <span class="pill ${sideBadge}">${r.side} ${fmtStrike(r.strike)}</span>
                 </div>
                 <div class="sub-txt">Exp <strong>${r.expiry}</strong> (${r.dte} DTE) · Spot ${fmtUsd(r.spot, 2)}</div>
@@ -745,14 +1075,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const up = (r.pct_above_200dma ?? 0) >= 0;
         const trendCls = up ? "pill-green" : "pill-red";
         return `
-          <div class="card">
+          <div class="card card-clickable" data-insight-ticker="${esc(r.ticker)}">
             <div class="card-hdr">
               <div>
                 <div class="ticker-badge">
-                  <span>${r.ticker}</span>
+                  <span>${esc(r.ticker)}</span>
                   <span class="pill pill-blue">Score ${(r.garp_score || 0).toFixed(1)}</span>
+                  <span class="pill pill-muted">Insight →</span>
                 </div>
-                <div class="sub-txt">${r.name} · ${r.sector}</div>
+                <div class="sub-txt">${esc(r.name)} · ${esc(r.sector)}</div>
               </div>
               <div style="text-align:right">
                 <div style="font-weight:800;font-size:1rem">${fmtUsd(r.price, 2)}</div>
@@ -1012,6 +1343,433 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       `;
     }
 
+    function getUniverse() {
+      if (DATA.universe && DATA.universe.length) return DATA.universe;
+      return DATA.stocks || [];
+    }
+
+    function findUniverseStock(ticker) {
+      const t = (ticker || "").trim().toUpperCase();
+      if (!t) return null;
+      return getUniverse().find(s => (s.ticker || "").toUpperCase() === t) || null;
+    }
+
+    function evaluateGarpChecks(s) {
+      const isFin = s.sector === "Finance";
+      const fmtX = (v) => v != null ? Number(v).toFixed(1) + "x" : "N/A";
+      const fmtN = (v, d = 2) => v != null ? Number(v).toFixed(d) : "N/A";
+      const fmtP = (v) => v != null ? (Number(v) * 100).toFixed(1) + "%" : "N/A";
+      return [
+        { label: "Fwd P/E 8–35x", val: fmtX(s.forward_pe), status: s.forward_pe != null && s.forward_pe >= 8 && s.forward_pe <= 35 ? "pass" : "fail" },
+        { label: "Eff. PEG ≤2.2", val: fmtN(s.effective_peg), status: s.effective_peg != null && s.effective_peg > 0 && s.effective_peg <= 2.2 ? "pass" : "fail" },
+        { label: "TTM Rev ≥8%", val: fmtP(s.rev_growth_ttm), status: s.rev_growth_ttm != null && s.rev_growth_ttm >= 0.08 ? "pass" : "fail" },
+        { label: "Fwd Rev ≥6%", val: fmtP(s.fwd_rev_growth), status: s.fwd_rev_growth == null || s.fwd_rev_growth >= 0.06 ? "pass" : "fail" },
+        { label: "EPS Gr ≥8%", val: fmtP(s.eff_eps_growth), status: s.eff_eps_growth != null && s.eff_eps_growth >= 0.08 ? "pass" : "fail" },
+        { label: "Op Mgn ≥15%", val: fmtP(s.op_margin), status: s.op_margin != null && s.op_margin >= 0.15 ? "pass" : "fail" },
+        { label: "ROIC ≥12%", val: isFin ? "Fin. exempt" : fmtP(s.roic), status: isFin ? "na" : (s.roic != null && s.roic >= 0.12 ? "pass" : "fail") },
+        { label: "ROE ≥15%", val: fmtP(s.roe), status: s.roe != null && s.roe >= 0.15 ? "pass" : "fail" },
+        { label: "FCF > $0", val: isFin ? "Fin. exempt" : (s.fcf_b != null ? "$" + Number(s.fcf_b).toFixed(1) + "B" : "N/A"), status: isFin ? "na" : (s.fcf_b != null && s.fcf_b > 0 ? "pass" : "fail") },
+        { label: "D/E ≤2.0x", val: isFin ? "Fin. exempt" : fmtN(s.debt_to_equity), status: isFin ? "na" : (s.debt_to_equity == null || s.debt_to_equity <= 2.0 ? "pass" : "fail") },
+      ];
+    }
+
+    function buildStockInsight(s) {
+      const checks = evaluateGarpChecks(s);
+      const passedCount = checks.filter(c => c.status === "pass" || c.status === "na").length;
+      const failedChecks = checks.filter(c => c.status === "fail");
+
+      const uScore = s.u_score != null ? s.u_score : (s.garp_score || 50);
+      const gScore = s.u_growth != null ? s.u_growth : 50;
+      const qScore = s.u_quality != null ? s.u_quality : 50;
+      const vScore = s.u_valuation != null ? s.u_valuation : 50;
+      const tScore = s.u_trend != null ? s.u_trend : 50;
+      const above200 = (s.pct_above_200dma ?? -1) >= 0;
+
+      // Determine actionable verdict
+      let verdictTitle = "Mixed / Watchlist";
+      let verdictTone = "v-blue";
+      let verdictPill = "pill-blue";
+      let verdictTagline = "Balanced risk/reward with a few trade-offs to weigh before sizing in.";
+
+      if (s.passes_garp && above200) {
+        verdictTitle = "GARP Leader · Constructive Uptrend";
+        verdictTone = "v-green";
+        verdictPill = "pill-green";
+        verdictTagline = "Passes every Quality Growth / GARP filter and holds above its 200-day moving average.";
+      } else if (s.passes_garp && !above200) {
+        verdictTitle = "Quality GARP · Pullback Reset";
+        verdictTone = "v-amber";
+        verdictPill = "pill-amber";
+        verdictTagline = "Strong fundamentals that pass all GARP rules, currently below 200DMA — watch for support or reclaim.";
+      } else if (qScore >= 70 && gScore >= 60 && vScore < 40) {
+        verdictTitle = "Elite Business · Rich Valuation";
+        verdictTone = "v-amber";
+        verdictPill = "pill-amber";
+        verdictTagline = "High-quality compounder, but current multiples price in strong execution — better on dips or spreads.";
+      } else if (qScore >= 65 && vScore >= 60 && gScore < 45) {
+        verdictTitle = "Quality Value · Slower Growth";
+        verdictTone = "v-blue";
+        verdictPill = "pill-blue";
+        verdictTagline = "Reasonably valued with solid margins/returns, though top/bottom-line growth is below the GARP hurdle.";
+      } else if (gScore >= 70 && (qScore < 45 || vScore < 35)) {
+        verdictTitle = "High Growth · Higher Multiple / Risk";
+        verdictTone = "v-amber";
+        verdictPill = "pill-amber";
+        verdictTagline = "Fast growth profile, but valuation stretch or thinner quality metrics increase drawdown risk.";
+      } else if (!above200 && uScore < 42) {
+        verdictTitle = "Caution · Weak Trend & Fundamentals";
+        verdictTone = "v-red";
+        verdictPill = "pill-red";
+        verdictTagline = "Below its 200DMA with lagging growth, profitability, or valuation support — wait for proof of turnaround.";
+      } else if (uScore >= 68) {
+        verdictTitle = "Strong Fundamental Contender";
+        verdictTone = "v-green";
+        verdictPill = "pill-green";
+        verdictTagline = `Ranks #${s.u_rank || "-"} in the S&P 500 — narrowly missed ${failedChecks.length} GARP filter${failedChecks.length === 1 ? "" : "s"}.`;
+      }
+
+      const bullets = [];
+
+      // 1. Valuation vs Growth
+      if (s.forward_pe != null) {
+        const peDesc = s.forward_pe <= 18 ? "attractive" : s.forward_pe <= 28 ? "reasonable" : s.forward_pe <= 38 ? "full" : "expensive";
+        const pegTxt = s.effective_peg != null ? `, effective PEG ${s.effective_peg.toFixed(2)}` : "";
+        const fcfTxt = s.fcf_yield != null ? `, FCF yield ${fmtPct(s.fcf_yield, 1)}` : "";
+        bullets.push(`<strong>Valuation vs. Growth:</strong> Trades at an <strong>${peDesc} ${s.forward_pe.toFixed(1)}x</strong> forward P/E${pegTxt}${fcfTxt}, backed by ${fmtPct(s.rev_growth_ttm, 1)} TTM revenue growth and ${fmtPct(s.eff_eps_growth, 1)} forward EPS growth.`);
+      } else {
+        bullets.push(`<strong>Valuation vs. Growth:</strong> Forward P/E is unavailable or negative (TTM revenue growth ${fmtPct(s.rev_growth_ttm, 1)}, EPS growth ${fmtPct(s.eff_eps_growth, 1)}).`);
+      }
+
+      // 2. Quality & Balance Sheet
+      const moatParts = [];
+      if (s.roic != null) moatParts.push(`${fmtPct(s.roic, 1)} ROIC`);
+      if (s.op_margin != null) moatParts.push(`${fmtPct(s.op_margin, 1)} op margin`);
+      if (s.fcf_b != null) moatParts.push(`$${Number(s.fcf_b).toFixed(1)}B TTM FCF`);
+      const qWord = qScore >= 70 ? "High-quality" : qScore >= 45 ? "Solid" : "Below-average";
+      const deTxt = s.sector === "Finance"
+        ? "Financial-sector balance sheet (ROIC/D/E rules exempt)."
+        : (s.debt_to_equity != null
+            ? (s.debt_to_equity <= 1.0 ? `Clean balance sheet (${s.debt_to_equity.toFixed(2)}x D/E).` : s.debt_to_equity <= 2.0 ? `Moderate leverage (${s.debt_to_equity.toFixed(2)}x D/E).` : `Elevated leverage (${s.debt_to_equity.toFixed(2)}x D/E).`)
+            : "");
+      bullets.push(`<strong>Business Quality:</strong> ${qWord} profitability profile${moatParts.length ? " (" + moatParts.join(", ") + ")" : ""}. ${deTxt}`);
+
+      // 3. Trend & Technical Posture
+      const d200 = s.pct_above_200dma;
+      const d52 = s.pct_from_52w_high;
+      const cross = s.ma50_vs_200;
+      const trendWord = d200 == null ? "Trend data unavailable"
+        : d200 >= 0.25 ? `Extended uptrend (${fmtPct(d200, 1, true)} above 200DMA — watch for mean-reversion pullbacks)`
+        : d200 >= 0 ? `Constructive uptrend (${fmtPct(d200, 1, true)} above 200DMA)`
+        : d200 >= -0.10 ? `Shallow pullback (${fmtPct(d200, 1, true)} vs 200DMA)`
+        : `Downtrend (${fmtPct(d200, 1, true)} below 200DMA)`;
+      const crossTxt = cross != null ? (cross >= 0 ? "50DMA > 200DMA (golden cross)" : "50DMA < 200DMA (death cross)") : "";
+      const hiTxt = d52 != null ? `${fmtPct(d52, 1, true)} from 52W high` : "";
+      const extras = [crossTxt, hiTxt, s.beta != null ? `Beta ${s.beta.toFixed(2)}` : ""].filter(Boolean).join(" · ");
+      bullets.push(`<strong>Trend & Timing:</strong> ${trendWord}${extras ? " · " + extras : ""}.`);
+
+      // 4. Street Target & Earnings Risk
+      const tgtTxt = s.target_1y != null && s.analyst_upside != null
+        ? `1Y consensus target ${fmtUsd(s.target_1y, 2)} (${fmtPct(s.analyst_upside, 1, true)} implied)`
+        : "No consensus 1Y target available";
+      let earnTxt = "Next earnings date not yet scheduled.";
+      if (s.next_earnings) {
+        const d = s.days_to_earnings;
+        if (d != null && d <= 14) {
+          earnTxt = `<span class="neg"><strong>Earnings imminent on ${s.next_earnings} (${d}d)</strong> — expect gap risk; avoid unhedged short options across the print.</span>`;
+        } else {
+          earnTxt = `Next earnings ${s.next_earnings}${d != null ? ` (${d}d away)` : ""}.`;
+        }
+      }
+      bullets.push(`<strong>Street & Catalyst:</strong> ${tgtTxt}. ${earnTxt}`);
+
+      // 5. Options / Strategy Takeaway
+      const tkSpreads = (DATA.spreads || []).filter(x => x.ticker === s.ticker);
+      const tkOptions = (DATA.options || []).filter(x => x.ticker === s.ticker);
+      const bullSpreads = tkSpreads.filter(x => x.spread_type === "BULL_PUT").sort((a, b) => (b.ror || 0) - (a.ror || 0));
+      const noEarnBull = bullSpreads.filter(x => !x.earnings_before_expiry);
+      const bestSpr = noEarnBull[0] || bullSpreads[0] || null;
+      const puts = tkOptions.filter(x => x.side === "PUT").sort((a, b) => (b.ann_yield || 0) - (a.ann_yield || 0));
+      const bestPut = puts.find(x => !x.earnings_before_expiry) || puts[0] || null;
+
+      if (bestSpr) {
+        const eNote = bestSpr.earnings_before_expiry ? " (crosses earnings ⚠️)" : " (expires before earnings)";
+        bullets.push(`<strong>Live Strategy Idea:</strong> Best Bull Put Spread is <strong>${bestSpr.expiry} Sell ${fmtStrike(bestSpr.short_strike)}P / Buy ${fmtStrike(bestSpr.long_strike)}P</strong> for <strong>${fmtUsd(bestSpr.credit_usd, 0)} credit</strong> / ${fmtUsd(bestSpr.max_risk, 0)} risk (${fmtPct(bestSpr.ror, 1)} RoR, ${fmtPct(bestSpr.pop, 0)} POP)${eNote}.`);
+      } else if (s.days_to_earnings != null && s.days_to_earnings <= 14) {
+        bullets.push(`<strong>Strategy Angle:</strong> Earnings are within 2 weeks — wait for post-earnings direction or use strictly defined-risk spreads.`);
+      } else if (above200 && qScore >= 60) {
+        bullets.push(`<strong>Strategy Angle:</strong> Constructive trend + quality profile — favors scaling on 20/50DMA dips or selling OTM Bull Put Spreads (0.18–0.25Δ) before earnings.`);
+      } else if (!above200) {
+        bullets.push(`<strong>Strategy Angle:</strong> Trading below 200DMA — avoid catching a falling knife; wait for a 200DMA reclaim or use small defined-risk spreads.`);
+      } else {
+        bullets.push(`<strong>Strategy Angle:</strong> ${failedChecks.length ? "Missed GARP on " + failedChecks.slice(0, 3).map(c => c.label).join(", ") + " — compare against top-ranked GARP peers before committing capital." : "Monitor price action around key moving averages for entry timing."}`);
+      }
+
+      return {
+        checks, passedCount, failedChecks,
+        uScore, gScore, qScore, vScore, tScore,
+        verdictTitle, verdictTone, verdictPill, verdictTagline,
+        bullets, bestSpr, bestPut, tkSpreads, tkOptions,
+      };
+    }
+
+    function pillarColor(score) {
+      if (score >= 70) return "var(--green)";
+      if (score >= 45) return "var(--blue)";
+      if (score >= 25) return "var(--amber)";
+      return "var(--red)";
+    }
+
+    function renderQuickChips() {
+      const topGarp = (DATA.stocks || []).slice(0, 3).map(s => s.ticker);
+      const defaults = ["AAPL", "NVDA", "MSFT", "AMZN", "META", "TSLA", "GOOGL", "AMD", "PLTR"];
+      const list = [...new Set([...topGarp, ...defaults])].slice(0, 10);
+      document.getElementById("insight-quick-chips").innerHTML = list
+        .map(tk => `<button type="button" class="chip" data-pick-ticker="${esc(tk)}">${esc(tk)}</button>`)
+        .join("");
+    }
+
+    function renderSearchResults(query) {
+      const q = (query || "").trim();
+      const qUp = q.toUpperCase();
+      const qLow = q.toLowerCase();
+      const univ = getUniverse();
+      const body = document.getElementById("insight-body");
+
+      if (!q) {
+        const top = univ.slice(0, 15);
+        body.innerHTML = `
+          <div class="sub-txt" style="margin-bottom:10px">Type any S&amp;P 500 ticker, company, or sector (<strong>${univ.length} stocks</strong> loaded). Top overall S&amp;P 500 scores right now:</div>
+          ${top.map(s => `
+            <button type="button" class="search-item" data-pick-ticker="${esc(s.ticker)}">
+              <div>
+                <div class="ticker-badge">
+                  <span>${esc(s.ticker)}</span>
+                  ${s.passes_garp ? `<span class="pill pill-green">GARP PASS</span>` : `<span class="pill pill-muted">S&amp;P #${s.u_rank}</span>`}
+                </div>
+                <div class="sub-txt">${esc(s.name)} · ${esc(s.sector)}</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-weight:700">${fmtUsd(s.price, 2)}</div>
+                <div class="sub-txt">Score ${(s.u_score ?? 0).toFixed(0)}/100</div>
+              </div>
+            </button>
+          `).join("")}
+        `;
+        return;
+      }
+
+      const exact = [];
+      const prefix = [];
+      const other = [];
+      for (const s of univ) {
+        const tk = (s.ticker || "").toUpperCase();
+        const nm = (s.name || "").toLowerCase();
+        const sec = (s.sector || "").toLowerCase();
+        const ind = (s.industry || "").toLowerCase();
+        if (tk === qUp) exact.push(s);
+        else if (tk.startsWith(qUp)) prefix.push(s);
+        else if (tk.includes(qUp) || nm.includes(qLow) || sec.includes(qLow) || ind.includes(qLow)) other.push(s);
+      }
+      const matches = [...exact, ...prefix, ...other].slice(0, 20);
+
+      if (!matches.length) {
+        const safeTk = qUp.replace(/[^A-Z0-9.\-]/g, "");
+        body.innerHTML = `
+          <div class="insight-sec">
+            <h3>Not in S&amp;P 500 Snapshot</h3>
+            <p class="sub-txt" style="margin:0 0 10px"><strong>${esc(qUp)}</strong> isn't in the current ${univ.length}-stock S&amp;P 500 snapshot (it may be a non-S&amp;P stock, ADR, or ETF).</p>
+            ${safeTk ? `
+              <div class="ext-links">
+                <a class="hdr-btn hdr-btn-accent" href="https://www.tradingview.com/symbols/${encodeURIComponent(safeTk)}/" target="_blank" rel="noopener">TradingView ↗</a>
+                <a class="hdr-btn" href="https://finance.yahoo.com/quote/${encodeURIComponent(safeTk)}/" target="_blank" rel="noopener">Yahoo Finance ↗</a>
+                <a class="hdr-btn" href="https://finviz.com/quote.ashx?t=${encodeURIComponent(safeTk)}" target="_blank" rel="noopener">Finviz ↗</a>
+                <a class="hdr-btn" href="https://news.google.com/search?q=${encodeURIComponent(safeTk + ' stock')}" target="_blank" rel="noopener">Google News ↗</a>
+              </div>
+            ` : ""}
+          </div>
+        `;
+        return;
+      }
+
+      body.innerHTML = `
+        <div class="sub-txt" style="margin-bottom:8px">${matches.length} match${matches.length === 1 ? "" : "es"} — tap a stock for full insight (or press Enter for <strong>${esc(matches[0].ticker)}</strong>):</div>
+        ${matches.map(s => {
+          const up = (s.pct_above_200dma ?? 0) >= 0;
+          return `
+            <button type="button" class="search-item" data-pick-ticker="${esc(s.ticker)}">
+              <div>
+                <div class="ticker-badge">
+                  <span>${esc(s.ticker)}</span>
+                  ${s.passes_garp ? `<span class="pill pill-green">GARP PASS</span>` : `<span class="pill pill-muted">S&amp;P #${s.u_rank}</span>`}
+                  <span class="pill ${up ? 'pill-green' : 'pill-red'}">200D ${fmtPct(s.pct_above_200dma, 1, true)}</span>
+                </div>
+                <div class="sub-txt">${esc(s.name)} · ${esc(s.sector)}</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-weight:700">${fmtUsd(s.price, 2)}</div>
+                <div class="sub-txt">Score ${(s.u_score ?? 0).toFixed(0)}/100</div>
+              </div>
+            </button>
+          `;
+        }).join("")}
+      `;
+    }
+
+    function renderStockInsightView(ticker) {
+      const s = findUniverseStock(ticker);
+      if (!s) {
+        renderSearchResults(ticker);
+        return;
+      }
+      const ins = buildStockInsight(s);
+      const up = (s.pct_above_200dma ?? 0) >= 0;
+      const body = document.getElementById("insight-body");
+
+      const pillarHtml = [
+        ["Growth", ins.gScore],
+        ["Quality", ins.qScore],
+        ["Valuation", ins.vScore],
+        ["Trend", ins.tScore],
+      ].map(([lbl, sc]) => `
+        <div class="pillar">
+          <div class="pillar-top"><span>${lbl}</span><strong>${Number(sc).toFixed(0)}</strong></div>
+          <div class="pillar-bar"><div class="pillar-fill" style="width:${Math.max(4, Math.min(100, Number(sc)))}%;background:${pillarColor(sc)}"></div></div>
+        </div>
+      `).join("");
+
+      const checksHtml = ins.checks.map(c => {
+        const cls = c.status === "pass" ? "check-pass" : c.status === "fail" ? "check-fail" : "check-na";
+        const icon = c.status === "pass" ? "✓" : c.status === "fail" ? "✕" : "•";
+        return `<span class="check-pill ${cls}">${icon} ${c.label}: ${c.val}</span>`;
+      }).join("");
+
+      let liveOptHtml = "";
+      if (ins.bestSpr || ins.bestPut) {
+        const cards = [];
+        if (ins.bestSpr) {
+          const r = ins.bestSpr;
+          cards.push(`
+            <div class="card">
+              <div class="card-hdr">
+                <div>
+                  <div class="ticker-badge"><span>Best Bull Put Spread</span><span class="pill pill-green">${fmtPct(r.ror, 1)} RoR</span></div>
+                  <div class="sub-txt">Sell <strong>${fmtStrike(r.short_strike)}P</strong> / Buy <strong>${fmtStrike(r.long_strike)}P</strong> · Exp ${r.expiry} (${r.dte}d)</div>
+                </div>
+                <div style="text-align:right"><strong>${fmtUsd(r.credit_usd, 0)}</strong><div class="sub-txt">/${fmtUsd(r.max_risk, 0)} risk</div></div>
+              </div>
+              <div class="earn-row">${earningsBadgeHtml(r.next_earnings, r.days_to_earnings, r.earnings_before_expiry)}</div>
+            </div>
+          `);
+        }
+        if (ins.bestPut) {
+          const o = ins.bestPut;
+          cards.push(`
+            <div class="card">
+              <div class="card-hdr">
+                <div>
+                  <div class="ticker-badge"><span>Top Cash-Secured Put</span><span class="pill pill-blue">${fmtPct(o.ann_yield, 0)} ann.</span></div>
+                  <div class="sub-txt">Sell <strong>${fmtStrike(o.strike)}P</strong> · Exp ${o.expiry} (${o.dte}d) · ${o.delta.toFixed(2)}Δ</div>
+                </div>
+                <div style="text-align:right"><strong>${fmtUsd(o.premium_usd, 0)}</strong><div class="sub-txt">${fmtUsd(o.collateral, 0)} collat.</div></div>
+              </div>
+              <div class="earn-row">${earningsBadgeHtml(o.next_earnings, o.days_to_earnings, o.earnings_before_expiry)}</div>
+            </div>
+          `);
+        }
+        liveOptHtml = `<div class="insight-sec"><h3>Live Options &amp; Spreads (${ins.tkSpreads.length} spreads · ${ins.tkOptions.length} options)</h3><div class="card-list">${cards.join("")}</div></div>`;
+      }
+
+      body.innerHTML = `
+        <div class="insight-hero">
+          <div class="card-hdr">
+            <div>
+              <div class="ticker-badge">
+                <span style="font-size:1.25rem">${esc(s.ticker)}</span>
+                ${s.passes_garp
+                  ? `<span class="pill pill-green">✓ GARP SHORTLIST (${s.garp_score != null ? s.garp_score.toFixed(1) : ins.uScore.toFixed(1)})</span>`
+                  : `<span class="pill pill-muted">S&amp;P Rank #${s.u_rank} / ${getUniverse().length}</span>`}
+              </div>
+              <div class="sub-txt" style="margin-top:2px">${esc(s.name)} · ${esc(s.sector)}${s.industry ? " · " + esc(s.industry) : ""}</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:1.2rem;font-weight:800">${fmtUsd(s.price, 2)}</div>
+              <span class="pill ${up ? 'pill-green' : 'pill-red'}">200D ${fmtPct(s.pct_above_200dma, 1, true)}</span>
+            </div>
+          </div>
+          <div class="earn-row">
+            ${earningsBadgeHtml(s.next_earnings, s.days_to_earnings, false)}
+            ${s.market_cap_b ? `<span class="pill pill-muted">Mkt Cap $${Math.round(s.market_cap_b).toLocaleString()}B</span>` : ""}
+            ${s.div_yield ? `<span class="pill pill-muted">Div ${fmtPct(s.div_yield, 2)}</span>` : ""}
+          </div>
+
+          <div class="verdict-box ${ins.verdictTone}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <span class="pill ${ins.verdictPill}" style="font-size:0.78rem">${ins.verdictTitle}</span>
+              <span style="font-size:0.84rem;font-weight:800">Overall Score: ${Number(ins.uScore).toFixed(1)} / 100</span>
+            </div>
+            <div class="sub-txt" style="color:var(--text);margin-top:6px">${ins.verdictTagline}</div>
+            <div class="pillar-grid">${pillarHtml}</div>
+            <ul class="insight-list">${ins.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+          </div>
+        </div>
+
+        <div class="insight-sec">
+          <h3>GARP Filter Scorecard (${ins.passedCount} / ${ins.checks.length} Passed)</h3>
+          <div class="check-grid">${checksHtml}</div>
+        </div>
+
+        ${liveOptHtml}
+
+        <div class="insight-sec">
+          <h3>Full Fundamentals &amp; Technicals</h3>
+          <div class="metrics" style="border-top:none;padding-top:0;margin-top:0">
+            <div class="m-item"><span class="m-lbl">Fwd / Trail P/E</span><span class="m-val">${s.forward_pe != null ? s.forward_pe.toFixed(1) + "x" : "-"} / ${s.trailing_pe != null ? s.trailing_pe.toFixed(1) + "x" : "-"}</span></div>
+            <div class="m-item"><span class="m-lbl">Eff. PEG / EV/EBITDA</span><span class="m-val">${s.effective_peg != null ? s.effective_peg.toFixed(2) : "-"} / ${s.ev_ebitda != null ? s.ev_ebitda.toFixed(1) + "x" : "-"}</span></div>
+            <div class="m-item"><span class="m-lbl">P/FCF / P/S</span><span class="m-val">${s.price_fcf != null ? s.price_fcf.toFixed(1) + "x" : "-"} / ${s.price_sales != null ? s.price_sales.toFixed(1) + "x" : "-"}</span></div>
+            <div class="m-item"><span class="m-lbl">Rev Gr (TTM / Fwd)</span><span class="m-val ${(s.rev_growth_ttm ?? 0) >= 0 ? 'pos' : 'neg'}">${fmtPct(s.rev_growth_ttm, 1)} / ${fmtPct(s.fwd_rev_growth, 1)}</span></div>
+            <div class="m-item"><span class="m-lbl">EPS Gr (TTM / Fwd)</span><span class="m-val ${(s.eff_eps_growth ?? 0) >= 0 ? 'pos' : 'neg'}">${fmtPct(s.eps_growth_ttm, 1)} / ${fmtPct(s.eff_eps_growth, 1)}</span></div>
+            <div class="m-item"><span class="m-lbl">FCF / FCF Yield</span><span class="m-val">${s.fcf_b != null ? "$" + s.fcf_b.toFixed(1) + "B" : "-"} / ${fmtPct(s.fcf_yield, 1)}</span></div>
+            <div class="m-item"><span class="m-lbl">Gross / Op Margin</span><span class="m-val">${fmtPct(s.gross_margin, 1)} / ${fmtPct(s.op_margin, 1)}</span></div>
+            <div class="m-item"><span class="m-lbl">Net / FCF Margin</span><span class="m-val">${fmtPct(s.net_margin, 1)} / ${fmtPct(s.fcf_margin, 1)}</span></div>
+            <div class="m-item"><span class="m-lbl">ROIC / ROE</span><span class="m-val">${fmtPct(s.roic, 1)} / ${fmtPct(s.roe, 1)}</span></div>
+            <div class="m-item"><span class="m-lbl">Debt/Eq / Curr Ratio</span><span class="m-val">${s.debt_to_equity != null ? s.debt_to_equity.toFixed(2) + "x" : "-"} / ${s.current_ratio != null ? s.current_ratio.toFixed(2) : "-"}</span></div>
+            <div class="m-item"><span class="m-lbl">vs 52W High / 50v200</span><span class="m-val">${fmtPct(s.pct_from_52w_high, 1, true)} / ${fmtPct(s.ma50_vs_200, 1, true)}</span></div>
+            <div class="m-item"><span class="m-lbl">1Y Target / Upside</span><span class="m-val ${(s.analyst_upside ?? 0) >= 0 ? 'pos' : 'neg'}">${fmtUsd(s.target_1y, 2)} (${fmtPct(s.analyst_upside, 1, true)})</span></div>
+            <div class="m-item"><span class="m-lbl">3M / 6M Perf</span><span class="m-val">${fmtPct(s.perf_3m, 1, true)} / ${fmtPct(s.perf_6m, 1, true)}</span></div>
+            <div class="m-item"><span class="m-lbl">1Y Perf / Beta</span><span class="m-val">${fmtPct(s.perf_1y, 1, true)} / ${s.beta != null ? s.beta.toFixed(2) : "-"}</span></div>
+            <div class="m-item"><span class="m-lbl">ROA / Div Yield</span><span class="m-val">${fmtPct(s.roa, 1)} / ${fmtPct(s.div_yield, 2)}</span></div>
+          </div>
+          <div class="ext-links">
+            <a class="hdr-btn hdr-btn-accent" href="https://www.tradingview.com/symbols/${encodeURIComponent(s.ticker)}/" target="_blank" rel="noopener">TradingView Chart ↗</a>
+            <a class="hdr-btn" href="https://finance.yahoo.com/quote/${encodeURIComponent(s.ticker)}/" target="_blank" rel="noopener">Yahoo Finance ↗</a>
+            <a class="hdr-btn" href="https://finviz.com/quote.ashx?t=${encodeURIComponent(s.ticker)}" target="_blank" rel="noopener">Finviz ↗</a>
+            <a class="hdr-btn" href="https://news.google.com/search?q=${encodeURIComponent(s.ticker + ' stock')}" target="_blank" rel="noopener">Latest News ↗</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function openInsightModal(initialTicker = "") {
+      const modal = document.getElementById("insight-modal");
+      const input = document.getElementById("insight-search");
+      renderQuickChips();
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      if (initialTicker) {
+        input.value = initialTicker.toUpperCase();
+        renderStockInsightView(initialTicker);
+      } else {
+        input.value = "";
+        renderSearchResults("");
+        setTimeout(() => input.focus(), 40);
+      }
+    }
+
+    function closeInsightModal() {
+      document.getElementById("insight-modal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
     function updateHeaderAndViews() {
       document.getElementById("updated-stamp").textContent = "Updated " + formatLocalTime(DATA.meta);
       document.getElementById("research-content").innerHTML = simpleMarkdown(DATA.research_md);
@@ -1070,6 +1828,60 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       document.getElementById("stk-search").addEventListener("input", renderStocks);
       document.getElementById("stk-sort").addEventListener("change", renderStocks);
       document.getElementById("btn-refresh").addEventListener("click", () => fetchLatestData(true));
+      document.getElementById("btn-search-stock").addEventListener("click", () => openInsightModal(""));
+      document.getElementById("insight-close").addEventListener("click", closeInsightModal);
+      document.getElementById("insight-modal").addEventListener("click", (e) => {
+        if (e.target.id === "insight-modal") closeInsightModal();
+      });
+
+      const insightInput = document.getElementById("insight-search");
+      insightInput.addEventListener("input", () => renderSearchResults(insightInput.value));
+      insightInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const q = insightInput.value.trim().toUpperCase();
+          const exact = findUniverseStock(q);
+          if (exact) {
+            renderStockInsightView(exact.ticker);
+          } else {
+            const firstBtn = document.querySelector("#insight-body [data-pick-ticker]");
+            if (firstBtn) {
+              insightInput.value = firstBtn.dataset.pickTicker;
+              renderStockInsightView(firstBtn.dataset.pickTicker);
+            }
+          }
+        }
+      });
+
+      document.getElementById("insight-quick-chips").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-pick-ticker]");
+        if (!btn) return;
+        insightInput.value = btn.dataset.pickTicker;
+        renderStockInsightView(btn.dataset.pickTicker);
+      });
+
+      document.getElementById("insight-body").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-pick-ticker]");
+        if (!btn) return;
+        insightInput.value = btn.dataset.pickTicker;
+        renderStockInsightView(btn.dataset.pickTicker);
+      });
+
+      document.querySelector("main").addEventListener("click", (e) => {
+        const el = e.target.closest("[data-insight-ticker]");
+        if (!el) return;
+        openInsightModal(el.dataset.insightTicker);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const modalOpen = !document.getElementById("insight-modal").classList.contains("hidden");
+        if (e.key === "Escape" && modalOpen) {
+          closeInsightModal();
+        } else if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !modalOpen && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || ""))) {
+          e.preventDefault();
+          openInsightModal("");
+        }
+      });
 
       document.querySelectorAll(".nav-btn").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1103,10 +1915,13 @@ def main() -> None:
     spreads_csv = OUTPUT_DIR / "credit_spreads.csv"
     research_md_path = OUTPUT_DIR / "deep_dive_research.md"
 
-    stocks = clean_records(pd.read_csv(stocks_csv)) if stocks_csv.exists() else []
+    stocks_df = pd.read_csv(stocks_csv) if stocks_csv.exists() else pd.DataFrame()
+    all_df = pd.read_csv(all_csv) if all_csv.exists() else pd.DataFrame()
+    stocks = clean_records(stocks_df) if not stocks_df.empty else []
+    universe = build_universe_records(all_df, stocks_df)
     options = clean_records(pd.read_csv(options_csv)) if options_csv.exists() else []
     spreads = clean_records(pd.read_csv(spreads_csv)) if spreads_csv.exists() else []
-    universe_count = len(pd.read_csv(all_csv)) if all_csv.exists() else 503
+    universe_count = len(all_df) if not all_df.empty else 503
     research_md = research_md_path.read_text(encoding="utf-8") if research_md_path.exists() else ""
 
     dt_state_path = PAPER_DIR / "daytrade_state.json"
@@ -1134,6 +1949,7 @@ def main() -> None:
             "spreads_count": len(spreads),
         },
         "stocks": stocks,
+        "universe": universe,
         "options": options,
         "spreads": spreads,
         "paper": paper_payload,
@@ -1149,7 +1965,7 @@ def main() -> None:
     (DOCS_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
     print(f"[saved] {DOCS_DIR / 'index.html'} ({len(html):,} bytes)")
-    print(f"[saved] {DOCS_DIR / 'data.json'} ({len(data_json_str):,} bytes) | spreads={len(spreads)} options={len(options)} stocks={len(stocks)}")
+    print(f"[saved] {DOCS_DIR / 'data.json'} ({len(data_json_str):,} bytes) | spreads={len(spreads)} options={len(options)} stocks={len(stocks)} universe={len(universe)}")
 
 
 if __name__ == "__main__":
