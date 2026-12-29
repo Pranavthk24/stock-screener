@@ -1,6 +1,6 @@
 # Live S&P 500 GARP & Options Research Brief
 
-**Auto-Generated:** December 29, 2026 (01:17 AM)  
+**Auto-Generated:** December 29, 2026 (03:16 AM)  
 **Universe:** 503 S&P 500 stocks → **23 passing GARP/Quality filters** | **157 liquid credit spreads** | **184 single-leg options**  
 **Note:** Auto-updated on every scheduled scan. For research/educational use only, not financial advice.
 
@@ -36,7 +36,7 @@
 - **Best Live Bull Put Spread:** Exp `2027-01-22` (36 DTE) · Sell `$345P` / Buy `$335P` (`$10w`) → **$378 credit** / **$622 max risk** (**60.6% RoR**, 64% POP, OI 21) *(before earnings)*
 - **Top Monthly Put:** Exp `2027-01-08` `$350P` → **$1370** cash on `$35,000` collateral (3.9% ROC / 65% ann., -0.38Δ)
 - **Recent News:** Broadcom's Earnings Growth Is Spectacular, But How Much Is Already Priced In? - Seeking Alpha
-- **Recent News:** Michael Burry Just Bought Broadcom Stock and Got Out of Nvidia. Here's What I Think About Broadcom. - The Motley Fool
+- **Recent News:** How Investors May Respond To Broadcom (AVGO) Raised AI Revenue Guidance - Yahoo Finance
 
 ### 2) NetApp, Inc. (`NTAP`) — Uptrend Leader (Score 63.9)
 - **Valuation & Growth:** Price `$200.73` | Mkt Cap `$40B` | Fwd P/E `17.8x` | Eff. PEG `0.58` | Rev Growth `20.3%` | Fwd EPS `44.0%`
