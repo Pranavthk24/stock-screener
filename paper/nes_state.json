@@ -1,27 +1,27 @@
 {
   "created_utc": "2026-12-16T20:17:51.283375+00:00",
-  "updated_utc": "2026-12-31T01:44:47.618820+00:00",
-  "last_run_date": "2026-12-30",
+  "updated_utc": "2026-12-31T21:00:55.214881+00:00",
+  "last_run_date": "2026-12-31",
   "last_market": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "open": 0.0,
     "high": 0.0,
     "low": 0.0,
-    "close": 7386.5,
-    "prev_high": 7488.0,
-    "sma200": 7432.12,
-    "sma5": 7451.5,
+    "close": 7308.0,
+    "prev_high": 7472.0,
+    "sma200": 7435.07,
+    "sma5": 7425.85,
     "ibs": 0.5,
-    "rsi2": 14.47,
-    "atr14": 652.73,
+    "rsi2": 5.54,
+    "atr14": 647.1,
     "above_200_entry": false,
     "below_200_exit": true,
     "above_200": false,
     "regime": "BEAR",
-    "reclaim_level_e": 7469.5
+    "reclaim_level_e": 7472.0
   },
   "last_actions": [
-    "[E] SELL Core 1 NES @ 7368.00 (Below 200-SMA | TV -64.20)"
+    "HOLD / NO SIGNAL"
   ],
   "strategy_e": {
     "name": "Strategy E: Hybrid Core 200-SMA + IBS Booster (1-2 NES)",
