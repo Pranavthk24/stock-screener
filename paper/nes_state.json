@@ -1,24 +1,24 @@
 {
   "created_utc": "2026-12-16T20:17:51.283375+00:00",
-  "updated_utc": "2026-12-30T20:51:47.847142+00:00",
+  "updated_utc": "2026-12-31T00:42:05.900995+00:00",
   "last_run_date": "2026-12-30",
   "last_market": {
     "date": "2026-12-30",
     "open": 0.0,
     "high": 0.0,
     "low": 0.0,
-    "close": 7368.0,
+    "close": 7384.0,
     "prev_high": 7488.0,
-    "sma200": 7432.02,
-    "sma5": 7447.85,
+    "sma200": 7432.1,
+    "sma5": 7450.95,
     "ibs": 0.5,
-    "rsi2": 12.24,
+    "rsi2": 14.08,
     "atr14": 652.73,
     "above_200_entry": false,
     "below_200_exit": true,
     "above_200": false,
     "regime": "BEAR",
-    "reclaim_level_e": 7469.0
+    "reclaim_level_e": 7469.5
   },
   "last_actions": [
     "[E] SELL Core 1 NES @ 7368.00 (Below 200-SMA | TV -64.20)"
