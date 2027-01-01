@@ -1,24 +1,24 @@
 {
   "created_utc": "2026-12-16T20:17:51.283375+00:00",
-  "updated_utc": "2027-01-01T01:55:39.617918+00:00",
+  "updated_utc": "2027-01-01T20:59:07.530512+00:00",
   "last_run_date": "2026-12-31",
   "last_market": {
     "date": "2026-12-31",
-    "open": 0.0,
-    "high": 0.0,
-    "low": 0.0,
-    "close": 7306.0,
+    "open": 7388.0,
+    "high": 7393.5,
+    "low": 7272.0,
+    "close": 7315.5,
     "prev_high": 7472.0,
-    "sma200": 7435.06,
-    "sma5": 7425.4,
-    "ibs": 0.5,
-    "rsi2": 5.45,
-    "atr14": 647.1,
+    "sma200": 7435.11,
+    "sma5": 7427.3,
+    "ibs": 0.358,
+    "rsi2": 5.87,
+    "atr14": 127.82,
     "above_200_entry": false,
     "below_200_exit": true,
     "above_200": false,
     "regime": "BEAR",
-    "reclaim_level_e": 7472.0
+    "reclaim_level_e": 7472.5
   },
   "last_actions": [
     "HOLD / NO SIGNAL"
